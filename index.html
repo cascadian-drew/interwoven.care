@@ -75,7 +75,6 @@
     .brand,
     .nav-links a:not(.nav-cta),
     .nav-cta,
-    .announcement,
     .hero-quote span,
     summary {
       font-family: var(--font-brand);
@@ -407,83 +406,55 @@
       background: rgba(201, 162, 39, 0.14);
     }
 
-    .announcement {
-      padding: 0.7rem 1.25rem;
-      background: rgba(201, 162, 39, 0.2);
-      border-bottom: 1px solid rgba(201, 162, 39, 0.36);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.92rem, 2.2vw, 1rem);
-      line-height: 1.35;
-      color: var(--plum);
+    /* Seasonal announcement: remove this block and its markup when the season ends. */
+    .seasonal-banner {
+      padding: 12px;
+      background: linear-gradient(110deg, #D9B14F, #FFF0BD, #EACB76, #DDB65B);
       text-align: center;
-      text-wrap: balance;
-      display: grid;
-      justify-items: center;
-      gap: 0.18rem;
     }
 
-    .announcement p {
+    .seasonal-banner__eyebrow {
+      margin: 0 0 4px;
+      color: #2B2B2B;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 1.6px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .seasonal-banner__title {
       margin: 0;
+      color: #54243E;
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: clamp(22px, 5vw, 26px);
+      font-weight: 700;
+      line-height: 1.2;
     }
 
-    .announcement-main {
-      font-size: clamp(0.98rem, 2.2vw, 1.08rem);
-    }
-
-    .announcement-support {
-      font-weight: 600;
-      color: rgba(43, 43, 43, 0.78);
-    }
-
-    .announcement-offer-row {
-      margin-top: 0.18rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.45rem 0.75rem;
-    }
-
-    .announcement-offer {
-      font-size: 0.9rem;
-      letter-spacing: 0.015em;
-    }
-
-    .announcement-offer-details {
-      white-space: nowrap;
-    }
-
-    .announcement-cta {
-      padding: 0.34rem 0.72rem;
-      border: 1px solid rgba(122, 46, 79, 0.36);
+    .seasonal-banner__link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border: 1px solid #54243E;
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.74);
-      color: var(--plum);
-      text-decoration-thickness: 2px;
+      color: #54243E;
+      background: transparent;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .seasonal-banner__link:hover {
+      background: rgba(84, 36, 62, 0.08);
+      text-decoration: underline;
       text-underline-offset: 0.18em;
     }
 
-    .announcement-cta:focus-visible {
-      outline: 3px solid rgba(63, 122, 115, 0.7);
-      outline-offset: 3px;
-    }
-
     @media (max-width: 720px) {
-      .announcement {
-        padding: 0.72rem 1rem 0.78rem;
-        gap: 0.28rem;
-      }
-
-      .announcement-main,
-      .announcement-support {
-        max-width: 34rem;
-      }
-
-      .announcement-offer-row {
-        gap: 0.5rem 0.65rem;
-      }
-
       .hero-situations {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -3760,6 +3731,12 @@
   </nav>
 
   <main id="main">
+    <aside class="seasonal-banner" aria-label="Winter holiday resources announcement">
+      <p class="seasonal-banner__eyebrow">TACOMA &amp; PIERCE COUNTY</p>
+      <p class="seasonal-banner__title">Winter Holiday Resources</p>
+      <a class="seasonal-banner__link" href="/WinterHolidayResources/">Explore Local Resources &rarr;</a>
+    </aside>
+
     <section class="hero" id="top">
       <img class="crest rise d1" src="assets/house.png" alt="" width="640" height="709">
       <div class="hero-wordmark">

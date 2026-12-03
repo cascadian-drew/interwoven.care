@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter Holiday Resources | Interwoven Family Care</title>
+  <meta name="description" content="Local winter holiday resources for families in Tacoma and Pierce County.">
+  <link rel="canonical" href="https://interwoven.care/WinterHolidayResources/">
+  <meta name="theme-color" content="#F6F3EE">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/typography.css">
+
+  <style>
+    :root {
+      --nav-h: 3.6rem;
+      --ivory: var(--ifc-page-bg);
+      --ink: var(--ifc-body-text);
+      --plum: #54243E;
+      --seasonal-gold: linear-gradient(110deg, #D9B14F, #FFF0BD, #EACB76, #DDB65B);
+      --nav-surface: color-mix(in srgb, var(--ifc-moss-sunlight) 28%, var(--ifc-soft-ivory));
+      --nav-action: var(--ifc-primary-action);
+      --nav-action-hover: var(--ifc-teal-hover);
+      --nav-action-text: var(--ifc-action-text-on-dark);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--plum);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0.5rem;
+      z-index: 100;
+      padding: 0.6em 1em;
+      border-radius: 999px;
+      color: var(--ivory);
+      background: var(--plum);
+      font-family: "Quicksand", sans-serif;
+    }
+    .skip-link:focus { left: 0.5rem; }
+
+    /* Shared IFC navigation structure and responsive behavior. */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-surface);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(43, 43, 43, 0.08);
+    }
+    .nav-inner {
+      max-width: 68rem;
+      min-height: var(--nav-h);
+      margin: 0 auto;
+      padding: 0.4rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink);
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand img { width: 30px; height: auto; }
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-links a:not(.nav-cta) {
+      position: relative;
+      padding: 0.35rem 0;
+      color: var(--ink);
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links a:not(.nav-cta)::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ifc-nav-detail);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 180ms ease;
+    }
+    .nav-links a:not(.nav-cta):hover::after,
+    .nav-links a:not(.nav-cta)[aria-current]::after { transform: scaleX(1); }
+    .nav-links a.nav-inquiry { font-weight: 700; }
+    .nav-links a.nav-inquiry::after { transform: scaleX(0.36); }
+    .nav-cta {
+      padding: 0.72em 1.2em;
+      border-radius: 999px;
+      color: var(--nav-action-text);
+      background: var(--nav-action);
+      box-shadow: inset 0 1px 0 rgba(255, 253, 249, 0.34), 0 3px 12px rgba(63, 122, 115, 0.18);
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--nav-action-hover); }
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      margin-left: auto;
+      padding: 10px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      margin: 5px 0;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    .nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+    .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    main {
+      width: min(100% - 2.5rem, 54rem);
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0 4rem;
+    }
+    .intro { margin-bottom: 2.5rem; }
+    .page-eyebrow {
+      margin: 0 0 0.55rem;
+      color: #2B2B2B;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1.6px;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .page-title {
+      margin: 0;
+      color: var(--plum);
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: clamp(28px, 5vw, 32px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .intro-copy {
+      margin-top: 20px;
+      padding: 0 0 0 16px;
+      border-left: 4px solid transparent;
+      border-image: var(--seasonal-gold) 1;
+    }
+    .intro-copy p {
+      margin: 0 0 0.7rem;
+      color: #2B2B2B;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .intro-copy p:last-child { margin-bottom: 0; }
+    .last-updated {
+      margin: 0.85rem 0 0 20px;
+      color: color-mix(in srgb, #2B2B2B 70%, transparent);
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .resource-navigation { margin: 0 0 3rem; }
+    .resource-navigation h2,
+    .resource-section h2,
+    .contact-section h2 {
+      margin: 0;
+      color: var(--plum);
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .resource-navigation h2 { margin-bottom: 0.7rem; }
+    .resource-navigation ul {
+      display: grid;
+      gap: 0.38rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .resource-navigation li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .resource-navigation li::before {
+      flex: 0 0 0.55rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FFF0BD 0 12%, #D9B14F 48%, #A98937 100%);
+      content: "";
+      transform: translateY(-1px);
+    }
+    .resource-navigation a,
+    .resource-entry a {
+      color: var(--plum);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      overflow-wrap: anywhere;
+    }
+    .resource-navigation a:hover,
+    .resource-entry a:hover { text-decoration-thickness: 2px; }
+
+    .resource-section { margin: 0 0 2.4rem; scroll-margin-top: 5rem; }
+    .resource-section h2 {
+      padding-bottom: 0.48rem;
+      border-bottom: 2px solid transparent;
+      border-image: var(--seasonal-gold) 1;
+    }
+    .resource-entry {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(43, 43, 43, 0.18);
+    }
+    .resource-entry:last-child { border-bottom: 0; }
+    .resource-entry h3 {
+      margin: 0 0 0.4rem;
+      color: var(--plum);
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .resource-entry p {
+      margin: 0.28rem 0;
+      color: #2B2B2B;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .resource-entry .date-time { font-weight: 700; }
+    .resource-entry .contact-link { color: var(--plum); }
+    .resource-intro-note {
+      margin: 0.9rem 0 0.25rem;
+      color: #2B2B2B;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .availability-note {
+      margin: 2rem 0 0;
+      color: #2B2B2B;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1.25rem;
+      color: #2B2B2B;
+      background: color-mix(in srgb, var(--ifc-soft-ivory) 88%, white);
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    footer img { width: 28px; height: auto; }
+    footer a { color: var(--plum); }
+
+    @media (max-width: 1080px) {
+      .nav-links { gap: 1.05rem; }
+    }
+    @media (max-width: 1020px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1.25rem 1.1rem;
+        background: var(--ivory);
+        border-bottom: 1px solid rgba(43, 43, 43, 0.1);
+        box-shadow: 0 14px 28px rgba(43, 43, 43, 0.1);
+      }
+      .nav.open .nav-links { display: flex; }
+      .nav-links a:not(.nav-cta) { padding: 0.7rem 0.2rem; font-size: 1.05rem; }
+      .nav-links a:not(.nav-cta)::after { display: none; }
+      .nav-links a.nav-inquiry { padding-left: 0.75rem; box-shadow: inset 3px 0 0 rgba(63, 122, 115, 0.62); }
+      .nav-cta { margin-top: 0.7rem; padding: 0.7em 1.2em; font-size: 1.05rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { padding-right: 0.85rem; padding-left: 0.85rem; }
+      .brand { font-size: 0.95rem; }
+      main { width: min(100% - 2rem, 54rem); padding-top: 2.25rem; }
+      .page-eyebrow { font-size: 10px; }
+      .resource-navigation li { font-size: 15px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="../assets/heart.png" alt="" width="192" height="173">
+        Interwoven Family Care&trade;
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="/#offerings">Services</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#about">About IFC</a>
+        <a href="/#philosophy">Philosophy</a>
+        <a href="/#about-bri">About Bri</a>
+        <a href="/#faqs">FAQs</a>
+        <a class="nav-inquiry" href="/client-inquiry/">Start an Inquiry</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="intro">
+      <p class="page-eyebrow">TACOMA &amp; PIERCE COUNTY &middot; 2026</p>
+      <h1 class="page-title">Winter Holiday Resources</h1>
+      <div class="intro-copy">
+        <p>I've gathered local resources for families looking for a little extra support, opportunities to connect, or things to enjoy together this season.</p>
+        <p>Please use and share what feels useful to you.</p>
+      </div>
+          <p class="last-updated">Resource information last reviewed December 3, 2026.</p>
+    </header>
+
+    <nav class="resource-navigation" aria-label="Explore resources">
+      <h2>Explore Resources</h2>
+      <ul>
+        <li><a href="#holiday-gifts-toys">Holiday Gifts &amp; Toys</a></li>
+        <li><a href="#holiday-food-meals">Holiday Food &amp; Meals</a></li>
+        <li><a href="#family-activities">Free &amp; Affordable Family Activities</a></li>
+        <li><a href="#ongoing-food-assistance">Ongoing Food Assistance</a></li>
+        <li><a href="#winter-necessities">Winter Necessities &amp; Household Assistance</a></li>
+        <li><a href="#community-sharing">Community Resource Sharing &amp; Mutual Aid</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="holiday-gifts-toys" aria-labelledby="holiday-gifts-toys-heading">
+      <h2 id="holiday-gifts-toys-heading">Holiday Gifts &amp; Toys</h2>
+      <article class="resource-entry">
+        <h3>Grampa Bill &amp; Gramma Gail</h3>
+        <p>Free holiday gifts for children from birth through age 18, including sensory-friendly options. Registration is required; the organizer's 2026 page showed registration open when checked. Confirm dates, hours and pickup location with the organizer.</p>
+        <p>Website: <a href="https://www.gpabillgmagail.org/">gpabillgmagail.org</a></p>
+        <p>Email: <a class="contact-link" href="mailto:info@gpabillgmagail.org">info@gpabillgmagail.org</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Toy Rescue Mission</h3>
+        <p>Free holiday shopping for qualifying Pierce County children from birth through age 15. Current rules require Washington ID and proof of Pierce County residence plus qualifying assistance or other required documents; grandparents must document custody. Children may not enter the shopping site. No advance registration is required, but confirm your assigned shopping date. People who shopped in both 2024 and 2025 are ineligible unless they completed 50 volunteer hours.</p>
+        <p>607 S. Winnifred St., Tacoma</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534606711">253-460-6711</a> · Email: <a class="contact-link" href="mailto:trmholidayhelp@gmail.com">trmholidayhelp@gmail.com</a></p>
+        <p>Details: <a href="https://toyrescuemission.org/christmas-program">toyrescuemission.org/christmas-program</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Coffee Oasis Family Christmas Project</h3>
+        <p>Holiday gifts and December celebrations for youth ages 13–25 who participate in Coffee Oasis programs. Gift requests were due December 4; contact a local Drop-In Center for current eligibility and event details. This is not an open public giveaway.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12532921815">253-292-1815</a> · <a href="https://thecoffeeoasis.com/christmas/">Program details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Puget Sound Foursquare Holiday Hope</h3>
+        <p><span class="date-time">December 12 · 11 AM–1 PM</span></p>
+        <p>4020 S. 56th St., Suite 210, Tacoma</p>
+        <p>Holiday gifts for families referred through participating South Tacoma schools. The organizer describes a limited group of referred families; this is not an open public giveaway.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534741876">253-474-1876</a> · <a href="https://www.pugetsoundfoursquare.com/outreach/holiday-hope">Program details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>PICA Holiday Jam</h3>
+        <p><span class="date-time">December 5 · 10 AM–2 PM</span></p>
+        <p>33710 9th Ave. S., Suite 1, Federal Way</p>
+        <p>Holiday food, gifts, activities and wellness resources for Native Hawaiian and Pacific Islander community members. Gifts are for children age 12 and under who are present, while supplies last. Registration is encouraged but does not guarantee a gift. Federal Way is outside Pierce County.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12066865221">206-686-5221</a> · <a href="https://www.picawa.org/events/2026-holiday-jam/">Event details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>A Step Ahead Pierce County</h3>
+        <p><span class="date-time">Pickup appointments: December 11</span></p>
+        <p>Holiday gifts, sensory toys and family essentials for enrolled families accepted into the program. Applications closed November 5 and pickup appointments closed December 2; this listing is for families already accepted, not new applicants.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534712727">253-471-2727</a> · <a href="https://www.asapc.org/holidaygiving">Program details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>UW Tacoma Gives</h3>
+        <p>UW Tacoma's annual holiday gift drive supports UW Tacoma families. Current 2026 recipient eligibility and distribution details were not posted on the reviewed page; contact the organizer before relying on it as a gift resource.</p>
+        <p>Email: <a class="contact-link" href="mailto:huskyvolunteer@uw.edu">huskyvolunteer@uw.edu</a> · <a href="https://www.tacoma.uw.edu/involvement/huskyvolunteers">Husky Volunteers</a></p>
+      </article>
+    </section>
+    <section class="resource-section" id="holiday-food-meals" aria-labelledby="holiday-food-meals-heading">
+      <h2 id="holiday-food-meals-heading">Holiday Food &amp; Meals</h2>
+      <article class="resource-entry">
+        <h3>Hams for the Holidays</h3>
+        <p><span class="date-time">December 22 · 12–3 PM</span></p>
+        <p>Tacoma Dome Parking Lot G, accessed from Wiley Ave., Tacoma</p>
+        <p>Free ham, with limited alternatives, distributed one per family while supplies last. No registration is required.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12532723663">253-272-3663</a> · <a href="https://www.tacomadome.org/events/detail/hams-for-the-holidays-2026">Event details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Empowerment Center Tacoma Food Bank</h3>
+        <p><span class="date-time">December 5 and 19 · 1–3 PM</span></p>
+        <p>4340 Pacific Ave., Tacoma</p>
+        <p>Free drive-through food distribution on the first and third Saturdays. This is a recurring food bank, not a separate holiday meal program. Check the organizer's events page before traveling.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12536777740">253-677-7740</a> (call or text) · <a href="https://theempctr.org/events/">Event updates</a></p>
+      </article>
+    </section>
+    <section class="resource-section" id="family-activities" aria-labelledby="family-activities-heading">
+      <h2 id="family-activities-heading">Free &amp; Affordable Family Activities</h2>
+      <article class="resource-entry">
+        <h3>Pierce County Holiday Market &amp; Tree Giveaway</h3>
+        <p><span class="date-time">December 5 · Market 9 AM–4 PM; tree giveaway 9 AM–1 PM</span></p>
+        <p>Meridian Habitat Park, 14422 Meridian E., Puyallup</p>
+        <p>Free admission and parking. Free trees are distributed outside while supplies last.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12537984104">253-798-4104</a> · <a href="https://www.piercecountywa.gov/holidaymarket">Event details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Holiday Blast at Norpoint</h3>
+        <p><span class="date-time">December 5 · 2–5 PM</span></p>
+        <p><span class="date-time">Center at Norpoint, 4818 Nassau Ave. NE, Tacoma, WA 98422</span></p>
+        <p>Free family event with caroling, cocoa, cookie decorating, crafts, bingo, inflatables, games and Santa.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534043900">253-404-3900</a> · <a href="https://www.parkstacoma.gov/event/norpoint-holiday/">Event details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Tropical Holiday Display</h3>
+        <p><span class="date-time">December 5, 2026–January 3, 2027 · 10 AM–3 PM</span></p>
+        <p>W.W. Seymour Conservatory, Wright Park, Tacoma</p>
+        <p>Seasonal botanical display. Suggested donation: $3.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534043975">253-404-3975</a> · <a href="https://www.parkstacoma.gov/event/winter-flower-show/">Display details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Salmon Saturdays at Swan Creek</h3>
+        <p><span class="date-time">December 5 and 12 · 12–2 PM</span></p>
+        <p>Free outdoor salmon and watershed education at Swan Creek Park. Check the Parks Tacoma family-program calendar for current details.</p>
+        <p><a href="https://www.parkstacoma.gov/activities-and-sports/category/family/">Parks Tacoma family programs</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Caring Santa at Tacoma Mall</h3>
+        <p><span class="date-time">December 6 · 9–10:30 AM</span></p>
+        <p>Sensory-friendly private visit for children with special needs and their families. Reservations are required; photo packages may cost extra. Confirm your appointment time when booking.</p>
+        <p>Reservations: <a href="https://whereissanta.com/mall/1422">whereissanta.com/mall/1422</a> · <a href="https://www.simon.com/mall/tacoma-mall/stores/santa-photo-experience/stream/a-special-visit-with-caring-santa-6288905">Simon event details</a> · Phone: <a class="contact-link" href="tel:+12534754566">253-475-4566</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Public Menorah Lighting — Gig Harbor</h3>
+        <p><span class="date-time">December 6 · Village 3 PM; lighting 5 PM</span></p>
+        <p>Skansie Brothers Park, Gig Harbor</p>
+        <p>Phone: <a class="contact-link" href="tel:+19543485850">954-348-5850</a> · <a href="https://www.jewishpiercecounty.com/templates/articlecco_cdo/aid/6191219/jewish/Public-Menorah-Lightings.htm">Event details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Public Menorah Lighting — Tacoma</h3>
+        <p><span class="date-time">December 7 · 5:30 PM</span></p>
+        <p>Pantages Theater, downtown Tacoma</p>
+        <p>Phone: <a class="contact-link" href="tel:+19543485850">954-348-5850</a> · <a href="https://www.jewishpiercecounty.com/templates/articlecco_cdo/aid/6191219/jewish/Public-Menorah-Lightings.htm">Event details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Family Lantern Making</h3>
+        <p><span class="date-time">December 9 · 5:30–6:30 PM at Wheelock Library; December 15 · 5:30–6:30 PM at Main Library</span></p>
+        <p>Family-friendly lantern-making events connected with the Tacoma Light Trail. Check the event calendar for registration or capacity updates.</p>
+        <p><a href="https://www.tacomalighttrail.org/events">Tacoma Light Trail event calendar</a> · <a href="https://www.tacomalibrary.org/">Tacoma Public Library</a> · Phone: <a class="contact-link" href="tel:+12532802800">253-280-2800</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Holiday Blast at Eastside Community Center</h3>
+        <p><span class="date-time">December 19 · 11 AM–2 PM</span></p>
+        <p>Free family event with cookies, cocoa, a resource fair and activities.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534043990">253-404-3990</a> · <a href="https://www.parkstacoma.gov/event/eastside-holiday/">Event details</a></p>
+      </article>
+    </section>
+    <section class="resource-section" id="ongoing-food-assistance" aria-labelledby="ongoing-food-assistance-heading">
+      <h2 id="ongoing-food-assistance-heading">Ongoing Food Assistance</h2>
+      <article class="resource-entry">
+        <h3>Nourish Pierce County</h3>
+        <p>Free groceries through food banks and mobile distributions. Nourish says it does not require ID, income proof or other documents and does not turn people away.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12533833164">253-383-3164</a> · <a href="https://nourishpc.org/need-food/">Locations and schedules</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Emergency Food Network</h3>
+        <p>Search the Pierce County food pantry network. Identification, income proof and citizenship documents are not required; call ahead because hours can change.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12535841040">253-584-1040</a> · <a href="https://www.efoodnet.org/find-food/">Find food</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Mi Centro Evergreen Produce Connection</h3>
+        <p><span class="date-time">Tuesdays · 11 AM–12:30 PM</span></p>
+        <p>1208 S. 10th St., Tacoma</p>
+        <p>Free produce distribution. The program page describes open access, while Mi Centro's general page says some programming is moving to registration. Call to confirm current access before visiting.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12535727837">253-572-7837</a> · <a href="https://micentrowa.org/event1/">Program details</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Rainier View Community Dinner</h3>
+        <p><span class="date-time">Mondays · 6 PM; closed on holidays</span></p>
+        <p>12305 Spanaway Loop Rd. S., Tacoma</p>
+        <p>Free community dinner open to families.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12535310757">253-531-0757</a> · <a href="https://www.rainierview.org/community/">Community information</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Pierce County Food Bank Directory</h3>
+        <p>County directory of food banks. Hours and requirements vary; call a location before visiting.</p>
+        <p><a href="https://www.piercecountywa.gov/foodbanks">piercecountywa.gov/foodbanks</a></p>
+      </article>
+    </section>
+    <section class="resource-section" id="winter-necessities" aria-labelledby="winter-necessities-heading">
+      <h2 id="winter-necessities-heading">Winter Necessities &amp; Household Assistance</h2>
+      <article class="resource-entry">
+        <h3>St. Vincent de Paul of Tacoma–Pierce County</h3>
+        <p>Emergency assistance and basic-needs support, including clothing and household items. Financial assistance is considered case by case for Pierce County residents; walk-in resource centers are available without an appointment.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534261710">253-426-1710</a> · <a href="https://www.svdptacoma.org/get-help/">Get help</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>City of Tacoma Utilities Assistance</h3>
+        <p>Payment and energy assistance programs for eligible utility customers. Funding and eligibility vary; check current requirements or call before applying.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12535028400">253-502-8400</a> · <a href="https://www.mytpu.org/payment-billing/payment-assistance/">Payment assistance</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Pierce County Family Resource Centers</h3>
+        <p>Family centers may offer clothing, diapers and other basic needs; services and hours vary by location. Contact the county for a current referral.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12536491012">253-649-1012</a> · <a href="https://tpchd.org/health/family/family-support-partnership/family-support-centers/">Family Support Centers</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Pierce County Diaper Bank Network</h3>
+        <p>Network of diaper and basic-needs providers. Hours, eligibility and access rules vary; some locations require appointments or serve enrolled clients only. Check current details before visiting.</p>
+        <p><a href="https://www.pcecn.org/diaper-bank">Provider directory</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Amara Family Resource Center</h3>
+        <p>Food, diapers, baby necessities, hygiene supplies and family resources. The center is temporarily at Gates High School, 4608 128th St. E., Portables 405–406, Tacoma. Hours: Tuesday 1–5 PM; Wednesday 10 AM–5 PM; Thursday 10 AM–1 PM; Friday 10 AM–12 PM and 3–5 PM. Call to confirm before traveling.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12062601707">206-260-1707</a> or <a class="contact-link" href="tel:+12062601714">206-260-1714</a> · <a href="https://amarafamily.org/family-resource-center/">Current location and hours</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Pierce County Shelter Directory</h3>
+        <p>Current shelter options and access information. Availability changes; eligibility and referral rules vary. The Shelter Access Hub is available 24/7.</p>
+        <p>Phone: <a class="contact-link" href="tel:+12534444563">253-444-4563</a> · <a href="https://www.piercecountywa.gov/shelter">Shelter directory</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Tacoma Inclement Weather Resources</h3>
+        <p>City information for severe-weather shelter and services. Check the current city page or call 311 for active updates.</p>
+        <p>Phone: <a class="contact-link" href="tel:311">311</a> or <a class="contact-link" href="tel:+12535915000">253-591-5000</a> · <a href="https://tacoma.gov/services/inclement-weather-resources/">City resources</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Access Pierce Resource Navigation</h3>
+        <p>United Way of Pierce County connects residents with local resource information; it is a navigation service, not a direct service provider.</p>
+        <p>Phone: <a class="contact-link" href="tel:+18005724357">1-800-572-4357</a> or <a class="contact-link" href="tel:+12535724357">253-572-4357</a> · Email: <a class="contact-link" href="mailto:access@uwpc.org">access@uwpc.org</a> · <a href="https://www.uwpc.org/Get-help-now-overview">Get help</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Washington 211</h3>
+        <p>Statewide information and referral for local health and human services. Availability and eligibility are set by each provider.</p>
+        <p>Phone: <a class="contact-link" href="tel:211">211</a> or <a class="contact-link" href="tel:+18772119274">877-211-9274</a> · <a href="https://wa211.org/">wa211.org</a></p>
+      </article>
+    </section>
+    <section class="resource-section" id="community-sharing" aria-labelledby="community-sharing-heading">
+      <h2 id="community-sharing-heading">Community Resource Sharing &amp; Mutual Aid</h2>
+      <p class="resource-intro-note">These are community sharing and mutual aid networks, not confirmed holiday-assistance programs. Availability depends on community members.</p>
+      <article class="resource-entry">
+        <h3>Tacoma Community Exchange — Common Hands</h3>
+        <p>Community exchange for sharing goods and skills.</p>
+        <p><a href="https://commonhands.org/">commonhands.org</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Buy Nothing Project</h3>
+        <p>Neighborhood-based gifting and sharing. Group access and activity depend on your local community.</p>
+        <p><a href="https://buynothingproject.org/">buynothingproject.org</a> · <a href="https://www.facebook.com/search/groups/?q=Tacoma%20Buy%20Nothing">Search Tacoma Facebook groups</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Central Tacoma Buy Nothing</h3>
+        <p>Community sharing forum for Central Tacoma.</p>
+        <p><a href="https://www.reddit.com/r/CentralTacBuyNothing/">reddit.com/r/CentralTacBuyNothing</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>Tacoma Mutual Aid Collective</h3>
+        <p>Community mutual aid network. Public social pages may require an account to view; confirm current activities directly.</p>
+        <p><a href="https://www.instagram.com/tacomamutualaid/">Instagram</a> · <a href="https://www.facebook.com/TacomaMutualAidCollective">Facebook</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>The People's Assembly</h3>
+        <p>Community resource and mutual aid information.</p>
+        <p><a href="https://www.tacomapeoplesassembly.com/mutual-aid">Mutual aid information</a> · <a href="https://linktr.ee/thepeoplesassembly253">Linktree</a></p>
+      </article>
+      <article class="resource-entry">
+        <h3>350 Tacoma Community Hub</h3>
+        <p>Community hub and local connections.</p>
+        <p>Email: <a class="contact-link" href="mailto:350tacoma@gmail.com">350tacoma@gmail.com</a> · <a href="https://www.350tacoma.org/community-hub/">Community hub</a></p>
+      </article>
+    </section>
+
+    <p class="availability-note">Program details and availability can change. Some programs have limited supplies, deadlines, appointment requirements or eligibility rules. Confirm details with the organizer before traveling.</p>
+    <!-- The proposed contact section is held for Bri's review. -->
+  </main>
+
+  <footer>
+    <img src="../assets/heart.png" alt="">
+    <div>&copy; 2026 Interwoven Family Care LLC &middot; Tacoma, WA &middot; <a href="mailto:bri@interwoven.care">bri@interwoven.care</a></div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const toggle = nav.querySelector('.nav-toggle');
+    const links = nav.querySelectorAll('.nav-links a');
+
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    links.forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  </script>
+</body>
+</html>
