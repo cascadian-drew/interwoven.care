@@ -11,368 +11,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/typography.css">
-<style>
+  <link rel="stylesheet" href="../assets/resource-directory.css">
+  <style>
     :root {
-      --nav-h: 3.6rem;
-      --resource-ivory: #F6F3EE;
-      --resource-ink: #2B2B2B;
-      --resource-deep-teal: #245B56;
+      --resource-primary: #245B56;
       --resource-copper: #D98242;
       --resource-teal: #198B80;
       --resource-mulberry: #AD386D;
       --resource-peridot: #83A52B;
       --resource-gold: #E3B132;
       --resource-sapphire: #327DB0;
-      --ivory: var(--resource-ivory);
-      --ink: var(--resource-ink);
-      --nav-surface: color-mix(in srgb, var(--ifc-moss-sunlight) 28%, var(--ifc-soft-ivory));
-      --nav-action: var(--ifc-primary-action);
-      --nav-action-hover: var(--ifc-teal-hover);
-      --nav-action-text: var(--ifc-action-text-on-dark);
+      --resource-accent: var(--resource-copper);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--ivory);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+    .directory-search {
+      --resource-panel-surface: color-mix(in srgb, var(--ifc-logo-peach) 20%, var(--ifc-soft-ivory));
+      --resource-panel-border: var(--ifc-logo-peach);
+      --resource-input-border: var(--ifc-dark-peach);
     }
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--resource-deep-teal);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -999px;
-      top: 0.5rem;
-      z-index: 100;
-      padding: 0.6em 1em;
-      border-radius: 999px;
-      color: var(--ivory);
-      background: var(--resource-deep-teal);
-      font-family: "Quicksand", sans-serif;
-    }
-    .skip-link:focus { left: 0.5rem; }
-
-    /* Shared IFC navigation structure and responsive behavior. */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--nav-surface);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(43, 43, 43, 0.08);
-    }
-    .nav-inner {
-      max-width: 68rem;
-      min-height: var(--nav-h);
-      margin: 0 auto;
-      padding: 0.4rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--ink);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-size: 1.04rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .brand img { width: 30px; height: auto; }
-    .nav-links {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-    .nav-links a:not(.nav-cta) {
-      position: relative;
-      padding: 0.35rem 0;
-      color: var(--ink);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .nav-links a:not(.nav-cta)::after {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--ifc-nav-detail);
-      content: "";
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 180ms ease;
-    }
-    .nav-links a:not(.nav-cta):hover::after,
-    .nav-links a:not(.nav-cta)[aria-current]::after { transform: scaleX(1); }
-    .nav-links a.nav-inquiry { font-weight: 700; }
-    .nav-links a.nav-inquiry::after { transform: scaleX(0.36); }
-    .nav-cta {
-      padding: 0.72em 1.2em;
-      border-radius: 999px;
-      color: var(--nav-action-text);
-      background: var(--nav-action);
-      box-shadow: inset 0 1px 0 rgba(255, 253, 249, 0.34), 0 3px 12px rgba(63, 122, 115, 0.18);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .nav-cta:hover { background: var(--nav-action-hover); }
-    .nav-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      margin-left: auto;
-      padding: 10px;
-      border: 0;
-      background: none;
-      cursor: pointer;
-    }
-    .nav-toggle span {
-      display: block;
-      height: 2px;
-      margin: 5px 0;
-      border-radius: 2px;
-      background: var(--ink);
-      transition: transform 200ms ease, opacity 200ms ease;
-    }
-    .nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
-    .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    main {
-      width: min(100% - 2.5rem, 54rem);
-      margin: 0 auto;
-      padding: clamp(2.5rem, 6vw, 4.5rem) 0 4rem;
-    }
-    .intro { margin-bottom: 2.5rem; }
-    .page-eyebrow {
-      margin: 0 0 0.55rem;
-      color: #2B2B2B;
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 1.6px;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-    .page-title {
-      margin: 0;
-      color: var(--resource-deep-teal);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-size: clamp(28px, 5vw, 32px);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .intro-copy {
-      margin-top: 20px;
-      padding: 0 0 0 16px;
-      border-left: 4px solid var(--resource-copper);
-    }
-    .intro-copy p {
-      margin: 0 0 0.7rem;
-      color: #2B2B2B;
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-    .intro-copy p:last-child { margin-bottom: 0; }
-    .last-updated {
-      margin: 0.85rem 0 0 20px;
-      color: color-mix(in srgb, #2B2B2B 70%, transparent);
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .resource-navigation { margin: 0 0 3rem; }
-    .resource-navigation h2,
-    .resource-section h2,
-    .contact-section h2 {
-      margin: 0;
-      color: var(--resource-deep-teal);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .resource-navigation h2 { margin-bottom: 0.7rem; }
-    .resource-navigation ul {
-      display: grid;
-      gap: 0.38rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .resource-navigation li {
-      display: flex;
-      align-items: baseline;
-      gap: 0.65rem;
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
-    }
-    .resource-navigation li::before {
-      flex: 0 0 0.55rem;
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 50%;
-      background: var(--section-accent);
-      content: "";
-      transform: translateY(-1px);
-    }
-    .resource-navigation a,
-    .resource-entry a {
-      color: var(--resource-deep-teal);
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-      overflow-wrap: anywhere;
-    }
-    .resource-navigation a:hover,
-    .resource-entry a:hover { text-decoration-thickness: 2px; }
-
-    .resource-section { margin: 0 0 2.4rem; scroll-margin-top: 5rem; }
-    .resource-section h2 {
-      padding-bottom: 0.48rem;
-      border-bottom: 2px solid transparent;
-      border-image: var(--resource-copper) 1;
-    }
-    .resource-entry {
-      padding: 1.2rem 0;
-      border-bottom: 1px solid rgba(43, 43, 43, 0.18);
-    }
-    .resource-entry:last-child { border-bottom: 0; }
-    .resource-entry h3 {
-      margin: 0 0 0.4rem;
-      color: var(--resource-deep-teal);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    .resource-entry p {
-      margin: 0.28rem 0;
-      color: #2B2B2B;
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-    .resource-entry .date-time { font-weight: 700; }
-    .resource-entry .contact-link { color: var(--resource-deep-teal); }
-    .resource-intro-note {
-      margin: 0.9rem 0 0.25rem;
-      color: #2B2B2B;
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 15px;
-      line-height: 1.55;
-    }
-    .availability-note {
-      margin: 2rem 0 0;
-      color: #2B2B2B;
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 14px;
-      line-height: 1.55;
-    }
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      padding: 1.25rem;
-      color: #2B2B2B;
-      background: color-mix(in srgb, var(--ifc-soft-ivory) 88%, white);
-      font-family: "Trebuchet MS", sans-serif;
-      font-size: 0.9rem;
-      text-align: center;
-    }
-    footer img { width: 28px; height: auto; }
-    footer a { color: var(--resource-deep-teal); }
-
-    @media (max-width: 1080px) {
-      .nav-links { gap: 1.05rem; }
-    }
-    @media (max-width: 1020px) {
-      .nav-toggle { display: block; }
-      .nav-links {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 0.5rem 1.25rem 1.1rem;
-        background: var(--ivory);
-        border-bottom: 1px solid rgba(43, 43, 43, 0.1);
-        box-shadow: 0 14px 28px rgba(43, 43, 43, 0.1);
-      }
-      .nav.open .nav-links { display: flex; }
-      .nav-links a:not(.nav-cta) { padding: 0.7rem 0.2rem; font-size: 1.05rem; }
-      .nav-links a:not(.nav-cta)::after { display: none; }
-      .nav-links a.nav-inquiry { padding-left: 0.75rem; box-shadow: inset 3px 0 0 rgba(63, 122, 115, 0.62); }
-      .nav-cta { margin-top: 0.7rem; padding: 0.7em 1.2em; font-size: 1.05rem; text-align: center; }
-    }
-    @media (max-width: 600px) {
-      .nav-inner { padding-right: 0.85rem; padding-left: 0.85rem; }
-      .brand { font-size: 0.95rem; }
-      main { width: min(100% - 2rem, 54rem); padding-top: 2.25rem; }
-      .page-eyebrow { font-size: 10px; }
-      .resource-navigation li { font-size: 15px; }
-      footer { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  .category-accent-copper { --section-accent: var(--resource-copper); }
-    .category-accent-teal { --section-accent: var(--resource-teal); }
-    .category-accent-mulberry { --section-accent: var(--resource-mulberry); }
-    .category-accent-peridot { --section-accent: var(--resource-peridot); }
-    .category-accent-gold { --section-accent: var(--resource-gold); }
-    .category-accent-sapphire { --section-accent: var(--resource-sapphire); }
-    .category-accent-copper { --section-accent: var(--resource-copper); }
-    .category-accent-teal { --section-accent: var(--resource-teal); }
-    .category-accent-mulberry { --section-accent: var(--resource-mulberry); }
-    .category-accent-peridot { --section-accent: var(--resource-peridot); }
-    .category-accent-gold { --section-accent: var(--resource-gold); }
-    .category-accent-sapphire { --section-accent: var(--resource-sapphire); }
-    .category-accent-copper { --section-accent: var(--resource-copper); }
-    .category-accent-teal { --section-accent: var(--resource-teal); }
-    .category-accent-mulberry { --section-accent: var(--resource-mulberry); }
-    .category-accent-peridot { --section-accent: var(--resource-peridot); }
-    .category-accent-gold { --section-accent: var(--resource-gold); }
-    .category-accent-sapphire { --section-accent: var(--resource-sapphire); }
-    .resource-navigation ul { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(9,auto); grid-auto-flow: column; column-gap: 1.5rem; }
-    .resource-navigation li { min-width: 0; align-items: flex-start; }
-    .resource-navigation li::before { margin-top: 0.52rem; }
-    .resource-section h2 { border: 0; border-bottom: 2px solid var(--section-accent); border-image: none; padding-bottom: 0.48rem; }
-    .subcategory-heading { margin: 1.55rem 0 0.15rem; color: var(--resource-deep-teal); font-family: "Quicksand","Trebuchet MS",sans-serif; font-size: 18px; font-weight: 700; line-height: 1.35; }
-    .resource-entry h4 { margin: 0 0 0.4rem; color: var(--resource-deep-teal); font-family: "Quicksand","Trebuchet MS",sans-serif; font-size: 19px; font-weight: 600; line-height: 1.35; }
-    .resource-entry { border-color: rgba(43,43,43,0.18); }
-    .verification-caveat { color: var(--resource-ink); }
-    .return-to-resources { display: inline-block; margin-top: 0.55rem; color: var(--resource-deep-teal); font-family: "Trebuchet MS",sans-serif; font-size: 14px; text-decoration: underline; text-underline-offset: 0.18em; }
-    @media (max-width:600px) { .resource-navigation ul { grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; } }
+    .search-controls input { background: var(--ifc-light-surface); }
+    .directory-search :focus-visible { outline-color: var(--ifc-focus-ring); }
   </style>
 </head>
 <body>
@@ -398,7 +56,7 @@
       </div>
     </div>
   </nav>
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="intro" aria-labelledby="page-title">
     <p class="page-eyebrow">Community Resources</p>
     <h1 class="page-title" id="page-title">Pierce County Resources</h1>
@@ -406,31 +64,83 @@
       <p>I've gathered local resources to make it a little easier for families to find what they need, discover what's available, and connect with their community.</p>
       <p>Please use and share what feels useful to you.</p>
     </div>
-    <p class="last-updated">The source directories were last checked October 19–20, 2026; later additions have their own verification status. Not every listing has been independently rechecked. Confirm current eligibility, hours, contacts, and availability with each organization.</p>
   </section>
-  <nav class="resource-navigation" id="explore-resources" aria-labelledby="explore-heading">
-    <h2 id="explore-heading">Explore Resources</h2>
-    <ul>
-      <li class="category-accent-copper"><a href="#food-diapers-basic-supplies">1. Food, Diapers &amp; Basic Supplies</a></li>
-      <li class="category-accent-teal"><a href="#housing-homelessness-utilities">2. Housing, Homelessness &amp; Utilities</a></li>
-      <li class="category-accent-mulberry"><a href="#childcare-financial-benefits">3. Childcare &amp; Financial Benefits</a></li>
-      <li class="category-accent-peridot"><a href="#parenting-family-support">4. Parenting &amp; Family Support</a></li>
-      <li class="category-accent-gold"><a href="#early-childhood-development-intervention">5. Early Childhood Development &amp; Intervention</a></li>
-      <li class="category-accent-sapphire"><a href="#disability-neurodivergence-special-education">6. Disability, Neurodivergence &amp; Special Education</a></li>
-      <li class="category-accent-copper"><a href="#kinship-foster-caregiver-support">7. Kinship, Foster &amp; Caregiver Support</a></li>
-      <li class="category-accent-teal"><a href="#physical-health-dental-vision">8. Physical Health, Dental &amp; Vision</a></li>
-      <li class="category-accent-mulberry"><a href="#mental-health-crisis-recovery">9. Mental Health, Crisis &amp; Recovery</a></li>
-      <li class="category-accent-peridot"><a href="#domestic-violence-sexual-assault-family-safety">10. Domestic Violence, Sexual Assault &amp; Family Safety</a></li>
-      <li class="category-accent-gold"><a href="#legal-aid-immigration-documentation">11. Legal Aid, Immigration &amp; Documentation</a></li>
-      <li class="category-accent-sapphire"><a href="#clothing-furniture-household-essentials">12. Clothing, Furniture &amp; Household Essentials</a></li>
-      <li class="category-accent-copper"><a href="#transportation-mobility">13. Transportation &amp; Mobility</a></li>
-      <li class="category-accent-teal"><a href="#technology-internet-libraries">14. Technology, Internet &amp; Libraries</a></li>
-      <li class="category-accent-mulberry"><a href="#bipoc-lgbtqia-community-supports">15. BIPOC / LGBTQIA+ Community Supports</a></li>
-      <li class="category-accent-peridot"><a href="#play-recreation-arts-learning">16. Play, Recreation, Arts &amp; Learning</a></li>
-      <li class="category-accent-gold"><a href="#pet-care-veterinary-assistance">17. Pet Care &amp; Veterinary Assistance</a></li>
-      <li class="category-accent-sapphire"><a href="#local-businesses-worth-mentioning">18. Local Businesses Worth Mentioning</a></li>
-    </ul>
-  </nav>
+  <div class="resource-finder" id="explore-resources" tabindex="-1">
+    <form class="directory-search" id="directory-search" role="search" aria-labelledby="directory-search-label" autocomplete="off" hidden>
+      <label id="directory-search-label" for="resource-search">Search resources</label>
+      <div class="search-controls">
+        <input id="resource-search" type="search" placeholder="Try rent help or diapers" enterkeyhint="search">
+        <button type="submit">Search</button>
+      </div>
+      <div class="search-feedback" id="search-feedback" tabindex="-1">
+        <div class="search-message">
+          <p role="status"><span id="search-status"></span><span class="search-announcement" id="suggestion-announcement"></span></p>
+          <button class="suggested-search" id="suggested-search" type="button" hidden></button>
+        </div>
+        <button class="clear-search" id="clear-search" type="button" hidden>Clear search</button>
+      </div>
+    </form>
+    <section class="search-recovery" id="search-recovery" aria-labelledby="search-recovery-heading" hidden>
+      <h2 id="search-recovery-heading">Try another way</h2>
+      <ul class="recovery-resources" id="recovery-resources" role="list" hidden>
+        <li data-search-terms="food foods meal meals pantry pantries grocery groceries food-benefits" hidden>
+          <a href="#county-food-bank-directory">Pierce County Food Bank Directory</a>
+          <span>Find food banks across the county.</span>
+        </li>
+        <li data-search-terms="housing shelter shelters emergency-shelter" hidden>
+          <a href="#county-shelter-directory">Pierce County Shelter Finder</a>
+          <span>Browse countywide shelter listings.</span>
+        </li>
+      </ul>
+      <button class="broader-search" id="broader-search" type="button" hidden></button>
+    </section>
+    <div id="topic-browser">
+      <nav class="resource-navigation" aria-labelledby="explore-heading">
+        <h2 id="explore-heading">Explore Resources</h2>
+        <ul class="quick-topics" role="list">
+          <li class="category-accent-copper"><a href="#food-diapers-basic-supplies">Food</a></li>
+          <li class="category-accent-copper"><a href="#diapers-and-formula">Diapers &amp; formula</a></li>
+          <li class="category-accent-teal"><a href="#housing-homelessness-utilities">Housing &amp; shelter</a></li>
+          <li class="category-accent-teal"><a href="#help-with-utility-bills">Help with bills</a></li>
+          <li class="category-accent-mulberry"><a href="#childcare-financial-benefits">Childcare &amp; benefits</a></li>
+          <li class="category-accent-mulberry"><a href="#mental-health-crisis-recovery">Mental health &amp; crisis</a></li>
+          <li class="category-accent-peridot"><a href="#domestic-violence-sexual-assault-family-safety">Family safety</a></li>
+          <li class="category-accent-sapphire"><a href="#play-recreation-arts-learning">Family activities</a></li>
+        </ul>
+        <details class="browse-topics">
+          <summary>Browse all 18 categories</summary>
+          <ul class="category-list" role="list">
+            <li class="category-accent-copper"><a href="#food-diapers-basic-supplies">1. Food, Diapers &amp; Basic Supplies</a></li>
+            <li class="category-accent-teal"><a href="#housing-homelessness-utilities">2. Housing, Homelessness &amp; Utilities</a></li>
+            <li class="category-accent-mulberry"><a href="#childcare-financial-benefits">3. Childcare &amp; Financial Benefits</a></li>
+            <li class="category-accent-peridot"><a href="#parenting-family-support">4. Parenting &amp; Family Support</a></li>
+            <li class="category-accent-gold"><a href="#early-childhood-development-intervention">5. Early Childhood Development &amp; Intervention</a></li>
+            <li class="category-accent-sapphire"><a href="#disability-neurodivergence-special-education">6. Disability, Neurodivergence &amp; Special Education</a></li>
+            <li class="category-accent-copper"><a href="#kinship-foster-caregiver-support">7. Kinship, Foster &amp; Caregiver Support</a></li>
+            <li class="category-accent-teal"><a href="#physical-health-dental-vision">8. Physical Health, Dental &amp; Vision</a></li>
+            <li class="category-accent-mulberry"><a href="#mental-health-crisis-recovery">9. Mental Health, Crisis &amp; Recovery</a></li>
+            <li class="category-accent-peridot"><a href="#domestic-violence-sexual-assault-family-safety">10. Domestic Violence, Sexual Assault &amp; Family Safety</a></li>
+            <li class="category-accent-gold"><a href="#legal-aid-immigration-documentation">11. Legal Aid, Immigration &amp; Documentation</a></li>
+            <li class="category-accent-sapphire"><a href="#clothing-furniture-household-essentials">12. Clothing, Furniture &amp; Household Essentials</a></li>
+            <li class="category-accent-copper"><a href="#transportation-mobility">13. Transportation &amp; Mobility</a></li>
+            <li class="category-accent-teal"><a href="#technology-internet-libraries">14. Technology, Internet &amp; Libraries</a></li>
+            <li class="category-accent-mulberry"><a href="#bipoc-lgbtqia-community-supports">15. BIPOC / LGBTQIA+ Community Supports</a></li>
+            <li class="category-accent-peridot"><a href="#play-recreation-arts-learning">16. Play, Recreation, Arts &amp; Learning</a></li>
+            <li class="category-accent-gold"><a href="#pet-care-veterinary-assistance">17. Pet Care &amp; Veterinary Assistance</a></li>
+            <li class="category-accent-sapphire"><a href="#local-businesses-worth-mentioning">18. Local Businesses Worth Mentioning</a></li>
+          </ul>
+        </details>
+      </nav>
+      <details class="listing-notes">
+        <summary>When these listings were checked</summary>
+        <p class="last-updated">The source directories were last checked October 19–20, 2026; later additions have their own verification status. Not every listing has been independently rechecked. Confirm current eligibility, hours, contacts, and availability with each organization.</p>
+      </details>
+    </div>
+  </div>
+  <section class="directory-results" id="directory-results" aria-labelledby="directory-results-heading" hidden>
+    <h2 id="directory-results-heading">Search results</h2>
+    <div id="directory-matches"></div>
+  </section>
   <section class="resource-section category-accent-copper" id="food-diapers-basic-supplies" aria-labelledby="food-diapers-basic-supplies-heading">
     <h2 id="food-diapers-basic-supplies-heading">1. Food, Diapers &amp; Basic Supplies</h2>
     <h3 class="subcategory-heading">Food banks and groceries</h3>
@@ -461,7 +171,7 @@
     <article class="resource-entry"><h4>Emergency Food Network</h4>
         <p>Search the Pierce County food pantry network. Identification, income proof and citizenship documents are not required; call ahead because hours can change.</p>
         <p>Phone: <a class="contact-link" href="tel:+12535841040">253-584-1040</a> · <a href="https://www.efoodnet.org/find-food/">Find food</a></p></article>
-    <article class="resource-entry"><h4>Pierce County Food Bank Directory</h4>
+    <article class="resource-entry" id="county-food-bank-directory" tabindex="-1"><h4>Pierce County Food Bank Directory</h4>
         <p>County directory of food banks. Hours and requirements vary; call a location before visiting.</p>
         <p><a href="https://www.piercecountywa.gov/foodbanks">piercecountywa.gov/foodbanks</a></p></article>
     <h3 class="subcategory-heading">Free produce and neighborhood sharing</h3>
@@ -511,7 +221,7 @@
     <article class="resource-entry"><h4>350 Tacoma Community Hub</h4>
         <p>Community hub and local connections.</p>
         <p>Email: <a class="contact-link" href="mailto:350tacoma@gmail.com">350tacoma@gmail.com</a> · <a href="https://www.350tacoma.org/community-hub/">Community hub</a></p></article>
-    <h3 class="subcategory-heading">Diapers, formula, wipes and other baby needs or related benefits</h3>
+    <h3 class="subcategory-heading" id="diapers-and-formula" tabindex="-1">Diapers, formula, wipes and other baby needs or related benefits</h3>
     <article class="resource-entry"><h4>Pierce County Early Childhood Network (PCECN) — Diaper Bank Network</h4><p><strong>Where:</strong> 13 participating Pierce County sites</p>
 <p><strong>Help:</strong> A monthly three-day supply of diapers or pull-ups and a package of wipes for families with children ages 0–5. Site-specific access and appointment requirements apply.</p>
 <p><strong>Link:</strong> <a href="https://www.pcecn.org/diaper-bank">https://www.pcecn.org/diaper-bank</a></p></article>
@@ -538,52 +248,120 @@
     <article class="resource-entry"><h4>DSHS Diaper Related Payment — TANF/SFA households</h4><p><strong>Where:</strong> Statewide</p>
 <p><strong>Help:</strong> Under published program rules, eligible TANF/SFA households with a qualifying child under 3 may receive $100 per month per household. No separate application required; eligibility and funding conditions apply.</p>
 <p><strong>Link:</strong> <a href="https://dshs.wa.gov/diaper-related-payment-drp">https://dshs.wa.gov/diaper-related-payment-drp</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-teal" id="housing-homelessness-utilities" aria-labelledby="housing-homelessness-utilities-heading">
     <h2 id="housing-homelessness-utilities-heading">2. Housing, Homelessness &amp; Utilities</h2>
     <h3 class="subcategory-heading">Finding housing help and emergency shelter</h3>
-    <article class="resource-entry"><h4>Access Pierce (United Way of Pierce County) — Housing and resource navigation</h4><p><strong>Where:</strong> Serves Pierce County Phone: Call or text 253-572-4357; 1-800-572-4357 Help: Connects households with Coordinated Entry conversations, housing navigation, and other services. Live phone/text assistance Monday–Friday, 9 AM–4 PM. Housing referral or placement is not guaranteed. Link: <a href="https://www.piercecountywa.gov/homelessness">https://www.piercecountywa.gov/homelessness</a></p>
+    <article class="resource-entry"><h4>Access Pierce (United Way of Pierce County) — Housing and resource navigation</h4><p><strong>Where:</strong> Serves Pierce County</p>
+<p><strong>Phone:</strong> Call or text <a class="contact-link" href="tel:+12535724357">253-572-4357</a>; <a class="contact-link" href="tel:+18005724357">1-800-572-4357</a></p>
+<p><strong>Help:</strong> Connects households with Coordinated Entry conversations, housing navigation, and other services. Live phone/text assistance Monday–Friday, 9 AM–4 PM. Housing referral or placement is not guaranteed.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/homelessness">https://www.piercecountywa.gov/homelessness</a></p>
 <p>United Way of Pierce County also lists <a href="https://www.uwpc.org/Get-help-now-overview">Get Help Now</a> and <a class="contact-link" href="mailto:access@uwpc.org">access@uwpc.org</a>.</p></article>
-    <article class="resource-entry"><h4>Pierce County Shelter Access Hub — Urgent shelter assistance</h4><p><strong>Where:</strong> Pierce County Phone: 253-444-4563 (24/7) Help: Helps individuals and families locate emergency shelter options, including nights and weekends. Check current shelter listings for eligibility and referral requirements. Link: <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
-    <article class="resource-entry"><h4>Pierce County Shelter Availability &amp; Family Shelter Listings — Shelter finder</h4><p><strong>Where:</strong> Throughout Pierce County, including Tacoma, Lakewood and Spanaway Help: County listings distinguish family, individual-adult, and youth/young-adult shelter options, including providers such as Helping Hand House, LASA, Salvation Army and LIHI Village. Programs have different household eligibility, intake and referral requirements. Availability is updated on weekdays and can change before arrival; contact the provider or Shelter Access Hub before traveling. Link: <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
-    <article class="resource-entry"><h4>Associated Ministries — Coordinated Entry</h4><p><strong>Where:</strong> 901 S 13th St, Tacoma Phone: 253-383-3056 Help: Housing conversations and Coordinated Entry connections. This is housing navigation, not direct rental assistance. Walk-in service Monday, Tuesday, Thursday, Friday, 9 AM–3 PM; see provider for access details. Link: <a href="https://associatedministries.org/contact-us/">https://associatedministries.org/contact-us/</a></p></article>
+    <article class="resource-entry"><h4>Pierce County Shelter Access Hub — Urgent shelter assistance</h4><p><strong>Where:</strong> Pierce County</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12534444563">253-444-4563</a> (24/7)</p>
+<p><strong>Help:</strong> Helps individuals and families locate emergency shelter options, including nights and weekends. Check current shelter listings for eligibility and referral requirements.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
+    <article class="resource-entry" id="county-shelter-directory" tabindex="-1"><h4>Pierce County Shelter Availability &amp; Family Shelter Listings — Shelter finder</h4><p><strong>Where:</strong> Throughout Pierce County, including Tacoma, Lakewood and Spanaway</p>
+<p><strong>Help:</strong> County listings distinguish family, individual-adult, and youth/young-adult shelter options, including providers such as Helping Hand House, LASA, Salvation Army and LIHI Village. Programs have different household eligibility, intake and referral requirements. Availability is updated on weekdays and can change before arrival; contact the provider or Shelter Access Hub before traveling.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
+    <article class="resource-entry"><h4>Associated Ministries — Coordinated Entry</h4><p><strong>Where:</strong> 901 S 13th St, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533833056">253-383-3056</a></p>
+<p><strong>Help:</strong> Housing conversations and Coordinated Entry connections. This is housing navigation, not direct rental assistance. Walk-in service Monday, Tuesday, Thursday, Friday, 9 AM–3 PM; see provider for access details.</p>
+<p><strong>Link:</strong> <a href="https://associatedministries.org/contact-us/">https://associatedministries.org/contact-us/</a></p></article>
     <article class="resource-entry"><h4>Washington 211</h4>
         <p>Statewide information and referral for local health and human services. Availability and eligibility are set by each provider.</p>
         <p>Phone: <a class="contact-link" href="tel:211">211</a> or <a class="contact-link" href="tel:+18772119274">877-211-9274</a> · <a href="https://wa211.org/">wa211.org</a></p></article>
     <h3 class="subcategory-heading">Shelter specifically for families with children</h3>
-    <article class="resource-entry"><h4>Tacoma Rescue Mission — Adams Street Family Shelter</h4><p><strong>Where:</strong> Tacoma; contact before visiting (no public walk-ins) Phone: 253-592-6401; Shelter Access Hub 253-444-4563 Help: Emergency overnight family shelter for households with minor children. No walk-ups; call to be added to the waitlist. Bed availability changes. Link: <a href="https://www.trm.org/emergency-services/">https://www.trm.org/emergency-services/</a></p></article>
-    <article class="resource-entry"><h4>Catholic Community Services — Family Day Center</h4><p><strong>Where:</strong> 5050 South Tacoma Way, Tacoma Phone: 253-471-5340 Help: Family-focused Coordinated Entry access and housing resource navigation. Pierce County lists weekday service, Monday–Friday, 8 AM–3:30 PM. This is a service connection point, not a guaranteed shelter placement. Link: <a href="https://www.piercecountywa.gov/CE">https://www.piercecountywa.gov/CE</a></p></article>
-    <article class="resource-entry"><h4>St. Vincent de Paul — Family Resource Center</h4><p><strong>Where:</strong> 5050 South Tacoma Way, Tacoma Help: Housing and shelter navigation, bilingual resource support, and shower/laundry access for unhoused community members. The Family Resource Center welcomes walk-ins Monday–Friday, 9:30 AM–4:30 PM. Link: <a href="https://www.svdptacoma.org/get-help">https://www.svdptacoma.org/get-help</a></p></article>
-    <article class="resource-entry"><h4>Helping Hand House — Family emergency shelter</h4><p><strong>Where:</strong> Puyallup-area hotel placements; no public walk-in shelter address Phone: 253-307-2274 (county shelter listing) Help: Emergency shelter through Puyallup-area hotel placements for families with children under 18. Referral required; not a walk-in shelter. Begin with Pierce County Coordinated Entry at 253-572-4357 or 1-800-572-4357. Link: <a href="https://www.piercecountywa.gov/8220/Find-Shelter">https://www.piercecountywa.gov/8220/Find-Shelter</a></p></article>
-    <article class="resource-entry"><h4>Salvation Army — Family shelter</h4><p><strong>Where:</strong> 1501 6th Ave, Tacoma (program contact, not direct walk-in intake) Phone: 253-572-8452 Help: Family shelter accessed through referrals from Catholic Community Services Family Day Center (5050 South Tacoma Way; 253-471-5340); not a direct walk-in shelter. Link: <a href="https://www.piercecountywa.gov/8220/Find-Shelter">https://www.piercecountywa.gov/8220/Find-Shelter</a></p></article>
+    <article class="resource-entry"><h4>Tacoma Rescue Mission — Adams Street Family Shelter</h4><p><strong>Where:</strong> Tacoma; contact before visiting (no public walk-ins)</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535926401">253-592-6401</a>; Shelter Access Hub <a class="contact-link" href="tel:+12534444563">253-444-4563</a></p>
+<p><strong>Help:</strong> Emergency overnight family shelter for households with minor children. No walk-ups; call to be added to the waitlist. Bed availability changes.</p>
+<p><strong>Link:</strong> <a href="https://www.trm.org/emergency-services/">https://www.trm.org/emergency-services/</a></p></article>
+    <article class="resource-entry"><h4>Catholic Community Services — Family Day Center</h4><p><strong>Where:</strong> 5050 South Tacoma Way, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12534715340">253-471-5340</a></p>
+<p><strong>Help:</strong> Family-focused Coordinated Entry access and housing resource navigation. Pierce County lists weekday service, Monday–Friday, 8 AM–3:30 PM. This is a service connection point, not a guaranteed shelter placement.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/CE">https://www.piercecountywa.gov/CE</a></p></article>
+    <article class="resource-entry"><h4>St. Vincent de Paul — Family Resource Center</h4><p><strong>Where:</strong> 5050 South Tacoma Way, Tacoma</p>
+<p><strong>Help:</strong> Housing and shelter navigation, bilingual resource support, and shower/laundry access for unhoused community members. The Family Resource Center welcomes walk-ins Monday–Friday, 9:30 AM–4:30 PM.</p>
+<p><strong>Link:</strong> <a href="https://www.svdptacoma.org/get-help">https://www.svdptacoma.org/get-help</a></p></article>
+    <article class="resource-entry"><h4>Helping Hand House — Family emergency shelter</h4><p><strong>Where:</strong> Puyallup-area hotel placements; no public walk-in shelter address</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533072274">253-307-2274</a> (county shelter listing)</p>
+<p><strong>Help:</strong> Emergency shelter through Puyallup-area hotel placements for families with children under 18. Referral required; not a walk-in shelter. Begin with Pierce County Coordinated Entry at 253-572-4357 or 1-800-572-4357.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/8220/Find-Shelter">https://www.piercecountywa.gov/8220/Find-Shelter</a></p></article>
+    <article class="resource-entry"><h4>Salvation Army — Family shelter</h4><p><strong>Where:</strong> 1501 6th Ave, Tacoma (program contact, not direct walk-in intake)</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535728452">253-572-8452</a></p>
+<p><strong>Help:</strong> Family shelter accessed through referrals from Catholic Community Services Family Day Center (5050 South Tacoma Way; 253-471-5340); not a direct walk-in shelter.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/8220/Find-Shelter">https://www.piercecountywa.gov/8220/Find-Shelter</a></p></article>
     <h3 class="subcategory-heading">Help with rent and preventing eviction</h3>
-    <article class="resource-entry"><h4>Pierce County Eviction Prevention Program — Rent arrears assistance</h4><p><strong>Where:</strong> Pierce County Help: Application and monthly lottery for qualifying renters with past-due rent and an eligible eviction or pay-or-vacate notice. Eligibility includes income, lease, residency, and other requirements. Applications do not guarantee payment. Link: <a href="https://www.piercecountywa.gov/ep">https://www.piercecountywa.gov/ep</a></p></article>
-    <article class="resource-entry"><h4>St. Vincent de Paul of Tacoma–Pierce County — Emergency basic-needs assistance</h4><p><strong>Where:</strong> Pierce County; service by area/zip code Phone: 253-474-0519 (main office) Help: Case-by-case help with urgent needs that may include small rent or utility payments, rental deposits, and emergency supplies. Find the appropriate local helpline or visit the organization’s resource centers. Links: <a href="https://www.svdptacoma.org/get-help">https://www.svdptacoma.org/get-help</a> · <a href="https://www.svdptacoma.org/svdp-helpline-zip-codes">https://www.svdptacoma.org/svdp-helpline-zip-codes</a></p>
+    <article class="resource-entry"><h4>Pierce County Eviction Prevention Program — Rent arrears assistance</h4><p><strong>Where:</strong> Pierce County</p>
+<p><strong>Help:</strong> Application and monthly lottery for qualifying renters with past-due rent and an eligible eviction or pay-or-vacate notice. Eligibility includes income, lease, residency, and other requirements. Applications do not guarantee payment.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/ep">https://www.piercecountywa.gov/ep</a></p></article>
+    <article class="resource-entry"><h4>St. Vincent de Paul of Tacoma–Pierce County — Emergency basic-needs assistance</h4><p><strong>Where:</strong> Pierce County; service by area/zip code</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12534740519">253-474-0519</a> (main office)</p>
+<p><strong>Help:</strong> Case-by-case help with urgent needs that may include small rent or utility payments, rental deposits, and emergency supplies. Find the appropriate local helpline or visit the organization’s resource centers.</p>
+<p><strong>Links:</strong> <a href="https://www.svdptacoma.org/get-help">https://www.svdptacoma.org/get-help</a> · <a href="https://www.svdptacoma.org/svdp-helpline-zip-codes">https://www.svdptacoma.org/svdp-helpline-zip-codes</a></p>
 <p>Additional resource-center contact: <a class="contact-link" href="tel:+12534261710">253-426-1710</a>. Confirm which location and number serves your area.</p></article>
-    <h3 class="subcategory-heading">Energy, water and utility bills</h3>
-    <article class="resource-entry"><h4>Metropolitan Development Council (MDC) — Tacoma energy assistance</h4><p><strong>Where:</strong> For eligible households within Tacoma city limits Phone: 253-383-3921 Help: Assistance with heating and energy costs, subject to income eligibility and available funds. Current application season runs October 1, 2026–September 30, 2027 while funds last. MDC points rental-assistance requests to the county eviction-prevention program. Link: <a href="https://mdc-hope.org/energy-assistance/">https://mdc-hope.org/energy-assistance/</a></p></article>
-    <article class="resource-entry"><h4>Pierce County Energy Assistance — Outside Tacoma city limits</h4><p><strong>Where:</strong> Eligible Pierce County households outside Tacoma city limits, including parts of the University Place/Fircrest/Ruston service area Help: Assistance with qualifying heating bills. The 2026–27 priority application period is October 1–31, 2026 for seniors and people with disabilities; general applications begin November 1, 2026. Check eligibility by residence. Link: <a href="https://www.piercecountywa.gov/1280/Energy-Assistance">https://www.piercecountywa.gov/1280/Energy-Assistance</a></p></article>
-    <article class="resource-entry"><h4>Puget Sound Energy — Bill Discount Rate and HELP</h4><p><strong>Where:</strong> Eligible Puget Sound Energy customers, including customers in Pierce County Phone: 888-225-5773 Help: Income-based monthly bill discounts and potential HELP grants toward gas or electric bills. Qualification is based on account, household size, income and program rules. Link: <a href="https://www.pse.com/account-and-billing/assistance-programs/HELP-BDR">https://www.pse.com/account-and-billing/assistance-programs/HELP-BDR</a></p></article>
-    <article class="resource-entry"><h4>Tacoma Public Utilities — Payment assistance</h4><p><strong>Where:</strong> Eligible Tacoma Public Utilities account holders Phone: 253-502-8400 Help: Bill Credit Assistance Plan for qualifying households and a Discount Rate Program for eligible older adults and people receiving or qualifying for disability income. Programs have account and income rules. Link: <a href="https://www.mytpu.org/payment-billing/payment-assistance/">https://www.mytpu.org/payment-billing/payment-assistance/</a></p></article>
+    <h3 class="subcategory-heading" id="help-with-utility-bills" tabindex="-1">Energy, water and utility bills</h3>
+    <article class="resource-entry"><h4>Metropolitan Development Council (MDC) — Tacoma energy assistance</h4><p><strong>Where:</strong> For eligible households within Tacoma city limits</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533833921">253-383-3921</a></p>
+<p><strong>Help:</strong> Assistance with heating and energy costs, subject to income eligibility and available funds. Current application season runs October 1, 2026–September 30, 2027 while funds last. MDC points rental-assistance requests to the county eviction-prevention program.</p>
+<p><strong>Link:</strong> <a href="https://mdc-hope.org/energy-assistance/">https://mdc-hope.org/energy-assistance/</a></p></article>
+    <article class="resource-entry"><h4>Pierce County Energy Assistance — Outside Tacoma city limits</h4><p><strong>Where:</strong> Eligible Pierce County households outside Tacoma city limits, including parts of the University Place/Fircrest/Ruston service area</p>
+<p><strong>Help:</strong> Assistance with qualifying heating bills. The 2026–27 priority application period is October 1–31, 2026 for seniors and people with disabilities; general applications begin November 1, 2026. Check eligibility by residence.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/1280/Energy-Assistance">https://www.piercecountywa.gov/1280/Energy-Assistance</a></p></article>
+    <article class="resource-entry"><h4>Puget Sound Energy — Bill Discount Rate and HELP</h4><p><strong>Where:</strong> Eligible Puget Sound Energy customers, including customers in Pierce County</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+18882255773">888-225-5773</a></p>
+<p><strong>Help:</strong> Income-based monthly bill discounts and potential HELP grants toward gas or electric bills. Qualification is based on account, household size, income and program rules.</p>
+<p><strong>Link:</strong> <a href="https://www.pse.com/account-and-billing/assistance-programs/HELP-BDR">https://www.pse.com/account-and-billing/assistance-programs/HELP-BDR</a></p></article>
+    <article class="resource-entry"><h4>Tacoma Public Utilities — Payment assistance</h4><p><strong>Where:</strong> Eligible Tacoma Public Utilities account holders</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535028400">253-502-8400</a></p>
+<p><strong>Help:</strong> Bill Credit Assistance Plan for qualifying households and a Discount Rate Program for eligible older adults and people receiving or qualifying for disability income. Programs have account and income rules.</p>
+<p><strong>Link:</strong> <a href="https://www.mytpu.org/payment-billing/payment-assistance/">https://www.mytpu.org/payment-billing/payment-assistance/</a></p></article>
     <h3 class="subcategory-heading">Youth and young-adult housing support</h3>
-    <article class="resource-entry"><h4>The Coffee Oasis — The Loft Youth Shelter</h4><p><strong>Where:</strong> 1424 Tacoma Ave S, Tacoma Phone: 253-328-6127 (24-hour referrals/intake) Help: Short-term emergency shelter for unaccompanied young adults ages 18–24, including supportive services. The provider accepts referrals/intake calls around the clock; confirm availability before traveling. Link: <a href="https://thecoffeeoasis.com/tacomashelter/">https://thecoffeeoasis.com/tacomashelter/</a></p></article>
-    <article class="resource-entry"><h4>The Coffee Oasis — The PORT Tacoma Drop-In Center</h4><p><strong>Where:</strong> 1424 Tacoma Ave S, Tacoma Phone: 253-292-1815 Help: Youth drop-in center with connection to support, outreach, and housing-related programs; distinct from overnight shelter intake. Link: <a href="https://thecoffeeoasis.com/youthprograms/">https://thecoffeeoasis.com/youthprograms/</a></p></article>
-    <article class="resource-entry"><h4>The REACH Center — Youth and young-adult housing navigation</h4><p><strong>Where:</strong> 1314 S L St, Tacoma Phone: 253-383-3951 Help: Housing navigation and case-management programs for youth and young adults experiencing housing instability, including support for some people ages 12–24. Individual programs have different eligibility requirements. Link: <a href="https://www.reachtacoma.org/programs/housing/">https://www.reachtacoma.org/programs/housing/</a></p></article>
+    <article class="resource-entry"><h4>The Coffee Oasis — The Loft Youth Shelter</h4><p><strong>Where:</strong> 1424 Tacoma Ave S, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533286127">253-328-6127</a> (24-hour referrals/intake)</p>
+<p><strong>Help:</strong> Short-term emergency shelter for unaccompanied young adults ages 18–24, including supportive services. The provider accepts referrals/intake calls around the clock; confirm availability before traveling.</p>
+<p><strong>Link:</strong> <a href="https://thecoffeeoasis.com/tacomashelter/">https://thecoffeeoasis.com/tacomashelter/</a></p></article>
+    <article class="resource-entry"><h4>The Coffee Oasis — The PORT Tacoma Drop-In Center</h4><p><strong>Where:</strong> 1424 Tacoma Ave S, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12532921815">253-292-1815</a></p>
+<p><strong>Help:</strong> Youth drop-in center with connection to support, outreach, and housing-related programs; distinct from overnight shelter intake.</p>
+<p><strong>Link:</strong> <a href="https://thecoffeeoasis.com/youthprograms/">https://thecoffeeoasis.com/youthprograms/</a></p></article>
+    <article class="resource-entry"><h4>The REACH Center — Youth and young-adult housing navigation</h4><p><strong>Where:</strong> 1314 S L St, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533833951">253-383-3951</a></p>
+<p><strong>Help:</strong> Housing navigation and case-management programs for youth and young adults experiencing housing instability, including support for some people ages 12–24. Individual programs have different eligibility requirements.</p>
+<p><strong>Link:</strong> <a href="https://www.reachtacoma.org/programs/housing/">https://www.reachtacoma.org/programs/housing/</a></p></article>
     <h3 class="subcategory-heading">School support when housing is unstable</h3>
-    <article class="resource-entry"><h4>University Place School District — McKinney-Vento student support</h4><p><strong>Where:</strong> University Place School District students, including families in portions of south Fircrest Phone: 253-566-5600 Help: William Keith is listed by Washington OSPI as the district homeless-education liaison. Contact the district for school enrollment, stability, and support when housing is unstable. Email: <a class="contact-link" href="mailto:wkeith@upsd83.org">wkeith@upsd83.org</a> Link: <a href="https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list">https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list</a></p></article>
-    <article class="resource-entry"><h4>Tacoma Public Schools — McKinney-Vento Homeless Student Assistance</h4><p><strong>Where:</strong> Tacoma Public Schools students and families, including most of Fircrest and the Ruston area Phone: 253-571-1283 (Christiane Paget, liaison); 253-571-1249 (Katie Bouchard, middle and high school liaison) Help: Helps eligible students continue school when housing is unstable, including families doubled up with others, in motels, shelters, or vehicles. Supports enrollment and access to school and community resources. Verify district assignment for individual addresses, particularly in Fircrest. Links: <a href="https://www.tacomaschools.org/departments/mva">https://www.tacomaschools.org/departments/mva</a> · <a href="https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list">https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list</a></p></article>
-    <article class="resource-entry"><h4>Fircrest and Ruston — Finding the correct school district</h4><p><strong>Where:</strong> Fircrest and Ruston Help: Most of Fircrest is served by Tacoma Public Schools; some southern areas are served by University Place School District. Ruston-area students are served by Tacoma Public Schools. For a specific home address, confirm the serving district using the Pierce County school-district boundary map or district enrollment office before referring a family to a liaison. Links: <a href="https://www.cityoffircrest.net/about-fircrest/">https://www.cityoffircrest.net/about-fircrest/</a> · <a href="https://www.piercecountywa.gov/5350/District-Boundaries-and-Maps">https://www.piercecountywa.gov/5350/District-Boundaries-and-Maps</a></p></article>
+    <article class="resource-entry"><h4>University Place School District — McKinney-Vento student support</h4><p><strong>Where:</strong> University Place School District students, including families in portions of south Fircrest</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535665600">253-566-5600</a></p>
+<p><strong>Help:</strong> William Keith is listed by Washington OSPI as the district homeless-education liaison. Contact the district for school enrollment, stability, and support when housing is unstable.</p>
+<p><strong>Email:</strong> <a class="contact-link" href="mailto:wkeith@upsd83.org">wkeith@upsd83.org</a></p>
+<p><strong>Link:</strong> <a href="https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list">https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list</a></p></article>
+    <article class="resource-entry"><h4>Tacoma Public Schools — McKinney-Vento Homeless Student Assistance</h4><p><strong>Where:</strong> Tacoma Public Schools students and families, including most of Fircrest and the Ruston area</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535711283">253-571-1283</a> (Christiane Paget, liaison); <a class="contact-link" href="tel:+12535711249">253-571-1249</a> (Katie Bouchard, middle and high school liaison)</p>
+<p><strong>Help:</strong> Helps eligible students continue school when housing is unstable, including families doubled up with others, in motels, shelters, or vehicles. Supports enrollment and access to school and community resources. Verify district assignment for individual addresses, particularly in Fircrest.</p>
+<p><strong>Links:</strong> <a href="https://www.tacomaschools.org/departments/mva">https://www.tacomaschools.org/departments/mva</a> · <a href="https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list">https://ospi.k12.wa.us/student-success/access-opportunity-education/students-experiencing-homelessness/homeless-education-liaison-contact-list</a></p></article>
+    <article class="resource-entry"><h4>Fircrest and Ruston — Finding the correct school district</h4><p><strong>Where:</strong> Fircrest and Ruston</p>
+<p><strong>Help:</strong> Most of Fircrest is served by Tacoma Public Schools; some southern areas are served by University Place School District. Ruston-area students are served by Tacoma Public Schools. For a specific home address, confirm the serving district using the Pierce County school-district boundary map or district enrollment office before referring a family to a liaison.</p>
+<p><strong>Links:</strong> <a href="https://www.cityoffircrest.net/about-fircrest/">https://www.cityoffircrest.net/about-fircrest/</a> · <a href="https://www.piercecountywa.gov/5350/District-Boundaries-and-Maps">https://www.piercecountywa.gov/5350/District-Boundaries-and-Maps</a></p></article>
     <h3 class="subcategory-heading">Shelter and outreach for adults</h3>
-    <article class="resource-entry"><h4>Nativity House — Overnight adult shelter</h4><p><strong>Where:</strong> 702 S 14th St, Tacoma Phone: 253-502-2780 Help: Overnight shelter for adults 18 and older, with shelter access depending on openings and intake rules. Former public day-center and meal programs are not listed as currently available. Link: <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
-    <article class="resource-entry"><h4>Tacoma Rescue Mission — Adult shelter and meals</h4><p><strong>Where:</strong> 425 S Tacoma Way, Tacoma Phone: 253-383-4493 Help: Shelter programs for unaccompanied adults and public breakfast/dinner at the downtown campus. Shelter intake, access, and temporary facility arrangements vary; consult the current provider page. Link: <a href="https://www.trm.org/needhelp/">https://www.trm.org/needhelp/</a></p></article>
-    <article class="resource-entry"><h4>Sidewalk Rescue Ministry — Outreach to unhoused neighbors</h4><p><strong>Where:</strong> Tacoma outreach; no standard walk-in distribution site established Phone: 253-507-0314 Help: Outreach and distribution of food, clothing, toiletries and other practical supplies to unhoused neighbors. Contact the organization rather than assuming a scheduled distribution. Link: <a href="https://sidewalkrescue.com/">https://sidewalkrescue.com/</a></p></article>
+    <article class="resource-entry"><h4>Nativity House — Overnight adult shelter</h4><p><strong>Where:</strong> 702 S 14th St, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535022780">253-502-2780</a></p>
+<p><strong>Help:</strong> Overnight shelter for adults 18 and older, with shelter access depending on openings and intake rules. Former public day-center and meal programs are not listed as currently available.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
+    <article class="resource-entry"><h4>Tacoma Rescue Mission — Adult shelter and meals</h4><p><strong>Where:</strong> 425 S Tacoma Way, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533834493">253-383-4493</a></p>
+<p><strong>Help:</strong> Shelter programs for unaccompanied adults and public breakfast/dinner at the downtown campus. Shelter intake, access, and temporary facility arrangements vary; consult the current provider page.</p>
+<p><strong>Link:</strong> <a href="https://www.trm.org/needhelp/">https://www.trm.org/needhelp/</a></p></article>
+    <article class="resource-entry"><h4>Sidewalk Rescue Ministry — Outreach to unhoused neighbors</h4><p><strong>Where:</strong> Tacoma outreach; no standard walk-in distribution site established</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535070314">253-507-0314</a></p>
+<p><strong>Help:</strong> Outreach and distribution of food, clothing, toiletries and other practical supplies to unhoused neighbors. Contact the organization rather than assuming a scheduled distribution.</p>
+<p><strong>Link:</strong> <a href="https://sidewalkrescue.com/">https://sidewalkrescue.com/</a></p></article>
     <h3 class="subcategory-heading">Housing stability and case management</h3>
     <article class="resource-entry"><h4>Anything Helps</h4>
         <p>Ongoing, no-cost Medicaid-funded case management for people experiencing homelessness or housing instability, including eligible Pierce County residents. Active Washington Apple Health and qualifying health needs are required; housing services also require at least one housing risk factor. Services may include housing navigation and applications, benefits and ID assistance, employment support, and connections to healthcare and community services. Contact the organization for eligibility screening.</p>
         <p>Phone: <a class="contact-link" href="tel:+12068801777">206-880-1777</a> · Email: <a class="contact-link" href="mailto:admin@anything-helps.org">admin@anything-helps.org</a></p>
         <p>Website: <a href="https://www.anything-helps.org/">anything-helps.org</a> · <a href="https://www.anything-helps.org/case-management">Case management</a> · <a href="https://www.anything-helps.org/services/pierce-county">Pierce County services</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-mulberry" id="childcare-financial-benefits" aria-labelledby="childcare-financial-benefits-heading">
     <h2 id="childcare-financial-benefits-heading">3. Childcare &amp; Financial Benefits</h2>
@@ -677,7 +455,7 @@
     <article class="resource-entry"><h4>Washington Apple Health — Health coverage application</h4><p><strong>Where:</strong> Washington statewide</p>
 <p><strong>Help:</strong> Apply for free or low-cost medical coverage for qualifying children and families through Washington Healthplanfinder. Coverage and eligibility are separate from cash and child care benefits.</p>
 <p><strong>Link:</strong> <a href="https://www.wahealthplanfinder.org/us/en/my-account/my-coverage/learnapplehealth.html">https://www.wahealthplanfinder.org/us/en/my-account/my-coverage/learnapplehealth.html</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-peridot" id="parenting-family-support" aria-labelledby="parenting-family-support-heading">
     <h2 id="parenting-family-support-heading">4. Parenting &amp; Family Support</h2>
@@ -744,7 +522,7 @@
     <article class="resource-entry"><h4>University Place Presbyterian Church — MomCo parent group</h4><p><strong>Where:</strong> 8101 27th St W, University Place</p>
 <p><strong>Help:</strong> In-person gathering and connection for mothers, with age-specific child supervision registration. The church lists a 2026–27 season and a registration fee; partial scholarships may be available.</p>
 <p><strong>Link:</strong> <a href="https://uppc.churchcenter.com/registrations/events/3581402">https://uppc.churchcenter.com/registrations/events/3581402</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-gold" id="early-childhood-development-intervention" aria-labelledby="early-childhood-development-intervention-heading">
     <h2 id="early-childhood-development-intervention-heading">5. Early Childhood Development &amp; Intervention</h2>
@@ -803,14 +581,22 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12539734936">253-973-4936</a> (county-listed program contact)</p>
 <p><strong>Help:</strong> Developmental screenings for Tribal children from birth through age 6, looking at communication, movement, concepts and behavioral development. Access is through specific Tribal programs, not general walk-in enrollment.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/8464/Developmental-Supports-Services">https://www.piercecountywa.gov/8464/Developmental-Supports-Services</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-sapphire" id="disability-neurodivergence-special-education" aria-labelledby="disability-neurodivergence-special-education-heading">
     <h2 id="disability-neurodivergence-special-education-heading">6. Disability, Neurodivergence &amp; Special Education</h2>
     <h3 class="subcategory-heading">Understanding disability services and finding support</h3>
-    <article class="resource-entry"><h4>Pierce County Developmental Disabilities — Information, Outreach &amp; Referral</h4><p><strong>Where:</strong> Pierce County Help: County-supported connections to organizations offering developmental disability information, workshops, family support, system navigation and self-advocacy opportunities. Lists PC2, PAVE, Wise and Open Doors as community information providers. Link: <a href="https://www.piercecountywa.gov/4757/Find-Support">https://www.piercecountywa.gov/4757/Find-Support</a></p></article>
-    <article class="resource-entry"><h4>Pierce County Coalition for Developmental Disabilities (PC2) — Family and disability resource navigation</h4><p><strong>Where:</strong> 3716 Pacific Ave, Suite A, Tacoma Phone: 253-564-0707 Help: Family-led information, education, community connections, self-advocacy opportunities and a detailed Pierce County resource guide for people with intellectual or developmental disabilities and their families. Links: <a href="https://www.pc2online.org/">https://www.pc2online.org/</a> · <a href="https://www.pc2online.org/Resources/ResourceGuide">https://www.pc2online.org/Resources/ResourceGuide</a></p></article>
-    <article class="resource-entry"><h4>Washington DSHS Developmental Disabilities Administration (DDA) — Enrollment and service requests</h4><p><strong>Where:</strong> Statewide; Pierce County served by Region 3 Phone: 800-248-0949 (Region 3 intake) Help: Apply for developmental disability eligibility and, when enrolled, request services such as support with daily living and caregiver relief. Enrollment and authorization of specific services are separate steps. Links: <a href="https://www.dshs.wa.gov/disability-services-and-support/developmental-disabilities-services/how-enroll-dda">https://www.dshs.wa.gov/disability-services-and-support/developmental-disabilities-services/how-enroll-dda</a> · <a href="https://www.dshs.wa.gov/dda/children">https://www.dshs.wa.gov/dda/children</a></p></article>
+    <article class="resource-entry"><h4>Pierce County Developmental Disabilities — Information, Outreach &amp; Referral</h4><p><strong>Where:</strong> Pierce County</p>
+<p><strong>Help:</strong> County-supported connections to organizations offering developmental disability information, workshops, family support, system navigation and self-advocacy opportunities. Lists PC2, PAVE, Wise and Open Doors as community information providers.</p>
+<p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/4757/Find-Support">https://www.piercecountywa.gov/4757/Find-Support</a></p></article>
+    <article class="resource-entry"><h4>Pierce County Coalition for Developmental Disabilities (PC2) — Family and disability resource navigation</h4><p><strong>Where:</strong> 3716 Pacific Ave, Suite A, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535640707">253-564-0707</a></p>
+<p><strong>Help:</strong> Family-led information, education, community connections, self-advocacy opportunities and a detailed Pierce County resource guide for people with intellectual or developmental disabilities and their families.</p>
+<p><strong>Links:</strong> <a href="https://www.pc2online.org/">https://www.pc2online.org/</a> · <a href="https://www.pc2online.org/Resources/ResourceGuide">https://www.pc2online.org/Resources/ResourceGuide</a></p></article>
+    <article class="resource-entry"><h4>Washington DSHS Developmental Disabilities Administration (DDA) — Enrollment and service requests</h4><p><strong>Where:</strong> Statewide; Pierce County served by Region 3</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+18002480949">800-248-0949</a> (Region 3 intake)</p>
+<p><strong>Help:</strong> Apply for developmental disability eligibility and, when enrolled, request services such as support with daily living and caregiver relief. Enrollment and authorization of specific services are separate steps.</p>
+<p><strong>Links:</strong> <a href="https://www.dshs.wa.gov/disability-services-and-support/developmental-disabilities-services/how-enroll-dda">https://www.dshs.wa.gov/disability-services-and-support/developmental-disabilities-services/how-enroll-dda</a> · <a href="https://www.dshs.wa.gov/dda/children">https://www.dshs.wa.gov/dda/children</a></p></article>
     <article class="resource-entry"><h4>Disability Rights Washington — Disability-related legal rights information</h4><p><strong>Where:</strong> Washington statewide</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18005622702">1-800-562-2702</a></p>
 <p><strong>Help:</strong> Technical assistance about disability-related legal rights, self-advocacy strategies and resources. The organization has specific intake rules and does not handle every legal issue or guarantee representation.</p>
@@ -820,14 +606,31 @@
 <p><strong>Help:</strong> Independent information, complaint resolution and advocacy concerning services for people with developmental disabilities, including concerns about access to or quality of services.</p>
 <p><strong>Link:</strong> <a href="https://ddombuds.org/">https://ddombuds.org/</a></p></article>
     <h3 class="subcategory-heading">Family guidance, peer support and navigating systems</h3>
-    <article class="resource-entry"><h4>PAVE — Disability and special education family support</h4><p><strong>Where:</strong> Tacoma-based; statewide service Phone: 1-800-572-7368 Help: Individual guidance, parent training, workshops and resources for families navigating disability supports, education, IEPs, accommodations and transitions. Families can request support online. Link: <a href="https://wapave.org/get-help/">https://wapave.org/get-help/</a></p></article>
-    <article class="resource-entry"><h4>Open Doors for Multicultural Families — Multilingual disability family navigation</h4><p><strong>Where:</strong> King and Pierce counties Help: Culturally responsive, multilingual information and family navigation related to disability, schools, health services and community resources. Link: <a href="https://opendoorswa.org/">https://opendoorswa.org/</a></p></article>
-    <article class="resource-entry"><h4>Washington State Hands &amp; Voices — Family support for deaf and hard-of-hearing children</h4><p><strong>Where:</strong> Washington statewide Help: Parent-to-parent connections and guidance on communication options and navigating early and school-age supports, through its Guide By Your Side program. Link: <a href="https://wahandsandvoices.org/guide-by-your-side-program/">https://wahandsandvoices.org/guide-by-your-side-program/</a></p></article>
+    <article class="resource-entry"><h4>PAVE — Disability and special education family support</h4><p><strong>Where:</strong> Tacoma-based; statewide service</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+18005727368">1-800-572-7368</a></p>
+<p><strong>Help:</strong> Individual guidance, parent training, workshops and resources for families navigating disability supports, education, IEPs, accommodations and transitions. Families can request support online.</p>
+<p><strong>Link:</strong> <a href="https://wapave.org/get-help/">https://wapave.org/get-help/</a></p></article>
+    <article class="resource-entry"><h4>Open Doors for Multicultural Families — Multilingual disability family navigation</h4><p><strong>Where:</strong> King and Pierce counties</p>
+<p><strong>Help:</strong> Culturally responsive, multilingual information and family navigation related to disability, schools, health services and community resources.</p>
+<p><strong>Link:</strong> <a href="https://opendoorswa.org/">https://opendoorswa.org/</a></p></article>
+    <article class="resource-entry"><h4>Washington State Hands &amp; Voices — Family support for deaf and hard-of-hearing children</h4><p><strong>Where:</strong> Washington statewide</p>
+<p><strong>Help:</strong> Parent-to-parent connections and guidance on communication options and navigating early and school-age supports, through its Guide By Your Side program.</p>
+<p><strong>Link:</strong> <a href="https://wahandsandvoices.org/guide-by-your-side-program/">https://wahandsandvoices.org/guide-by-your-side-program/</a></p></article>
     <h3 class="subcategory-heading">Special education, IEPs, Section 504 and school support</h3>
-    <article class="resource-entry"><h4>Tacoma Public Schools — Special Education and Section 504</h4><p><strong>Where:</strong> Tacoma Public Schools district, including most Fircrest and Ruston addresses Phone: 253-571-1086 (elementary special education/504 contact) Help: District information about special education, Section 504 accommodations, family rights, records and program contacts. Families should contact their school or the district for questions about an individual student. Link: <a href="https://www.tacomaschools.org/departments/special-education/your-rights-under-section-504">https://www.tacomaschools.org/departments/special-education/your-rights-under-section-504</a></p></article>
-    <article class="resource-entry"><h4>University Place School District — Special Services and Section 504</h4><p><strong>Where:</strong> University Place School District, including portions of Fircrest Phone: 253-566-5645 Help: District information for special education, Section 504, evaluation, records and parent resources. Confirm which district serves a student&#39;s residential address. Link: <a href="https://upsd83.org/5870_3">https://upsd83.org/5870_3</a></p></article>
-    <article class="resource-entry"><h4>Washington Governor&#39;s Office of the Education Ombuds — School problem-solving support</h4><p><strong>Where:</strong> Washington statewide Help: Information and impartial assistance to families navigating concerns with public schools, including special education access, communication and possible resolution pathways. Link: <a href="https://www.oeo.wa.gov/en">https://www.oeo.wa.gov/en</a></p></article>
-    <article class="resource-entry"><h4>Washington OSPI — Special Education and Dispute Resolution</h4><p><strong>Where:</strong> Washington statewide Help: Explains public-school special education rules, family rights and formal processes including community complaints, mediation and due process. This is government information, not an individual advocate. Links: <a href="https://ospi.k12.wa.us/student-success/special-education">https://ospi.k12.wa.us/student-success/special-education</a> · <a href="https://ospi.k12.wa.us/student-success/special-education/dispute-resolution">https://ospi.k12.wa.us/student-success/special-education/dispute-resolution</a></p></article>
+    <article class="resource-entry"><h4>Tacoma Public Schools — Special Education and Section 504</h4><p><strong>Where:</strong> Tacoma Public Schools district, including most Fircrest and Ruston addresses</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535711086">253-571-1086</a> (elementary special education/504 contact)</p>
+<p><strong>Help:</strong> District information about special education, Section 504 accommodations, family rights, records and program contacts. Families should contact their school or the district for questions about an individual student.</p>
+<p><strong>Link:</strong> <a href="https://www.tacomaschools.org/departments/special-education/your-rights-under-section-504">https://www.tacomaschools.org/departments/special-education/your-rights-under-section-504</a></p></article>
+    <article class="resource-entry"><h4>University Place School District — Special Services and Section 504</h4><p><strong>Where:</strong> University Place School District, including portions of Fircrest</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535665645">253-566-5645</a></p>
+<p><strong>Help:</strong> District information for special education, Section 504, evaluation, records and parent resources. Confirm which district serves a student&#39;s residential address.</p>
+<p><strong>Link:</strong> <a href="https://upsd83.org/5870_3">https://upsd83.org/5870_3</a></p></article>
+    <article class="resource-entry"><h4>Washington Governor&#39;s Office of the Education Ombuds — School problem-solving support</h4><p><strong>Where:</strong> Washington statewide</p>
+<p><strong>Help:</strong> Information and impartial assistance to families navigating concerns with public schools, including special education access, communication and possible resolution pathways.</p>
+<p><strong>Link:</strong> <a href="https://www.oeo.wa.gov/en">https://www.oeo.wa.gov/en</a></p></article>
+    <article class="resource-entry"><h4>Washington OSPI — Special Education and Dispute Resolution</h4><p><strong>Where:</strong> Washington statewide</p>
+<p><strong>Help:</strong> Explains public-school special education rules, family rights and formal processes including community complaints, mediation and due process. This is government information, not an individual advocate.</p>
+<p><strong>Links:</strong> <a href="https://ospi.k12.wa.us/student-success/special-education">https://ospi.k12.wa.us/student-success/special-education</a> · <a href="https://ospi.k12.wa.us/student-success/special-education/dispute-resolution">https://ospi.k12.wa.us/student-success/special-education/dispute-resolution</a></p></article>
     <h3 class="subcategory-heading">Communication, sensory access and assistive technology</h3>
     <article class="resource-entry"><h4>Washington Assistive Technology Act Program (WATAP) — Device demos and lending</h4><p><strong>Where:</strong> Washington statewide; equipment can be shipped to families</p>
 <p><strong>Help:</strong> Assistance exploring tools that make communication, learning and everyday tasks more accessible. Offers equipment demonstrations and a device lending library; loans may have a nominal fee.</p>
@@ -848,10 +651,15 @@
 <p><strong>Help:</strong> Job exploration, work readiness and self-advocacy development for students and youth with disabilities. Pre-employment transition services and individually authorized vocational rehabilitation services have different requirements.</p>
 <p><strong>Link:</strong> <a href="https://www.dshs.wa.gov/dvr/student-and-youth-vr-transition-services">https://www.dshs.wa.gov/dvr/student-and-youth-vr-transition-services</a></p></article>
     <h3 class="subcategory-heading">Peer community and disability inclusion</h3>
-    <article class="resource-entry"><h4>TACID — Adult disability peer support and community</h4><p><strong>Where:</strong> 6315 S 19th St, Tacoma Phone: 253-565-9000 Help: Free nonclinical peer support, disability community, social activities and information/referrals for adults 18 and older in Pierce County, in person and online. Not a child disability program. Link: <a href="https://tacid.org/programs/">https://tacid.org/programs/</a></p></article>
+    <article class="resource-entry"><h4>TACID — Adult disability peer support and community</h4><p><strong>Where:</strong> 6315 S 19th St, Tacoma</p>
+<p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535659000">253-565-9000</a></p>
+<p><strong>Help:</strong> Free nonclinical peer support, disability community, social activities and information/referrals for adults 18 and older in Pierce County, in person and online. Not a child disability program.</p>
+<p><strong>Link:</strong> <a href="https://tacid.org/programs/">https://tacid.org/programs/</a></p></article>
     <h3 class="subcategory-heading">Local disability-resource directories</h3>
-    <article class="resource-entry"><h4>Pierce County — Autism and disability resources</h4><p><strong>Where:</strong> Pierce County Help: Directory of local and wider-area family groups, autism-related resources and disability supports. Individual group meeting details may change; consult the provider before attending. Links: <a href="https://www.piercecountywa.gov/8463/Autism-Spectrum-Disorder-Resources">https://www.piercecountywa.gov/8463/Autism-Spectrum-Disorder-Resources</a> · <a href="https://www.piercecountywa.gov/8465/Disability-Supports">https://www.piercecountywa.gov/8465/Disability-Supports</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <article class="resource-entry"><h4>Pierce County — Autism and disability resources</h4><p><strong>Where:</strong> Pierce County</p>
+<p><strong>Help:</strong> Directory of local and wider-area family groups, autism-related resources and disability supports. Individual group meeting details may change; consult the provider before attending.</p>
+<p><strong>Links:</strong> <a href="https://www.piercecountywa.gov/8463/Autism-Spectrum-Disorder-Resources">https://www.piercecountywa.gov/8463/Autism-Spectrum-Disorder-Resources</a> · <a href="https://www.piercecountywa.gov/8465/Disability-Supports">https://www.piercecountywa.gov/8465/Disability-Supports</a></p></article>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-copper" id="kinship-foster-caregiver-support" aria-labelledby="kinship-foster-caregiver-support-heading">
     <h2 id="kinship-foster-caregiver-support-heading">7. Kinship, Foster &amp; Caregiver Support</h2>
@@ -915,7 +723,7 @@
 <p><strong>Help:</strong> Explains school-of-origin, enrollment, transportation, educational stability and local school liaison pathways for students in state or Tribal foster-care arrangements. Begin with the student&#39;s school or district foster-care liaison for an individual situation.</p>
 <p><strong>Link:</strong> <a href="https://ospi.k12.wa.us/student-success/access-opportunity-education/foster-care">https://ospi.k12.wa.us/student-success/access-opportunity-education/foster-care</a></p>
 <p>---</p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-teal" id="physical-health-dental-vision" aria-labelledby="physical-health-dental-vision-heading">
     <h2 id="physical-health-dental-vision-heading">8. Physical Health, Dental &amp; Vision</h2>
@@ -972,7 +780,7 @@
 <p><strong>Help:</strong> County information on community vision help, including possible low-cost eye exams and eyeglasses through Lions-related referrals. Assistance is not guaranteed; contact the local club or listed program before making plans.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/438/Eye-Care---Free-Resources">https://www.piercecountywa.gov/438/Eye-Care---Free-Resources</a></p>
 <p>---</p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-mulberry" id="mental-health-crisis-recovery" aria-labelledby="mental-health-crisis-recovery-heading">
     <h2 id="mental-health-crisis-recovery-heading">9. Mental Health, Crisis &amp; Recovery</h2>
@@ -1031,7 +839,7 @@
 <p><strong>Help:</strong> Search for mental-health and substance-use treatment providers by location, service type, payment options and other filters. Contact a provider directly to confirm current services, intake and availability.</p>
 <p><strong>Link:</strong> <a href="https://findtreatment.gov/">https://findtreatment.gov/</a></p>
 <p>---</p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-peridot" id="domestic-violence-sexual-assault-family-safety" aria-labelledby="domestic-violence-sexual-assault-family-safety-heading">
     <h2 id="domestic-violence-sexual-assault-family-safety-heading">10. Domestic Violence, Sexual Assault &amp; Family Safety</h2>
@@ -1085,7 +893,7 @@
 <p><strong>Help:</strong> Practical safety-planning information, including technology and communication considerations for people navigating abusive relationships. Use with an advocate when individualized safety planning is needed.</p>
 <p><strong>Link:</strong> <a href="https://wscadv.org/resources/safety-planning/">https://wscadv.org/resources/safety-planning/</a></p>
 <p>---</p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-gold" id="legal-aid-immigration-documentation" aria-labelledby="legal-aid-immigration-documentation-heading">
     <h2 id="legal-aid-immigration-documentation-heading">11. Legal Aid, Immigration &amp; Documentation</h2>
@@ -1131,7 +939,7 @@
 <p><strong>Help:</strong> Official steps to replace a Social Security card or request a first card when eligible. Some people can complete a replacement request online; others must use an office and supporting documents.</p>
 <p><strong>Link:</strong> <a href="https://www.ssa.gov/number-card/replace-card">https://www.ssa.gov/number-card/replace-card</a></p>
 <p>---</p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-sapphire" id="clothing-furniture-household-essentials" aria-labelledby="clothing-furniture-household-essentials-heading">
     <h2 id="clothing-furniture-household-essentials-heading">12. Clothing, Furniture &amp; Household Essentials</h2>
@@ -1184,7 +992,7 @@
 <p><strong>Help:</strong> Case-by-case help with material needs, possible household goods and emergency expenses through local volunteer networks and resource centers. Availability varies; start with the appropriate service-area contact.</p>
 <p><strong>Links:</strong> <a href="https://www.svdptacoma.org/get-help">https://www.svdptacoma.org/get-help</a> · <a href="https://www.svdptacoma.org/svdp-helpline-zip-codes">https://www.svdptacoma.org/svdp-helpline-zip-codes</a></p>
 <p>December listing resource-center contact: <a class="contact-link" href="tel:+12534261710">253-426-1710</a>. Confirm which location and number serves your area.</p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-copper" id="transportation-mobility" aria-labelledby="transportation-mobility-heading">
     <h2 id="transportation-mobility-heading">13. Transportation &amp; Mobility</h2>
@@ -1224,7 +1032,7 @@
     <article class="resource-entry"><h4>Washington Child Passenger Safety — Car-seat inspection locator</h4><p><strong>Where:</strong> Statewide locator with Pierce County inspection stations and some virtual options</p>
 <p><strong>Help:</strong> Find a certified child passenger safety technician who can help caregivers learn to install and adjust a car seat correctly. Contact a station to confirm scheduling and its actual appointment address. A free inspection does not establish that a free replacement car seat is available.</p>
 <p><strong>Link:</strong> <a href="https://wacarseats.com/find-a-car-seat-inspection-station-in-washington/">https://wacarseats.com/find-a-car-seat-inspection-station-in-washington/</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-teal" id="technology-internet-libraries" aria-labelledby="technology-internet-libraries-heading">
     <h2 id="technology-internet-libraries-heading">14. Technology, Internet &amp; Libraries</h2>
@@ -1242,7 +1050,7 @@
     <article class="resource-entry"><h4>PCs for People — Reduced-cost computers and home internet</h4><p><strong>Where:</strong> Online purchasing and available service areas, including eligible Washington households</p>
 <p><strong>Help:</strong> Refurbished laptops or desktops and prepaid lower-cost internet plans for eligible households. Documentation of income or a qualifying assistance program and photo identification is generally needed; pricing, equipment and network coverage vary.</p>
 <p><strong>Links:</strong> <a href="https://www.pcsforpeople.org/">https://www.pcsforpeople.org/</a> · <a href="https://www.pcsforpeople.org/eligibility/">https://www.pcsforpeople.org/eligibility/</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-mulberry" id="bipoc-lgbtqia-community-supports" aria-labelledby="bipoc-lgbtqia-community-supports-heading">
     <h2 id="bipoc-lgbtqia-community-supports-heading">15. BIPOC / LGBTQIA+ Community Supports</h2>
@@ -1300,7 +1108,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533308828">253-330-8828</a></p>
 <p><strong>Help:</strong> Community cultural events, the Tacoma Moon Festival, educational programming and public remembrance of the 1885 expulsion of Tacoma&#39;s Chinese residents. Event dates vary; this is cultural and community connection rather than individual service intake.</p>
 <p><strong>Links:</strong> <a href="https://crpftacoma.org/">https://crpftacoma.org/</a> · <a href="https://crpftacoma.org/events/">https://crpftacoma.org/events/</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-peridot" id="play-recreation-arts-learning" aria-labelledby="play-recreation-arts-learning-heading">
     <h2 id="play-recreation-arts-learning-heading">16. Play, Recreation, Arts &amp; Learning</h2>
@@ -1402,7 +1210,7 @@
     <article class="resource-entry"><h4>Tacoma Arts Live — Youth performing arts and classes</h4><p><strong>Where:</strong> Tacoma; class and camp venues vary</p>
 <p><strong>Help:</strong> Acting, theater and performance experiences for children and young people. Published programs include flexible tuition choices and scholarship contacts; check upcoming sessions rather than relying on past summer schedules.</p>
 <p><strong>Link:</strong> <a href="https://www.tacomaartslive.org/education/youth-camps-classes/">https://www.tacomaartslive.org/education/youth-camps-classes/</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-gold" id="pet-care-veterinary-assistance" aria-labelledby="pet-care-veterinary-assistance-heading">
     <h2 id="pet-care-veterinary-assistance-heading">17. Pet Care &amp; Veterinary Assistance</h2>
@@ -1425,7 +1233,7 @@
     <article class="resource-entry"><h4>Animal Welfare Institute — Safe Havens for Pets directory</h4><p><strong>Where:</strong> Nationwide searchable directory, including Washington resources</p>
 <p><strong>Help:</strong> Search by location for programs that help people experiencing domestic violence or homelessness arrange safe temporary care for their pets or locate pet-inclusive shelter options. Listed providers have different intake rules; the directory does not guarantee placement.</p>
 <p><strong>Link:</strong> <a href="https://awionline.org/programs/companion-animals/safe-havens-for-pets/">https://awionline.org/programs/companion-animals/safe-havens-for-pets/</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <section class="resource-section category-accent-sapphire" id="local-businesses-worth-mentioning" aria-labelledby="local-businesses-worth-mentioning-heading">
     <h2 id="local-businesses-worth-mentioning-heading">18. Local Businesses Worth Mentioning</h2>
@@ -1526,7 +1334,7 @@
     <article class="resource-entry"><h4>Playful Artist Studios — Creative gatherings and pop-ups</h4><p><strong>Where:</strong> Tacoma, WA; event and pop-up locations vary</p>
 <p><strong>Help:</strong> Creative experiences and community-focused events centered on making, expression and connection. Check the calendar or contact the studio for current activities and participation details rather than expecting fixed drop-in hours.</p>
 <p><strong>Link:</strong> <a href="https://playfulartiststudios.com/">https://playfulartiststudios.com/</a></p></article>
-    <a class="return-to-resources" href="#explore-resources">Return to Explore Resources ↑</a>
+    <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
   </section>
   <p class="availability-note">Programs, costs, operating hours, eligibility, and availability can change. Some providers have limited capacity or require an appointment, referral, or application. Contact the organization to confirm current details before traveling or relying on a listing.</p>
 </main>
@@ -1534,29 +1342,7 @@
     <img src="../assets/heart.png" alt="">
     <div>&copy; 2026 Interwoven Family Care LLC &middot; Tacoma, WA &middot; <a href="mailto:bri@interwoven.care">bri@interwoven.care</a></div>
   </footer>
-<script>
-    const nav = document.getElementById('nav');
-    const toggle = nav.querySelector('.nav-toggle');
-    const links = nav.querySelectorAll('.nav-links a');
-
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    links.forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }));
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      }
-    });
-  </script>
+<script src="../assets/resource-directory.js" defer></script>
 </body>
 </html>
 
