@@ -3690,6 +3690,31 @@
       .start-thread article,
       .quote-card { transform: none; }
     }
+    /* Weekly Weave signup */
+    .weekly-weave { padding-top: var(--space-section-compact); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+    .weekly-weave-heading {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .weekly-weave-frame {
+      display: block;
+      width: 100%;
+      height: 650px;
+      border: 1px solid color-mix(in srgb, var(--ifc-copper) 28%, transparent);
+      border-radius: 1.15rem;
+      background: var(--ifc-soft-ivory);
+    }
+    .weekly-weave-fallback { text-align: center; margin: 1rem 0 0; }
+    @media (max-width: 600px) {
+      .weekly-weave-frame { height: 780px; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -3734,6 +3759,7 @@
         <a href="/#philosophy">Philosophy</a>
         <a href="/#about-bri">About Bri</a>
         <a href="/#faqs">FAQs</a>
+        <a href="/#weekly-weave">Weekly Weave</a>
         <a class="nav-inquiry" href="/client-inquiry/">Start an Inquiry</a>
       </div>
     </div>
@@ -4042,6 +4068,19 @@
           <a class="btn btn-call" href="/client-inquiry/">Start an Inquiry</a>
         </div>
         <p class="secondary-contact">Prefer email? You can also reach Bri at <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>.</p>
+      </div>
+    </section>
+
+
+    <section class="section weekly-weave" id="weekly-weave" aria-labelledby="weekly-weave-heading">
+      <div class="wrap">
+        <h2 class="weekly-weave-heading" id="weekly-weave-heading">Join Weekly Weave</h2>
+        <iframe class="weekly-weave-frame"
+          src="https://1e06d66b.sibforms.com/v2/serve/MUIFAJeXJP4KJhxgs-CnyA7aoGlt7vsYbqjwOtuzV6uOqDi-zPesTVQ06hLd883teY9t80Pzb9wD6y0H_DXTB6Gz-svRcbHvHw899xn4jgdIPDt3EwuF9QhD9MW7rPNt2XSjcBf4dxpDR3RFbbV48sBuVNHTnOehjAGx3emzVBB2lEn1lzILUbC7kr0ST7fBnp9e6RWQ0SYpU5O0vg=="
+          title="Join the Weekly Weave email list"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p class="weekly-weave-fallback"><a href="https://1e06d66b.sibforms.com/serve/MUIFAJeXJP4KJhxgs-CnyA7aoGlt7vsYbqjwOtuzV6uOqDi-zPesTVQ06hLd883teY9t80Pzb9wD6y0H_DXTB6Gz-svRcbHvHw899xn4jgdIPDt3EwuF9QhD9MW7rPNt2XSjcBf4dxpDR3RFbbV48sBuVNHTnOehjAGx3emzVBB2lEn1lzILUbC7kr0ST7fBnp9e6RWQ0SYpU5O0vg==">Open Weekly Weave signup on its own page</a>.</p>
       </div>
     </section>
 
