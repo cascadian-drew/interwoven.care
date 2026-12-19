@@ -700,6 +700,48 @@
       }
     }
 
+    .first-visit {
+      max-width: 42rem;
+      margin: var(--space-section-compact) auto 0;
+    }
+
+    .first-visit h3 {
+      margin: 0 0 1rem;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .first-visit p {
+      margin: 0.75rem 0 0;
+      text-wrap: pretty;
+    }
+
+    .first-visit strong {
+      color: var(--deep-teal);
+    }
+
+    /* Keep these link destinations still while the surrounding section appears. */
+    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    #first-visit:focus-visible {
+      outline: 2px dashed var(--deep-teal);
+      outline-offset: 0.25rem;
+      border-radius: 0.35rem;
+    }
+
+    .first-visit-link {
+      display: block;
+      width: fit-content;
+      padding-top: 0.65rem;
+      font-weight: 600;
+      color: var(--deep-teal);
+      text-underline-offset: 0.18em;
+    }
+
     .how-i-work-intro {
       margin: var(--space-heading-intro) auto 0;
       max-width: 48rem;
@@ -3942,6 +3984,14 @@
             <li>Review &amp; Adjust as Needed</li>
           </ol>
         </div>
+
+        <section class="first-visit" aria-labelledby="first-visit">
+          <h3 class="section-subheading anchor-target" id="first-visit" tabindex="-1">What might our first visit look like?</h3>
+          <p>Maybe your child is in the middle of building a train track when I arrive. <strong>They can keep building.</strong> An introduction can wait.</p>
+          <p>If getting dinner started is the hard part of your evening, we might decide I&rsquo;ll chop vegetables while you sit with your child and look for that last curved piece.</p>
+          <p>If you&rsquo;d rather talk before inviting someone into your home, we can start with just you and me.</p>
+          <p>Before I come over, we&rsquo;ll agree on what I&rsquo;ll help with, who&rsquo;s responsible for care, what it will cost and when we&rsquo;ll wrap up.</p>
+        </section>
       </div>
     </section>
 
@@ -4046,6 +4096,14 @@
             <h3><button class="faq-question" type="button" id="faq-next-question" aria-expanded="true" aria-controls="faq-next-answer">What happens after I inquire?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-next-answer" role="region" aria-labelledby="faq-next-question">
               <p>Introductory conversation, support recommendation, written scope and price, agreements and permissions, support, then review and adjust.</p>
+            </div>
+          </article>
+          <article class="faq-item anchor-target" id="first-visit-faq">
+            <h3><button class="faq-question" type="button" id="faq-visit-question" aria-expanded="true" aria-controls="faq-visit-answer">What if my child isn&rsquo;t ready to meet you?<span aria-hidden="true">+</span></button></h3>
+            <div class="faq-answer" id="faq-visit-answer" role="region" aria-labelledby="faq-visit-question">
+              <p>That&rsquo;s okay. You can stay together the whole time. Your child doesn&rsquo;t have to say hello, make eye contact or join in. You can tell me how they let you know when they&rsquo;d like company and when they need a little space.
+                <a class="first-visit-link" href="#first-visit">See what a first visit might look like</a>
+              </p>
             </div>
           </article>
           <article class="faq-item">
