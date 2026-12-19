@@ -695,7 +695,7 @@
     }
 
     /* Keep these link destinations still while the surrounding section appears. */
-    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target, #inquiry-faq:target, #share-interwoven:target, #referral-faq:target) {
+    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target, #inquiry-faq:target, #introductory-conversation-faq:target, #share-interwoven:target, #referral-faq:target) {
       opacity: 1;
       transform: none;
       transition: none;
@@ -801,22 +801,15 @@
       transform: translateY(-50%);
     }
 
-    @media (min-width: 720px) {
-      .how-i-work-steps li:nth-child(3) {
-        padding-inline: 0.1rem;
-      }
-
-      .how-i-work-steps li:nth-child(3)::after {
-        right: -0.98rem;
-      }
-    }
-
     @media (max-width: 719px) {
       .how-i-work-principles {
         grid-template-columns: 1fr;
         gap: 1rem;
       }
+    }
 
+    /* Give all seven steps and the arrows room before switching to a row. */
+    @media (max-width: 61rem) {
       .how-i-work-start {
         margin-top: 1.8rem;
       }
@@ -3656,7 +3649,7 @@
       border-top: 1px dashed var(--faq-thread);
     }
 
-    #faqs #faq-next-answer p + p {
+    #faqs .faq-answer p + p {
       padding-top: 0;
       border-top: 0;
     }
@@ -4036,7 +4029,7 @@
           <ol class="how-i-work-steps" aria-label="How support begins">
             <li>Start an Inquiry</li>
             <li>Have a Conversation</li>
-            <li>Get a Recommendation</li>
+            <li>Explore What Might Help</li>
             <li>Review Price &amp; Scope</li>
             <li>Agree &amp; Complete Permissions</li>
             <li>Begin Feeling Supported</li>
@@ -4179,6 +4172,15 @@
             <div class="faq-answer" id="faq-next-answer" role="region" aria-labelledby="faq-next-question">
               <p>I’ll read what you share and reply by email, text or phone, whichever you prefer. We can talk about what’s hard, what you’ve already tried and what might help.</p>
               <p>Reaching out doesn’t book a visit or commit you to services. If you’d like to move forward, we’ll agree in writing on what I’ll do and what it will cost. We’ll take care of any permissions before we start.</p>
+            </div>
+          </article>
+          <article class="faq-item anchor-target" id="introductory-conversation-faq">
+            <h3><button class="faq-question" type="button" id="faq-cost-question" aria-expanded="true" aria-controls="faq-cost-answer">Is there a charge for talking with you?<span aria-hidden="true">+</span></button></h3>
+            <div class="faq-answer" id="faq-cost-answer" role="region" aria-labelledby="faq-cost-question">
+              <p>Your introductory conversation is free. You can tell me what’s been hard, ask questions and see whether I can help.</p>
+              <p>Sometimes talking something through together is the support you need. In a paid coaching session, we can look at what you’ve tried and make a plan for what to try next. We’ll agree in writing on the work and cost before we start.
+                <a class="care-rate-link" href="/pricing/#virtual-family-coaching">See virtual coaching rates and examples</a>
+              </p>
             </div>
           </article>
           <article class="faq-item anchor-target" id="first-visit-faq">
