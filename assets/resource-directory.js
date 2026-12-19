@@ -127,20 +127,25 @@ function indexWords(text) {
   return new Set(words);
 }
 
-const vocabulary = new Set(['daycare']);
-const resourceIndex = resourceSections.flatMap(section => {
-  const category = section.querySelector('h2').textContent.replace(/^\d+\.\s*/, '');
-  return Array.from(section.querySelectorAll('.resource-entry'), element => {
-    const title = element.querySelector('h3, h4').textContent;
-    const body = Array.from(element.querySelectorAll('p'), p => p.textContent)
-      .join(' ').replace(/https?:\/\/\S+/gi, '');
-    const titleWords = indexWords(title);
-    const bodyWords = indexWords(body);
-    for (const word of [...titleWords, ...bodyWords]) vocabulary.add(word);
-    const services = new Set((element.dataset.services || '').split(' '));
-    return { element, category, titleWords, bodyWords, services };
+const vocabulary = new Set();
+function buildResourceIndex() {
+  vocabulary.clear();
+  vocabulary.add('daycare');
+  return resourceSections.flatMap(section => {
+    const category = section.querySelector('h2').textContent.replace(/^\d+\.\s*/, '');
+    return Array.from(section.querySelectorAll('.resource-entry'), element => {
+      const title = element.querySelector('h3, h4').textContent;
+      const body = Array.from(element.querySelectorAll('p'), p => p.textContent)
+        .join(' ').replace(/https?:\/\/\S+/gi, '');
+      const titleWords = indexWords(title);
+      const bodyWords = indexWords(body);
+      for (const word of [...titleWords, ...bodyWords]) vocabulary.add(word);
+      const services = new Set((element.dataset.services || '').split(' '));
+      return { element, category, titleWords, bodyWords, services };
+    });
   });
-});
+}
+let resourceIndex = buildResourceIndex();
 
 function queryTerms(phrase) {
   phrase = phrase.replace(/\b(?:i(?: am| m) looking for|can t|cannot)\b/g, ' ');
@@ -395,6 +400,45 @@ for (const panel of [topicBrowser, searchRecovery]) {
     searchInput.value = '';
     filterResources();
   });
+}
+
+// Use the published offsets, independent of the visitor's time zone. A cutoff
+// can apply to one occurrence or note without retiring the entire listing.
+function retireEndedDates(sections, now) {
+  let changed = false;
+  let next = Infinity;
+  for (const section of sections) {
+    for (const item of section.querySelectorAll('[data-end]')) {
+      const end = Date.parse(item.dataset.end);
+      if (!Number.isFinite(end)) continue;
+      if (end <= now) {
+        item.remove();
+        changed = true;
+      } else {
+        next = Math.min(next, end);
+      }
+    }
+  }
+  return { changed, next };
+}
+
+if (document.querySelector('.resource-section [data-end]')) {
+  let expiryTimer;
+  function refreshDates() {
+    clearTimeout(expiryTimer);
+    const { changed, next } = retireEndedDates(resourceSections, Date.now());
+    if (changed) {
+      resourceIndex = buildResourceIndex();
+      filterResources();
+    }
+    if (Number.isFinite(next)) {
+      // Browsers cap the duration of one timeout. Check at least daily.
+      expiryTimer = setTimeout(refreshDates, Math.max(0, Math.min(next - Date.now(), 86400000)));
+    }
+  }
+  refreshDates();
+  window.addEventListener('pageshow', refreshDates);
+  document.addEventListener('visibilitychange', refreshDates);
 }
 
 window.addEventListener('pageshow', filterResources);
