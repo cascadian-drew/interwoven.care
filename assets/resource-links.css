@@ -1,0 +1,90 @@
+/* Shared by Home, Pricing and Inquiry. The year-round link stands on its own
+   when the winter link is retired. */
+.resource-links {
+  margin-inline: auto;
+  padding: 1rem;
+  text-align: center;
+  scroll-margin-top: calc(var(--nav-h) + 0.5rem);
+  background: color-mix(in srgb, var(--ifc-moss-sunlight) 9%, var(--ifc-soft-ivory));
+}
+
+.resource-links.resource-links--banner {
+  padding: 0.5rem;
+  background: linear-gradient(110deg, #D9B14F, #FFF0BD, #EACB76, #DDB65B);
+}
+
+.resource-links p {
+  margin: 0.25rem auto 0;
+  max-width: 43rem;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.resource-links .resource-links__title {
+  margin: 0 auto;
+  color: #54243E;
+  font: 700 clamp(1.12rem, 3vw, 1.45rem)/1.25 var(--font-brand);
+}
+
+.resource-links__choices {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.45rem auto;
+}
+
+.resource-links__choices a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 1.15rem;
+  border-radius: 2rem;
+  border: 1px solid;
+  background: var(--ifc-light-surface);
+  color: var(--deep-teal);
+  font: 700 1rem/1.2 var(--font-brand);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.resource-links__choices a[href="/WinterHolidayResources/"] {
+  color: var(--ifc-mulberry);
+}
+
+.resource-links__choices a:hover {
+  background: white;
+  text-decoration-thickness: 2px;
+}
+
+.resource-links a, .resource-jump {
+  text-underline-offset: 0.15em;
+}
+
+.resource-jump { color: var(--deep-teal); }
+
+.pricing-option .resource-jump {
+  display: block;
+  width: fit-content;
+  padding-block: 0.35rem;
+  font: 700 0.95rem/1.35 var(--font-brand);
+}
+
+.pricing-option .resource-jump + p { margin-top: 0.15rem; }
+
+.resource-links:focus-visible {
+  outline: 2px dashed var(--ifc-focus-ring);
+  outline-offset: -3px;
+}
+
+@media (max-width: 560px) {
+  .resource-links__choices { gap: 0.4rem; margin-block: 0.32rem; }
+  .resource-links__choices a {
+    flex: 1 1 0;
+    max-width: 16rem;
+    padding: 0.25rem 0.45rem;
+    font-size: 0.94rem;
+  }
+  .resource-links--banner p:last-child { font-size: 0.875rem; }
+}
