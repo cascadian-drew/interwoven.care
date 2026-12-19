@@ -65,7 +65,7 @@
       <form class="directory-search" id="directory-search" role="search" aria-labelledby="directory-search-label" autocomplete="off" hidden>
         <label id="directory-search-label" for="resource-search">Search resources</label>
         <div class="search-controls">
-          <input id="resource-search" type="search" placeholder="Try holiday meal or Tacoma" enterkeyhint="search">
+          <input id="resource-search" type="search" placeholder="Try holiday meal" enterkeyhint="search">
           <button type="submit">Search</button>
         </div>
         <div class="search-feedback" id="search-feedback" tabindex="-1">
@@ -73,17 +73,23 @@
             <p role="status"><span id="search-status"></span><span class="search-announcement" id="suggestion-announcement"></span></p>
             <button class="suggested-search" id="suggested-search" type="button" hidden></button>
           </div>
+          <button class="browse-search" id="browse-search" type="button" aria-controls="topic-browser" aria-expanded="false" hidden>Browse by topic</button>
           <button class="clear-search" id="clear-search" type="button" hidden>Clear search</button>
         </div>
       </form>
+      <div class="directory-shortcuts">
+        <span>Crisis support &middot; <a href="tel:988">Call 988</a> or <a href="sms:988">text 988</a></span>
+        <a href="tel:+18007997233">Domestic violence hotline &middot; 800-799-7233</a>
+        <a href="../piercecountyresources/index.html#explore-resources">Year-round Pierce County resources</a>
+      </div>
       <section class="search-recovery" id="search-recovery" aria-labelledby="search-recovery-heading" hidden>
         <h2 id="search-recovery-heading">Try another way</h2>
         <ul class="recovery-resources" id="recovery-resources" role="list" hidden>
-          <li data-search-terms="food foods meal meals pantry pantries grocery groceries food-benefits" hidden>
+          <li data-search-terms="food foods meal meals pantry pantries grocery groceries food-benefits holiday-meal holiday-groceries" hidden>
             <a href="#county-food-bank-directory">Pierce County Food Bank Directory</a>
             <span>Find food banks across the county.</span>
           </li>
-          <li data-search-terms="housing shelter shelters emergency-shelter" hidden>
+          <li data-search-terms="housing shelter walk-in-shelter" hidden>
             <a href="#county-shelter-directory">Pierce County Shelter Finder</a>
             <span>Browse countywide shelter listings.</span>
           </li>
@@ -134,7 +140,7 @@
         <p>Free toys for children newborn through age 13. The 2026 process has changed: no online toy request form is needed. A custodial parent or legal guardian must pick up. DSHS clients receiving TANF and/or SNAP need picture ID; ECEAP or Head Start clients need a current award letter and picture ID. DSHS clients use their assigned office; ECEAP and Head Start families go to the location for their ZIP code. Check the organizer&#39;s page for locations and details.</p>
         <p><a href="https://pierce-county-wa.toysfortots.org/local-coordinator-sites/lco-sites/default.aspx?nPageID=0&amp;nPreviewInd=0&amp;nRedirectInd=3">Toys for Tots Pierce County 2026 details</a></p>
       </article>
-      <article class="resource-entry">
+      <article class="resource-entry" data-services="holiday-meal" data-search-note="For current program participants ages 13–25. Ask the center for details.">
         <h3>Coffee Oasis Family Christmas Project</h3>
         <p>The Coffee Oasis plans a December celebration with a meal and gifts for youth ages 13–25 in its programs. Gift requests are closed. Current participants can call the Tacoma center to confirm the event time and location.</p>
         <p>Phone: <a class="contact-link" href="tel:+12532921815">253-292-1815</a> · <a href="https://thecoffeeoasis.com/christmas/">Program details</a></p>
@@ -148,21 +154,21 @@
     </section>
     <section class="resource-section" id="holiday-food-meals" aria-labelledby="holiday-food-meals-heading">
       <h2 id="holiday-food-meals-heading">Holiday Food &amp; Meals</h2>
-      <article class="resource-entry">
+      <article class="resource-entry" data-services="holiday-groceries" data-search-note="Ham pickup for families while supplies last.">
         <h3>Hams for the Holidays</h3>
         <p><span class="date-time">December 22 · 12–3 PM</span></p>
         <p>Tacoma Dome Parking Lot G, accessed from Wiley Ave., Tacoma</p>
         <p>Free drive-through distribution for families experiencing food insecurity. Limit one ham per family while supplies last, with a limited supply of alternatives. No registration is required. Contact the Tacoma Dome for pickup options if you do not have a car.</p>
         <p>Phone: <a class="contact-link" href="tel:+12532723663">253-272-3663</a> · <a href="https://www.tacomadome.org/events/detail/hams-for-the-holidays-2026">Event details</a></p>
       </article>
-      <article class="resource-entry">
+      <article class="resource-entry" data-services="holiday-groceries" data-search-note="Drive-through grocery distribution.">
         <h3>Empowerment Center Tacoma Food Bank</h3>
         <p><span class="date-time">December 19 &#183; 1-3 PM</span></p>
         <p>4340 Pacific Ave., Tacoma</p>
         <p>Free drive-through groceries. The food bank uses the first and third Saturdays in November and December 2026. Staff ask how many people are in your household and load the groceries into your vehicle. Call or text the organizer about pickup options if you do not have a car.</p>
         <p>Phone: <a class="contact-link" href="tel:+12536777740">253-677-7740</a> (call or text) · <a href="https://theempctr.org/food-bank-tacoma/">Food bank details</a></p>
       </article>
-      <article class="resource-entry">
+      <article class="resource-entry" data-services="holiday-meal" data-search-note="Community dinner in Port Orchard, outside Pierce County. RSVP requested.">
         <h3>Community Christmas Dinner at A New Beginning</h3>
         <p><span class="date-time">December 20, 2026 · 5:30–7:30 PM</span></p>
         <p>4994 Bethel Rd. SE, Port Orchard, WA 98367 · Kitsap County, outside Pierce County.</p>
@@ -298,7 +304,7 @@
     </section>
     <section class="resource-section" id="winter-necessities" aria-labelledby="winter-necessities-heading">
       <h2 id="winter-necessities-heading">Winter Necessities &amp; Household Assistance</h2>
-      <article class="resource-entry">
+      <article class="resource-entry" data-services="walk-in" data-search-note="Walk-in resource centers. Financial help is considered case by case.">
         <h3>St. Vincent de Paul of Tacoma–Pierce County</h3>
         <p>Emergency assistance and basic-needs support, including clothing and household items. Financial assistance is considered case by case for Pierce County residents; walk-in resource centers are available without an appointment.</p>
         <p>Phone: <a class="contact-link" href="tel:+12534261710">253-426-1710</a> · <a href="https://www.svdptacoma.org/get-help/">Get help</a></p>
@@ -323,12 +329,12 @@
         <p>Food, diapers, baby necessities, hygiene supplies and family resources. The center is temporarily at Gates High School, 4608 128th St. E., Portables 405–406, Tacoma. Hours: Tuesday 1–5 PM; Wednesday 10 AM–5 PM; Thursday 10 AM–1 PM; Friday 10 AM–12 PM and 3–5 PM. Call to confirm before traveling.</p>
         <p>Phone: <a class="contact-link" href="tel:+12062601707">206-260-1707</a> or <a class="contact-link" href="tel:+12062601714">206-260-1714</a> · <a href="https://amarafamily.org/family-resource-center/">Current location and hours</a></p>
       </article>
-      <article class="resource-entry" id="county-shelter-directory" tabindex="-1">
+      <article class="resource-entry" data-services="shelter-finder" data-search-note="Call the Shelter Access Hub to ask about intake and current openings." id="county-shelter-directory" tabindex="-1">
         <h3>Pierce County Shelter Directory</h3>
         <p>Current shelter options and access information. Availability changes; eligibility and referral rules vary. The Shelter Access Hub is available 24/7.</p>
         <p>Phone: <a class="contact-link" href="tel:+12534444563">253-444-4563</a> · <a href="https://www.piercecountywa.gov/shelter">Shelter directory</a></p>
       </article>
-      <article class="resource-entry">
+      <article class="resource-entry" data-services="shelter-weather" data-search-note="Check whether severe-weather services are active before traveling.">
         <h3>Tacoma Inclement Weather Resources</h3>
         <p>City information for severe-weather shelter and services. Check the current city page or call 311 for active updates.</p>
         <p>Phone: <a class="contact-link" href="tel:311">311</a> or <a class="contact-link" href="tel:+12535915000">253-591-5000</a> · <a href="https://tacoma.gov/services/inclement-weather-resources/">City resources</a></p>

@@ -27,6 +27,7 @@ const searchStatus = document.getElementById('search-status');
 const suggestionButton = document.getElementById('suggested-search');
 const suggestionAnnouncement = document.getElementById('suggestion-announcement');
 const clearSearch = document.getElementById('clear-search');
+const browseSearch = document.getElementById('browse-search');
 const topicBrowser = document.getElementById('topic-browser');
 const searchRecovery = document.getElementById('search-recovery');
 const recoveryResources = document.getElementById('recovery-resources');
@@ -39,32 +40,56 @@ const searchResults = document.getElementById('directory-results');
 const searchMatches = document.getElementById('directory-matches');
 const resourceSections = Array.from(document.querySelectorAll('.resource-section'));
 
-// Match common ways of asking for a service to wording already in the directory.
+// For these requests only a reviewed data-services tag can make a direct
+// match. Keep tags and access notes with each listing when updating it.
+// The alternatives below are shown separately, never counted as matches.
+const serviceSearches = new Map([
+  ['shelter', ['shelter-finder', 'shelter-weather']],
+  ['walk-in', []],
+  ['walk-in-shelter', ['shelter-finder']],
+  ['rent-assistance', []],
+  ['childcare', ['childcare-support']],
+  ['drop-off-childcare', ['childcare-finder']],
+  ['drop-in-childcare', ['childcare-finder']],
+  ['free-childcare', ['childcare-subsidy', 'childcare-finder']],
+  ['respite', []],
+  ['suicide-support', []],
+  ['crisis-line', []],
+  ['domestic-violence', ['dv-pet-support']],
+  ['dv-hotline', []],
+  ['holiday-meal', ['holiday-groceries']],
+  ['holiday-groceries', []]
+]);
+
+const serviceMessages = new Map([
+  ['walk-in-shelter', 'No listing here confirms walk-in shelter intake. Ask about intake before traveling.'],
+  ['drop-off-childcare', 'No listing here confirms drop-off care. Ask a provider whether you can leave and what arrangements are needed.'],
+  ['drop-in-childcare', 'No listing here confirms drop-in care. Ask about registration and timing.'],
+  ['free-childcare', 'No listing here confirms free childcare. Ask about eligibility, fees and any copayment.'],
+  ['shelter', 'No shelter program matches here. Check intake rules and openings before traveling.'],
+  ['rent-assistance', 'No rent payment program matches this search. Check the directory link or try fewer words.'],
+  ['suicide-support', 'For crisis support, call or text 988 using the links below.'],
+  ['crisis-line', 'For crisis support, call or text 988 using the links below.'],
+  ['dv-hotline', 'You can reach the National Domestic Violence Hotline using the link below.'],
+  ['domestic-violence', 'You can reach the National Domestic Violence Hotline using the link below.']
+]);
+
 const searchTopics = [
-  {
-    term: 'childcare',
-    query: /\b(?:child ?care|day ?care)\b/g,
-    listing: /\b(?:child ?care|day ?care)\b/
-  },
-  {
-    term: 'rent-assistance',
-    query: /\b(?:help with (?:my )?rent|pay(?:ing)? (?:my )?rent|rent(?:al)? (?:assistance|help|relief))\b/g,
-    listing: /\b(?:eviction prevention|rent(?:al)? (?:(?:arrears )?assistance|relief|payments?)|rent or utility payments)\b/
-  },
+  { term: 'childcare', query: /\b(?:child ?care|day ?care)\b/g },
+  { term: 'rent-assistance', query: /\b(?:help with (?:my )?rent|pay(?:ing)? (?:my )?rent|(?:direct )?rent(?:al)? (?:arrears )?(?:assistance|help|relief|payments?)|rent)\b/g },
+  { term: 'walk-in', query: /\bwalk ?(?:ins?|ups?)\b/g },
+  { term: 'shelter', query: /\b(?:(?:emergency |overnight |homeless )?shelters?(?: (?:for )?(?:tonight|right now))?|(?:somewhere|a place) to (?:sleep|stay) tonight)\b/g },
+  { term: 'domestic-violence', query: /\b(?:dv|d v|ipv|escape abuse|leave an abusive relationship|(?:domestic|(?:intimate )?partner|dating) (?:violence|abuse))\b/g },
+  { term: 'suicide-support', query: /\b(?:9 8 8|988|suicide|suicidal(?: thoughts)?)(?: (?:and )?(?:prevention|crisis|lifeline|hot ?line|help ?line|line|support|number))*\b/g },
+  { term: 'crisis-line', query: /\b(?:mental health )?crisis (?:hot ?line|help ?line|line|number)\b/g },
+  { term: 'hotline', query: /\b(?:hot ?lines?|help ?lines?)(?: number)?\b/g },
+  { term: 'respite', query: /\brespite(?: care)?\b/g },
+  { term: 'holiday-meal', query: /\b(?:christmas|holiday) (?:meals?|dinners?|supper)\b/g },
+  { term: 'holiday-groceries', query: /\b(?:christmas|holiday) (?:groceries|food)\b/g },
   {
     term: 'utility-bills',
     query: /\b(?:(?:help with |pay(?:ing)? )?(?:my )?(?:power|electric(?:ity)?|heating|energy|utility) bills?|(?:energy|utility) assistance)\b/g,
     listing: /\b(?:energy assistance|utility assistance|heating bills?|energy costs|electric bills?|utility payments?|bill credits?|bill discounts?|payment assistance)\b/
-  },
-  {
-    term: 'emergency-shelter',
-    query: /\b(?:shelter (?:for )?(?:tonight|right now)|emergency shelter|overnight shelter|(?:somewhere|a place) to (?:sleep|stay) tonight)\b/g,
-    listing: /\b(?:shelter access hub|shelter finder|urgent shelter assistance|emergency (?:overnight )?(?:family )?shelter|overnight (?:adult |family )?shelter)\b/
-  },
-  {
-    term: 'domestic-violence',
-    query: /\b(?:escape abuse|leave an abusive relationship|domestic violence)\b/g,
-    listing: /\b(?:domestic(?:(?: and| or) sexual)? violence|intimate partner violence)\b/
   },
   {
     term: 'food-benefits',
@@ -97,7 +122,7 @@ function indexWords(text) {
   const words = searchWords(text);
   const phrase = words.join(' ');
   for (const { term, listing } of searchTopics) {
-    if (listing.test(phrase)) words.push(term);
+    if (listing?.test(phrase)) words.push(term);
   }
   return new Set(words);
 }
@@ -112,7 +137,8 @@ const resourceIndex = resourceSections.flatMap(section => {
     const titleWords = indexWords(title);
     const bodyWords = indexWords(body);
     for (const word of [...titleWords, ...bodyWords]) vocabulary.add(word);
-    return { element, category, titleWords, bodyWords };
+    const services = new Set((element.dataset.services || '').split(' '));
+    return { element, category, titleWords, bodyWords, services };
   });
 });
 
@@ -121,7 +147,25 @@ function queryTerms(phrase) {
   for (const { term, query } of searchTopics) {
     phrase = phrase.replace(query, term);
   }
-  return [...new Set(phrase.split(' ').filter(word => word && !fillerWords.has(word)))];
+  // Keep every other qualifier (including the city) when matching a
+  // service. A family may put the access condition before or after it.
+  const services = new Map();
+  function qualify(service, condition, qualified) {
+    if (phrase.split(' ').includes(service) && condition.test(phrase)) {
+      services.set(qualified, service);
+      phrase = phrase.replace(condition, ' ');
+    }
+  }
+  qualify('shelter', /\b(?:walk-in|without (?:a )?referral|no referral(?: required)?)\b/, 'walk-in-shelter');
+  qualify('childcare', /\b(?:free|no cost|at no charge)\b/, 'free-childcare');
+  qualify('childcare', /\bdrop ?off\b/, 'drop-off-childcare');
+  qualify('childcare', /\bdrop ?in\b/, 'drop-in-childcare');
+  qualify('domestic-violence', /\b(?:hotline|crisis-line|phone number)\b/, 'dv-hotline');
+
+  const terms = new Set(phrase.split(' ').filter(word => word && !fillerWords.has(word)));
+  if (terms.has('shelter') && terms.delete('families')) terms.add('family');
+  for (const service of services.values()) terms.delete(service);
+  return [...services.keys(), ...terms];
 }
 
 function hasPrefix(words, term) {
@@ -132,10 +176,12 @@ function hasPrefix(words, term) {
   return false;
 }
 
-function scoreListing({ titleWords, bodyWords }, terms) {
+function scoreListing({ titleWords, bodyWords, services }, terms) {
   let score = 0;
   for (const term of terms) {
+    if (serviceSearches.has(term) && !services.has(term)) return 0;
     if (titleWords.has(term)) score += 8;
+    else if (services.has(term)) score += 4;
     else if (hasPrefix(titleWords, term)) score += 4;
     else if (bodyWords.has(term)) score += 2;
     else if (hasPrefix(bodyWords, term)) score += 1;
@@ -145,12 +191,29 @@ function scoreListing({ titleWords, bodyWords }, terms) {
 }
 
 function matchingListings(terms) {
-  if (terms.length === 0) return [];
-  return resourceIndex
-    .map(entry => ({ entry, score: scoreListing(entry, terms) }))
-    .filter(result => result.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map(result => result.entry);
+  const matches = [];
+  const related = [];
+  if (terms.length) {
+    const service = terms.find(term => serviceSearches.get(term)?.length);
+    const alternatives = serviceSearches.get(service);
+    const filters = terms.filter(term => term !== service);
+    for (const entry of resourceIndex) {
+      const score = scoreListing(entry, terms);
+      if (score) {
+        matches.push({ entry, score });
+      } else if (alternatives?.some(tag => entry.services.has(tag)) &&
+                 (!filters.length || scoreListing(entry, filters))) {
+        related.push(entry);
+      }
+    }
+  }
+  matches.sort((a, b) => b.score - a.score);
+  return { matches: matches.map(result => result.entry), related };
+}
+
+function hasResults(terms) {
+  const { matches, related } = matchingListings(terms);
+  return matches.length + related.length > 0;
 }
 
 function isOneEditAway(word, candidate) {
@@ -178,16 +241,16 @@ function suggestSearch(input, terms) {
     const correctedQuery = input.replace(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu, token =>
       searchWords(token)[0] === typo ? word : token);
     const correctedTerms = queryTerms(searchWords(correctedQuery).join(' '));
-    if (!resourceIndex.some(entry => scoreListing(entry, correctedTerms) > 0)) continue;
+    if (!hasResults(correctedTerms)) continue;
     if (suggestion) return '';
     suggestion = correctedQuery;
   }
   return suggestion;
 }
 
-function renderMatches(matches) {
+function renderMatches(matches, related) {
   const fragment = document.createDocumentFragment();
-  for (const { element, category } of matches) {
+  function appendResult({ element, category }) {
     const result = element.cloneNode(true);
     result.removeAttribute('id');
     result.removeAttribute('tabindex');
@@ -196,6 +259,12 @@ function renderMatches(matches) {
     const title = document.createElement('h3');
     title.textContent = originalTitle.textContent;
     originalTitle.replaceWith(title);
+    if (element.dataset.searchNote) {
+      const note = document.createElement('p');
+      note.className = 'result-note';
+      note.textContent = element.dataset.searchNote;
+      title.after(note);
+    }
 
     const label = document.createElement('p');
     label.className = 'result-category';
@@ -203,8 +272,19 @@ function renderMatches(matches) {
     result.prepend(label);
     fragment.append(result);
   }
+  matches.forEach(appendResult);
+  if (related.length) {
+    if (matches.length) {
+      const heading = document.createElement('h2');
+      heading.className = 'related-heading';
+      heading.textContent = 'Related help';
+      fragment.append(heading);
+    }
+    related.forEach(appendResult);
+  }
+  searchResults.querySelector('h2').textContent = matches.length ? 'Search results' : 'Related help';
   searchMatches.replaceChildren(fragment);
-  searchResults.hidden = matches.length === 0;
+  searchResults.hidden = !matches.length && !related.length;
 }
 
 let suggestedQuery = '';
@@ -222,7 +302,7 @@ function updateRecovery(phrase, terms, noMatches) {
   if (noMatches) {
     const withoutPlace = phrase.replace(placePattern, ' ').replace(/\s+/g, ' ').trim();
     const broaderTerms = queryTerms(withoutPlace);
-    if (withoutPlace !== phrase && resourceIndex.some(entry => scoreListing(entry, broaderTerms) > 0)) {
+    if (withoutPlace !== phrase && hasResults(broaderTerms)) {
       countywideQuery = withoutPlace;
     }
   }
@@ -238,34 +318,42 @@ function filterResources() {
   const phrase = searchWords(input).join(' ');
   const searching = phrase.length > 0;
   const terms = queryTerms(phrase);
-  const matches = matchingListings(terms);
-  const noMatches = searching && matches.length === 0;
-  suggestedQuery = noMatches ? suggestSearch(input, terms) : '';
+  const { matches, related } = matchingListings(terms);
+  const noMatches = searching && !matches.length;
+  const empty = noMatches && !related.length;
+  suggestedQuery = empty ? suggestSearch(input, terms) : '';
   const suggestionLabel = suggestedQuery ? 'Did you mean “' + suggestedQuery + '”?' : '';
 
   for (const section of resourceSections) section.hidden = searching;
-  topicBrowser.hidden = matches.length > 0;
+  topicBrowser.hidden = Boolean(matches.length || related.length);
+  browseSearch.hidden = !topicBrowser.hidden;
+  browseSearch.setAttribute('aria-expanded', 'false');
   searchFeedback.classList.toggle('has-query', searching);
   suggestionButton.hidden = !suggestedQuery;
   suggestionButton.textContent = suggestionLabel;
   suggestionAnnouncement.textContent = suggestionLabel ? ' ' + suggestionLabel : '';
-  clearSearch.hidden = !searching;
-  renderMatches(matches);
-  updateRecovery(phrase, terms, noMatches);
+  clearSearch.hidden = !input;
+  renderMatches(matches, related);
+  updateRecovery(phrase, terms, empty);
 
-  if (!searching) {
-    searchStatus.textContent = '';
-  } else if (matches.length === 0) {
-    searchStatus.textContent = suggestedQuery || !searchRecovery.hidden
-      ? 'No matching listings. Try one of the options below.'
-      : 'No matching listings. Try fewer words or browse by topic below.';
-  } else {
-    const message = [matches.length === 1 ? '1 matching listing.' : matches.length + ' matching listings.'];
+  const message = [];
+  if (matches.length) {
+    message.push(matches.length === 1 ? '1 matching listing.' : matches.length + ' matching listings.');
     if (/\b(?:near me|nearby)\b/.test(phrase)) message.push('Add a city to narrow these results.');
-    if (terms.includes('emergency-shelter') && /\b(?:tonight|right now)\b/.test(phrase)) {
-      message.push('Contact the provider to ask about current openings.');
-    }
-    searchStatus.textContent = message.join(' ');
+    if (terms.includes('shelter')) message.push('Call first to check intake rules and openings.');
+  } else if (noMatches) {
+    const guidance = terms.map(term => serviceMessages.get(term)).find(Boolean);
+    message.push(guidance || 'No matching listings here.');
+    if (empty && !guidance) message.push('Try fewer words or browse by topic below.');
+  }
+  if (related.length) message.push(related.length === 1 ? '1 related resource below.' : related.length + ' related resources below.');
+  searchStatus.textContent = message.join(' ');
+  if (terms.includes('walk-in-shelter') || terms.includes('shelter')) {
+    const hub = document.createElement('a');
+    hub.className = 'shelter-call';
+    hub.href = 'tel:+12534444563';
+    hub.textContent = 'Call the Shelter Access Hub at 253‑444‑4563';
+    searchStatus.append(' ', hub);
   }
   return searching;
 }
@@ -294,7 +382,12 @@ broaderSearch.addEventListener('click', () => {
   searchInput.focus();
 });
 
-// Restore the directory before following a shortcut from an empty search.
+browseSearch.addEventListener('click', () => {
+  topicBrowser.hidden = !topicBrowser.hidden;
+  browseSearch.setAttribute('aria-expanded', String(!topicBrowser.hidden));
+});
+
+// Restore the directory before following a shortcut from a search.
 for (const panel of [topicBrowser, searchRecovery]) {
   panel.addEventListener('click', event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

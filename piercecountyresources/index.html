@@ -77,17 +77,23 @@
           <p role="status"><span id="search-status"></span><span class="search-announcement" id="suggestion-announcement"></span></p>
           <button class="suggested-search" id="suggested-search" type="button" hidden></button>
         </div>
+        <button class="browse-search" id="browse-search" type="button" aria-controls="topic-browser" aria-expanded="false" hidden>Browse by topic</button>
         <button class="clear-search" id="clear-search" type="button" hidden>Clear search</button>
       </div>
     </form>
+    <div class="directory-shortcuts">
+      <span>Crisis support &middot; <a href="tel:988">Call 988</a> or <a href="sms:988">text 988</a></span>
+      <a href="tel:+18007997233">Domestic violence hotline &middot; 800-799-7233</a>
+      <a href="../WinterHolidayResources/index.html#explore-resources">Winter holiday resources</a>
+    </div>
     <section class="search-recovery" id="search-recovery" aria-labelledby="search-recovery-heading" hidden>
       <h2 id="search-recovery-heading">Try another way</h2>
       <ul class="recovery-resources" id="recovery-resources" role="list" hidden>
-        <li data-search-terms="food foods meal meals pantry pantries grocery groceries food-benefits" hidden>
+        <li data-search-terms="food foods meal meals pantry pantries grocery groceries food-benefits holiday-meal holiday-groceries" hidden>
           <a href="#county-food-bank-directory">Pierce County Food Bank Directory</a>
           <span>Find food banks across the county.</span>
         </li>
-        <li data-search-terms="housing shelter shelters emergency-shelter" hidden>
+        <li data-search-terms="housing shelter walk-in-shelter" hidden>
           <a href="#county-shelter-directory">Pierce County Shelter Finder</a>
           <span>Browse countywide shelter listings.</span>
         </li>
@@ -257,14 +263,14 @@
 <p><strong>Help:</strong> Connects households with Coordinated Entry conversations, housing navigation, and other services. Live phone/text assistance Monday–Friday, 9 AM–4 PM. Housing referral or placement is not guaranteed.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/homelessness">https://www.piercecountywa.gov/homelessness</a></p>
 <p>United Way of Pierce County also lists <a href="https://www.uwpc.org/Get-help-now-overview">Get Help Now</a> and <a class="contact-link" href="mailto:access@uwpc.org">access@uwpc.org</a>.</p></article>
-    <article class="resource-entry"><h4>Pierce County Shelter Access Hub — Urgent shelter assistance</h4><p><strong>Where:</strong> Pierce County</p>
+    <article class="resource-entry" data-services="shelter-finder" data-search-note="Call the Shelter Access Hub to ask where to start and what is open."><h4>Pierce County Shelter Access Hub — Urgent shelter assistance</h4><p><strong>Where:</strong> Pierce County</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12534444563">253-444-4563</a> (24/7)</p>
 <p><strong>Help:</strong> Helps individuals and families locate emergency shelter options, including nights and weekends. Check current shelter listings for eligibility and referral requirements.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
-    <article class="resource-entry" id="county-shelter-directory" tabindex="-1"><h4>Pierce County Shelter Availability &amp; Family Shelter Listings — Shelter finder</h4><p><strong>Where:</strong> Throughout Pierce County, including Tacoma, Lakewood and Spanaway</p>
+    <article class="resource-entry" data-services="shelter-finder" data-search-note="Check intake rules and call before traveling." id="county-shelter-directory" tabindex="-1"><h4>Pierce County Shelter Availability &amp; Family Shelter Listings — Shelter finder</h4><p><strong>Where:</strong> Throughout Pierce County, including Tacoma, Lakewood and Spanaway</p>
 <p><strong>Help:</strong> County listings distinguish family, individual-adult, and youth/young-adult shelter options, including providers such as Helping Hand House, LASA, Salvation Army and LIHI Village. Programs have different household eligibility, intake and referral requirements. Availability is updated on weekdays and can change before arrival; contact the provider or Shelter Access Hub before traveling.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
-    <article class="resource-entry"><h4>Associated Ministries — Coordinated Entry</h4><p><strong>Where:</strong> 901 S 13th St, Tacoma</p>
+    <article class="resource-entry" data-services="walk-in" data-search-note="Walk-in housing navigation. Ask about Coordinated Entry."><h4>Associated Ministries — Coordinated Entry</h4><p><strong>Where:</strong> 901 S 13th St, Tacoma</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533833056">253-383-3056</a></p>
 <p><strong>Help:</strong> Housing conversations and Coordinated Entry connections. This is housing navigation, not direct rental assistance. Walk-in service Monday, Tuesday, Thursday, Friday, 9 AM–3 PM; see provider for access details.</p>
 <p><strong>Link:</strong> <a href="https://associatedministries.org/contact-us/">https://associatedministries.org/contact-us/</a></p></article>
@@ -272,7 +278,7 @@
         <p>Statewide information and referral for local health and human services. Availability and eligibility are set by each provider.</p>
         <p>Phone: <a class="contact-link" href="tel:211">211</a> or <a class="contact-link" href="tel:+18772119274">877-211-9274</a> · <a href="https://wa211.org/">wa211.org</a></p></article>
     <h3 class="subcategory-heading">Shelter specifically for families with children</h3>
-    <article class="resource-entry"><h4>Tacoma Rescue Mission — Adams Street Family Shelter</h4><p><strong>Where:</strong> Tacoma; contact before visiting (no public walk-ins)</p>
+    <article class="resource-entry" data-services="shelter" data-search-note="Families with minor children. Call for the waitlist. No walk-ins."><h4>Tacoma Rescue Mission — Adams Street Family Shelter</h4><p><strong>Where:</strong> Tacoma; contact before visiting (no public walk-ins)</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535926401">253-592-6401</a>; Shelter Access Hub <a class="contact-link" href="tel:+12534444563">253-444-4563</a></p>
 <p><strong>Help:</strong> Emergency overnight family shelter for households with minor children. No walk-ups; call to be added to the waitlist. Bed availability changes.</p>
 <p><strong>Link:</strong> <a href="https://www.trm.org/emergency-services/">https://www.trm.org/emergency-services/</a></p></article>
@@ -280,22 +286,22 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12534715340">253-471-5340</a></p>
 <p><strong>Help:</strong> Family-focused Coordinated Entry access and housing resource navigation. Pierce County lists weekday service, Monday–Friday, 8 AM–3:30 PM. This is a service connection point, not a guaranteed shelter placement.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/CE">https://www.piercecountywa.gov/CE</a></p></article>
-    <article class="resource-entry"><h4>St. Vincent de Paul — Family Resource Center</h4><p><strong>Where:</strong> 5050 South Tacoma Way, Tacoma</p>
+    <article class="resource-entry" data-services="walk-in" data-search-note="Walk-in resource center for navigation and other services."><h4>St. Vincent de Paul — Family Resource Center</h4><p><strong>Where:</strong> 5050 South Tacoma Way, Tacoma</p>
 <p><strong>Help:</strong> Housing and shelter navigation, bilingual resource support, and shower/laundry access for unhoused community members. The Family Resource Center welcomes walk-ins Monday–Friday, 9:30 AM–4:30 PM.</p>
 <p><strong>Link:</strong> <a href="https://www.svdptacoma.org/get-help">https://www.svdptacoma.org/get-help</a></p></article>
-    <article class="resource-entry"><h4>Helping Hand House — Family emergency shelter</h4><p><strong>Where:</strong> Puyallup-area hotel placements; no public walk-in shelter address</p>
+    <article class="resource-entry" data-services="shelter" data-search-note="Families with children under 18. A referral is required."><h4>Helping Hand House — Family emergency shelter</h4><p><strong>Where:</strong> Puyallup-area hotel placements; no public walk-in shelter address</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533072274">253-307-2274</a> (county shelter listing)</p>
 <p><strong>Help:</strong> Emergency shelter through Puyallup-area hotel placements for families with children under 18. Referral required; not a walk-in shelter. Begin with Pierce County Coordinated Entry at 253-572-4357 or 1-800-572-4357.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/8220/Find-Shelter">https://www.piercecountywa.gov/8220/Find-Shelter</a></p></article>
-    <article class="resource-entry"><h4>Salvation Army — Family shelter</h4><p><strong>Where:</strong> 1501 6th Ave, Tacoma (program contact, not direct walk-in intake)</p>
+    <article class="resource-entry" data-services="shelter" data-search-note="Start with the Family Day Center for a referral. No direct walk-ins."><h4>Salvation Army — Family shelter</h4><p><strong>Where:</strong> 1501 6th Ave, Tacoma (program contact, not direct walk-in intake)</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535728452">253-572-8452</a></p>
 <p><strong>Help:</strong> Family shelter accessed through referrals from Catholic Community Services Family Day Center (5050 South Tacoma Way; 253-471-5340); not a direct walk-in shelter.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/8220/Find-Shelter">https://www.piercecountywa.gov/8220/Find-Shelter</a></p></article>
     <h3 class="subcategory-heading">Help with rent and preventing eviction</h3>
-    <article class="resource-entry"><h4>Pierce County Eviction Prevention Program — Rent arrears assistance</h4><p><strong>Where:</strong> Pierce County</p>
+    <article class="resource-entry" data-services="rent-assistance" data-search-note="Past-due rent and an eligible notice are required. Applying does not guarantee payment."><h4>Pierce County Eviction Prevention Program — Rent arrears assistance</h4><p><strong>Where:</strong> Pierce County</p>
 <p><strong>Help:</strong> Application and monthly lottery for qualifying renters with past-due rent and an eligible eviction or pay-or-vacate notice. Eligibility includes income, lease, residency, and other requirements. Applications do not guarantee payment.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/ep">https://www.piercecountywa.gov/ep</a></p></article>
-    <article class="resource-entry"><h4>St. Vincent de Paul of Tacoma–Pierce County — Emergency basic-needs assistance</h4><p><strong>Where:</strong> Pierce County; service by area/zip code</p>
+    <article class="resource-entry" data-services="rent-assistance" data-search-note="Ask the helpline for your ZIP code about one-time help with a small amount of rent."><h4>St. Vincent de Paul of Tacoma–Pierce County — Emergency basic-needs assistance</h4><p><strong>Where:</strong> Pierce County; service by area/zip code</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12534740519">253-474-0519</a> (main office)</p>
 <p><strong>Help:</strong> Case-by-case help with urgent needs that may include small rent or utility payments, rental deposits, and emergency supplies. Find the appropriate local helpline or visit the organization’s resource centers.</p>
 <p><strong>Links:</strong> <a href="https://www.svdptacoma.org/get-help">https://www.svdptacoma.org/get-help</a> · <a href="https://www.svdptacoma.org/svdp-helpline-zip-codes">https://www.svdptacoma.org/svdp-helpline-zip-codes</a></p>
@@ -317,7 +323,7 @@
 <p><strong>Help:</strong> Bill Credit Assistance Plan for qualifying households and a Discount Rate Program for eligible older adults and people receiving or qualifying for disability income. Programs have account and income rules.</p>
 <p><strong>Link:</strong> <a href="https://www.mytpu.org/payment-billing/payment-assistance/">https://www.mytpu.org/payment-billing/payment-assistance/</a></p></article>
     <h3 class="subcategory-heading">Youth and young-adult housing support</h3>
-    <article class="resource-entry"><h4>The Coffee Oasis — The Loft Youth Shelter</h4><p><strong>Where:</strong> 1424 Tacoma Ave S, Tacoma</p>
+    <article class="resource-entry" data-services="shelter" data-search-note="For unaccompanied young adults ages 18–24. Call about intake."><h4>The Coffee Oasis — The Loft Youth Shelter</h4><p><strong>Where:</strong> 1424 Tacoma Ave S, Tacoma</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533286127">253-328-6127</a> (24-hour referrals/intake)</p>
 <p><strong>Help:</strong> Short-term emergency shelter for unaccompanied young adults ages 18–24, including supportive services. The provider accepts referrals/intake calls around the clock; confirm availability before traveling.</p>
 <p><strong>Link:</strong> <a href="https://thecoffeeoasis.com/tacomashelter/">https://thecoffeeoasis.com/tacomashelter/</a></p></article>
@@ -343,11 +349,11 @@
 <p><strong>Help:</strong> Most of Fircrest is served by Tacoma Public Schools; some southern areas are served by University Place School District. Ruston-area students are served by Tacoma Public Schools. For a specific home address, confirm the serving district using the Pierce County school-district boundary map or district enrollment office before referring a family to a liaison.</p>
 <p><strong>Links:</strong> <a href="https://www.cityoffircrest.net/about-fircrest/">https://www.cityoffircrest.net/about-fircrest/</a> · <a href="https://www.piercecountywa.gov/5350/District-Boundaries-and-Maps">https://www.piercecountywa.gov/5350/District-Boundaries-and-Maps</a></p></article>
     <h3 class="subcategory-heading">Shelter and outreach for adults</h3>
-    <article class="resource-entry"><h4>Nativity House — Overnight adult shelter</h4><p><strong>Where:</strong> 702 S 14th St, Tacoma</p>
+    <article class="resource-entry" data-services="shelter" data-search-note="Adults 18 and older. Check intake rules and openings first."><h4>Nativity House — Overnight adult shelter</h4><p><strong>Where:</strong> 702 S 14th St, Tacoma</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535022780">253-502-2780</a></p>
 <p><strong>Help:</strong> Overnight shelter for adults 18 and older, with shelter access depending on openings and intake rules. Former public day-center and meal programs are not listed as currently available.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/shelter">https://www.piercecountywa.gov/shelter</a></p></article>
-    <article class="resource-entry"><h4>Tacoma Rescue Mission — Adult shelter and meals</h4><p><strong>Where:</strong> 425 S Tacoma Way, Tacoma</p>
+    <article class="resource-entry" data-services="shelter" data-search-note="For unaccompanied adults. Confirm the current intake location."><h4>Tacoma Rescue Mission — Adult shelter and meals</h4><p><strong>Where:</strong> 425 S Tacoma Way, Tacoma</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533834493">253-383-4493</a></p>
 <p><strong>Help:</strong> Shelter programs for unaccompanied adults and public breakfast/dinner at the downtown campus. Shelter intake, access, and temporary facility arrangements vary; consult the current provider page.</p>
 <p><strong>Link:</strong> <a href="https://www.trm.org/needhelp/">https://www.trm.org/needhelp/</a></p></article>
@@ -365,28 +371,28 @@
   <section class="resource-section category-accent-mulberry" id="childcare-financial-benefits" aria-labelledby="childcare-financial-benefits-heading">
     <h2 id="childcare-financial-benefits-heading">3. Childcare &amp; Financial Benefits</h2>
     <h3 class="subcategory-heading">Finding child care</h3>
-    <article class="resource-entry"><h4>Child Care Aware of Washington — Child care referrals, including changing schedules</h4><p><strong>Where:</strong> Statewide; Family Center supports Pierce County families</p>
+    <article class="resource-entry" data-services="childcare-support childcare-finder" data-search-note="Ask about providers that fit your schedule. Confirm drop-off rules and fees with the provider."><h4>Child Care Aware of Washington — Child care referrals, including changing schedules</h4><p><strong>Where:</strong> Statewide; Family Center supports Pierce County families</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18004461114">1-800-446-1114</a></p>
 <p><strong>Help:</strong> Search for child care by location, age, schedule and family needs; discuss provider options, subsidies and what to consider when choosing care. Ask about evenings, weekends, shifting work schedules or specific care needs where providers report those options. Listings and search results do not guarantee openings.</p>
 <p><strong>Links:</strong> <a href="https://childcareawarewa.org/family-services/">https://childcareawarewa.org/family-services/</a> · <a href="https://www.childcarefinderwa.org/">https://www.childcarefinderwa.org/</a></p></article>
-    <article class="resource-entry"><h4>DCYF Child Care Check — Provider licensing and history</h4><p><strong>Where:</strong> Washington statewide</p>
+    <article class="resource-entry" data-services="childcare-support" data-search-note="Look up a provider’s license and inspection history."><h4>DCYF Child Care Check — Provider licensing and history</h4><p><strong>Where:</strong> Washington statewide</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18664824325">1-866-482-4325</a></p>
 <p><strong>Help:</strong> Look up licensed child care and early-learning programs, licensing status, inspections and substantiated complaints. This is an information tool, not an availability guarantee.</p>
 <p><strong>Link:</strong> <a href="https://www.dcyf.wa.gov/services/earlylearning-childcare/child-care-check">https://www.dcyf.wa.gov/services/earlylearning-childcare/child-care-check</a></p></article>
     <h3 class="subcategory-heading">Before- and after-school childcare</h3>
-    <article class="resource-entry"><h4>Tacoma Public Schools — Tacoma Childcare Collaborative</h4><p><strong>Where:</strong> Participating Tacoma Public Schools elementary schools, including schools serving the Ruston area and much of Fircrest</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="Before and after school at participating elementary schools."><h4>Tacoma Public Schools — Tacoma Childcare Collaborative</h4><p><strong>Where:</strong> Participating Tacoma Public Schools elementary schools, including schools serving the Ruston area and much of Fircrest</p>
 <p><strong>Help:</strong> Licensed before- and after-school childcare for kindergarten-enrolled children ages 5–12, delivered by Boys &amp; Girls Clubs of South Puget Sound, YMCA, Champions and Prime Time. The school directory identifies which provider serves each school and transportation arrangements. 2026–27 school-year program hours are before school from 7:15 AM and after school until 6 PM. DCYF subsidy accepted.</p>
 <p><strong>Link:</strong> <a href="https://www.tacomaschools.org/departments/before-and-after-school-childcare">https://www.tacomaschools.org/departments/before-and-after-school-childcare</a></p></article>
-    <article class="resource-entry"><h4>University Place — UP Latchkey school-age care</h4><p><strong>Where:</strong> University Place School District area, including some Fircrest families</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="School-age care. Ask UP Latchkey about enrollment and fees."><h4>University Place — UP Latchkey school-age care</h4><p><strong>Where:</strong> University Place School District area, including some Fircrest families</p>
 <p><strong>Help:</strong> University Place School District&#39;s 2026 back-to-school resource page refers families seeking before- or after-school childcare to UP Latchkey and explicitly states that Latchkey is not district-affiliated. Families should inquire directly about sites, schedules, eligibility, rates and openings.</p>
 <p><strong>Link:</strong> <a href="https://upsd83.org/welcome-back-2026">https://upsd83.org/welcome-back-2026</a></p></article>
-    <article class="resource-entry"><h4>Boys &amp; Girls Clubs of South Puget Sound — School-age childcare</h4><p><strong>Where:</strong> Several Tacoma elementary schools</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="School-age care at participating locations."><h4>Boys &amp; Girls Clubs of South Puget Sound — School-age childcare</h4><p><strong>Where:</strong> Several Tacoma elementary schools</p>
 <p><strong>Help:</strong> Before- and after-school care at locations including Downing, Manitou Park, Stafford, Larchmont and Reed elementary schools. School assignment, transportation and enrollment differ by site; DCYF subsidy accepted.</p>
 <p><strong>Link:</strong> <a href="https://www.bgcsps.org/join-a-club/childcare">https://www.bgcsps.org/join-a-club/childcare</a></p></article>
-    <article class="resource-entry"><h4>YMCA of Pierce and Kitsap Counties — Before- and after-school care</h4><p><strong>Where:</strong> Participating Tacoma and Pierce County elementary schools</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="School-age care at participating locations."><h4>YMCA of Pierce and Kitsap Counties — Before- and after-school care</h4><p><strong>Where:</strong> Participating Tacoma and Pierce County elementary schools</p>
 <p><strong>Help:</strong> School-age care at locations including Bryant Montessori, DeLong, Franklin, Geiger Montessori, Grant, Point Defiance, Sherman, Skyline and Washington elementary schools. The provider also lists programs in Clover Park School District. Confirm each site&#39;s age group and availability.</p>
 <p><strong>Link:</strong> <a href="https://www.ymcapkc.org/child-care/before-and-after-school">https://www.ymcapkc.org/child-care/before-and-after-school</a></p></article>
-    <article class="resource-entry"><h4>Champions and Prime Time — Tacoma elementary school care</h4><p><strong>Where:</strong> Tacoma Public Schools sites</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="School-age care at participating locations."><h4>Champions and Prime Time — Tacoma elementary school care</h4><p><strong>Where:</strong> Tacoma Public Schools sites</p>
 <p><strong>Help:</strong> Champions serves groups of schools through Blix, Fawcett, Whitman and Whittier sites. Prime Time serves Browns Point, Crescent Heights, Northeast Tacoma and Lowell schools. Families can use the Tacoma Childcare Collaborative page to find program registration links.</p>
 <p><strong>Link:</strong> <a href="https://www.tacomaschools.org/departments/before-and-after-school-childcare">https://www.tacomaschools.org/departments/before-and-after-school-childcare</a></p></article>
     <h3 class="subcategory-heading">Head Start and Early Head Start — Local programs</h3>
@@ -394,30 +400,30 @@
 <p><strong>Phone:</strong> Call or text <a class="contact-link" href="tel:+12537787820">253-778-7820</a></p>
 <p><strong>Help:</strong> Home visiting and parent-child playgroups for eligible pregnant people and families with children from birth to age 3. Applications are accepted year-round, with selection based on priority and available space. This is not drop-off childcare.</p>
 <p><strong>Link:</strong> <a href="https://ehshomebased.psesd.org/apply">https://ehshomebased.psesd.org/apply</a></p></article>
-    <article class="resource-entry"><h4>Tacoma Community College — Early Learning Center</h4><p><strong>Where:</strong> Tacoma Community College main campus, Tacoma</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="Campus program. Enrollment priorities and eligibility apply."><h4>Tacoma Community College — Early Learning Center</h4><p><strong>Where:</strong> Tacoma Community College main campus, Tacoma</p>
 <p><strong>Email:</strong> <a class="contact-link" href="mailto:earlylearningcenter@tacomacc.edu">earlylearningcenter@tacomacc.edu</a></p>
 <p><strong>Help:</strong> Campus early-learning and childcare for eligible families, including ECEAP and Early Head Start childcare-partnership pathways. TCC students receive enrollment priority; staff and community families may also apply. Placement depends on available age-appropriate spaces and program eligibility.</p>
 <p><strong>Links:</strong> <a href="https://www.tacomacc.edu/tcc-life/around-campus/early_learning_center">https://www.tacomacc.edu/tcc-life/around-campus/early_learning_center</a> · <a href="https://www.tacomacc.edu/tcc-life/campus-services/childcare/elcenrollment">https://www.tacomacc.edu/tcc-life/campus-services/childcare/elcenrollment</a></p></article>
     <h3 class="subcategory-heading">Childcare for college-going parents</h3>
-    <article class="resource-entry"><h4>Pierce College — Child Development Centers</h4><p><strong>Where:</strong> Pierce College Fort Steilacoom and Puyallup campuses</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="Campus program. Ask about age limits, rates and openings."><h4>Pierce College — Child Development Centers</h4><p><strong>Where:</strong> Pierce College Fort Steilacoom and Puyallup campuses</p>
 <p><strong>Phone:</strong> Basic Needs team <a class="contact-link" href="tel:+12538643190">253-864-3190</a></p>
 <p><strong>Help:</strong> Child development center care for children approximately 12 months through kindergarten age, with rates for students, staff and community families. The centers identify WCCC subsidy, CCAMPIS and military fee-assistance possibilities; contact the program for current funding and enrollment.</p>
 <p><strong>Links:</strong> <a href="https://www.pierce.ctc.edu/about/campus-information/cdc/index.html">https://www.pierce.ctc.edu/about/campus-information/cdc/index.html</a> · <a href="https://www.pierce.ctc.edu/student-life-support/parc/childcare.html">https://www.pierce.ctc.edu/student-life-support/parc/childcare.html</a></p></article>
     <h3 class="subcategory-heading">Childcare and fee assistance for military families</h3>
-    <article class="resource-entry"><h4>JBLM Child &amp; Youth Services — Parent Central Services</h4><p><strong>Where:</strong> Joint Base Lewis-McChord, Lewis Main</p>
+    <article class="resource-entry" data-services="childcare" data-search-note="For eligible military-connected families."><h4>JBLM Child &amp; Youth Services — Parent Central Services</h4><p><strong>Where:</strong> Joint Base Lewis-McChord, Lewis Main</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12539662977">253-966-2977</a></p>
 <p><strong>Help:</strong> Entry point for eligible military-connected families to request child development center, family childcare, hourly and before/after-school care. Eligibility depends on sponsor status; request care and manage waitlists through MilitaryChildCare.com.</p>
 <p><strong>Links:</strong> <a href="https://jblm.armymwr.com/programs/parentcentral">https://jblm.armymwr.com/programs/parentcentral</a> · <a href="https://jblm.armymwr.com/programs/parent-outreach-services/finding-and-requesting-child-care">https://jblm.armymwr.com/programs/parent-outreach-services/finding-and-requesting-child-care</a></p></article>
-    <article class="resource-entry"><h4>Military Child Care in Your Neighborhood — Fee assistance</h4><p><strong>Where:</strong> Eligible military households seeking approved community childcare</p>
+    <article class="resource-entry" data-services="childcare-support" data-search-note="Fee assistance for eligible military households."><h4>Military Child Care in Your Neighborhood — Fee assistance</h4><p><strong>Where:</strong> Eligible military households seeking approved community childcare</p>
 <p><strong>Help:</strong> Military fee assistance may offset qualifying off-base childcare costs when on-base care is unavailable or other rules apply. The process and administrator depend on service branch; begin with MilitaryChildCare.com and the relevant branch program. This does not establish eligibility for IFC services.</p>
 <p><strong>Links:</strong> <a href="https://www.childcareaware.org/fee-assistancerespite/military-families/army/afa-program/">https://www.childcareaware.org/fee-assistancerespite/military-families/army/afa-program/</a> · <a href="https://jblm.armymwr.com/programs/parent-outreach-services/fees-and-financial-assistance">https://jblm.armymwr.com/programs/parent-outreach-services/fees-and-financial-assistance</a></p></article>
-    <article class="resource-entry"><h4>Military OneSource — Childcare search services</h4>
+    <article class="resource-entry" data-services="childcare-support" data-search-note="Eligible military families can search the directory for free. Childcare fees are separate."><h4>Military OneSource — Childcare search services</h4>
 <p><strong>Who:</strong> Military families in the United States who qualify for Military OneSource services</p>
 <p><strong>Help:</strong> Free access to directories for hourly in-home care and licensed childcare centers. Sign in to Military OneSource to obtain the access code, then register separately with the search service. Free directory access does not pay childcare fees or confirm fee-assistance eligibility, local openings or an individual provider’s suitability.</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18003429647">800-342-9647</a> for help with options and account access.</p>
 <p><strong>Link:</strong> <a href="https://www.militaryonesource.mil/benefits/childcare-search-services/">Military OneSource childcare search and eligibility</a></p></article>
     <h3 class="subcategory-heading">Help paying for child care</h3>
-    <article class="resource-entry"><h4>Working Connections Child Care (WCCC) — Child care subsidy</h4><p><strong>Where:</strong> Washington statewide</p>
+    <article class="resource-entry" data-services="childcare-support childcare-subsidy" data-search-note="A subsidy may cover some costs. A copayment may apply."><h4>Working Connections Child Care (WCCC) — Child care subsidy</h4><p><strong>Where:</strong> Washington statewide</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18446268687">844-626-8687</a></p>
 <p><strong>Help:</strong> Helps eligible families pay for participating child care while working, attending school or participating in approved training or employment programs. Families may have a copayment. Apply before a provider is selected if needed; approval and provider participation are separate decisions. Families experiencing homelessness may qualify for additional provisions.</p>
 <p><strong>Link:</strong> <a href="https://www.dcyf.wa.gov/services/earlylearning-childcare/getting-help/wccc">https://www.dcyf.wa.gov/services/earlylearning-childcare/getting-help/wccc</a></p></article>
@@ -485,14 +491,14 @@
 <p><strong>Help:</strong> Explains how home languages support learning and how families and educators can work together to support multilingual children. The toolkit is written primarily for preschool through third-grade educators, and families can use the starter guide to talk with teachers and caregivers about keeping their home languages part of the day.</p>
 <p><strong>Link:</strong> <a href="https://www.multilinguallearningtoolkit.org/starter-guide/">Read the Multilingual Learning Toolkit starter guide</a></p></article>
     <h3 class="subcategory-heading">Family resource centers and navigation</h3>
-    <article class="resource-entry"><h4>Tacoma-Pierce County Health Department — Family Resource Center locator</h4><p><strong>Where:</strong> Nine Pierce County centers, including Eastside and Hilltop in Tacoma</p>
+    <article class="resource-entry" data-services="childcare-support"><h4>Tacoma-Pierce County Health Department — Family Resource Center locator</h4><p><strong>Where:</strong> Nine Pierce County centers, including Eastside and Hilltop in Tacoma</p>
 <p><strong>Help:</strong> Find Pierce County family resource centers offering parenting programs and connections to food, diapers, health coverage, childcare and other practical help. This is a countywide location finder; Eastside and Hilltop are detailed separately below. The Family Support Partnership overview links to related family support and parenting resources.</p>
 <p><strong>Links:</strong> <a href="https://tpchd.org/health/family/family-support-partnership/family-support-centers/">https://tpchd.org/health/family/family-support-partnership/family-support-centers/</a> · <a href="https://tpchd.org/health/family/family-support-partnership/">https://tpchd.org/health/family/family-support-partnership/</a></p></article>
     <article class="resource-entry"><h4>Eastside Family Resource Center — Family and parenting programs</h4><p><strong>Where:</strong> 3569 E Roosevelt Ave, Tacoma</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12536491012">253-649-1012</a></p>
 <p><strong>Help:</strong> Parenting education, family resource navigation, and connections to food, diapers, WIC and health benefits.</p>
 <p><strong>Link:</strong> <a href="https://tpchd.org/health/family/family-support-partnership/family-support-centers/">https://tpchd.org/health/family/family-support-partnership/family-support-centers/</a></p></article>
-    <article class="resource-entry"><h4>Hilltop / Multicultural Child and Family Hope Center — Family and father support</h4><p><strong>Where:</strong> 2021 S 19th St, Tacoma (general family center; diaper pickup location may differ)</p>
+    <article class="resource-entry" data-services="childcare-support"><h4>Hilltop / Multicultural Child and Family Hope Center — Family and father support</h4><p><strong>Where:</strong> 2021 S 19th St, Tacoma (general family center; diaper pickup location may differ)</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535936641">253-593-6641</a></p>
 <p><strong>Help:</strong> Parenting programs, father involvement, parent support groups, parent-child visitation supports, and connections to childcare, housing and basic needs. Program requirements vary.</p>
 <p><strong>Link:</strong> <a href="https://tpchd.org/health/family/family-support-partnership/family-support-centers/">https://tpchd.org/health/family/family-support-partnership/family-support-centers/</a></p></article>
@@ -534,7 +540,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12065478570">206-547-8570</a></p>
 <p><strong>Help:</strong> Facilitated parent connection groups, including newborn-parent groups and occasional Tacoma parent meetups. Check the current registration calendar for Tacoma offerings.</p>
 <p><strong>Links:</strong> <a href="https://peps.org/programs">https://peps.org/programs</a> · <a href="https://pepsportal.peps.org/acls/peps/groups">https://pepsportal.peps.org/acls/peps/groups</a></p></article>
-    <article class="resource-entry"><h4>University Place Presbyterian Church — MomCo parent group</h4><p><strong>Where:</strong> 8101 27th St W, University Place</p>
+    <article class="resource-entry" data-services="childcare-support" data-search-note="Parent group with child supervision. Check registration before attending."><h4>University Place Presbyterian Church — MomCo parent group</h4><p><strong>Where:</strong> 8101 27th St W, University Place</p>
 <p><strong>Help:</strong> In-person gathering and connection for mothers, with age-specific child supervision registration. The church lists a 2026–27 season and a registration fee; partial scholarships may be available. Its registration page displayed “Registration closed” when checked December 14, 2026. Email <a class="contact-link" href="mailto:uppc.mops@gmail.com">uppc.mops@gmail.com</a> about current joining and childcare options before attending.</p>
 <p><strong>Link:</strong> <a href="https://uppc.churchcenter.com/registrations/events/3581402">https://uppc.churchcenter.com/registrations/events/3581402</a></p></article>
     <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
@@ -693,14 +699,14 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12535654484">253-565-4484</a>; Family Support Services <a class="contact-link" href="tel:+12537785536">253-778-5536</a></p>
 <p><strong>Help:</strong> Kinship navigation, practical and financial resource connections, and peer support for grandparents and other relatives raising children. HopeSparks also operates HopesCloset, which provides clothing, diapers, personal-care and school supplies to families referred by their HopeSparks provider; it is not an open public shopping site.</p>
 <p><strong>Links:</strong> <a href="https://hopesparks.org/programs/family-support-services/">https://hopesparks.org/programs/family-support-services/</a> · <a href="https://hopesparks.org/programs/hopescloset/">https://hopesparks.org/programs/hopescloset/</a> · <a href="https://www.piercecountywa.gov/690/Support-Groups">https://www.piercecountywa.gov/690/Support-Groups</a></p></article>
-    <article class="resource-entry"><h4>Pierce County — Grandparents Raising Grandchildren Resource Guide</h4><p><strong>Where:</strong> Pierce County</p>
+    <article class="resource-entry" data-services="childcare-support"><h4>Pierce County — Grandparents Raising Grandchildren Resource Guide</h4><p><strong>Where:</strong> Pierce County</p>
 <p><strong>Help:</strong> County resource guide for grandparents and other relatives raising children, covering financial benefits, childcare, school support, health care and local kinship contacts.</p>
 <p><strong>Link:</strong> <a href="https://www.piercecountywa.gov/470/Grandparents-Raising-Grandchildren">https://www.piercecountywa.gov/470/Grandparents-Raising-Grandchildren</a></p></article>
-    <article class="resource-entry"><h4>Washington DSHS — Kinship Care Resources</h4><p><strong>Where:</strong> Washington statewide; local services vary</p>
+    <article class="resource-entry" data-services="childcare-support"><h4>Washington DSHS — Kinship Care Resources</h4><p><strong>Where:</strong> Washington statewide; local services vary</p>
 <p><strong>Help:</strong> Starting point for relatives and family friends raising children, with links to kinship navigators, benefits, childcare and Tribal kinship resources.</p>
 <p><strong>Link:</strong> <a href="https://dshs.wa.gov/adult-and-aging-services/caregiving-resources/kinship-care">https://dshs.wa.gov/adult-and-aging-services/caregiving-resources/kinship-care</a></p></article>
     <h3 class="subcategory-heading">Kinship and foster caregiver support</h3>
-    <article class="resource-entry"><h4>Amara — Kinship, Foster Caregiver and Family Support</h4><p><strong>Where:</strong> Programs serving parts of Pierce County; eligibility and service areas differ</p>
+    <article class="resource-entry" data-services="childcare-support"><h4>Amara — Kinship, Foster Caregiver and Family Support</h4><p><strong>Where:</strong> Programs serving parts of Pierce County; eligibility and service areas differ</p>
 <p><strong>Email:</strong> <a class="contact-link" href="mailto:caregiversupport@amarafamily.org">caregiversupport@amarafamily.org</a></p>
 <p><strong>Help:</strong> Kinship and foster caregiver guidance, peer support and connections to school, childcare and health resources. Amara&#39;s formal kinship program is for caregivers with open dependency cases; its caregiver-support program specifies East Pierce County coverage. Ask which program serves your family.</p>
 <p><strong>Links:</strong> <a href="https://amarafamily.org/programs-resources/amara-kinship-program/">https://amarafamily.org/programs-resources/amara-kinship-program/</a> · <a href="https://amarafamily.org/support-for-caregivers/">https://amarafamily.org/support-for-caregivers/</a> · <a href="https://amarafamily.org/support-for-families/">https://amarafamily.org/support-for-families/</a></p></article>
@@ -720,7 +726,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12064062398">206-406-2398</a></p>
 <p><strong>Help:</strong> Appointment-based help for foster and kinship families, including clothing, school supplies, diapers, formula, infant equipment, caregiver/youth events and possible enrichment assistance. Its furniture assistance has narrower eligibility. Call before visiting.</p>
 <p><strong>Links:</strong> <a href="https://www.thewishingwellwa.org/blank-6">https://www.thewishingwellwa.org/blank-6</a> · <a href="https://www.thewishingwellwa.org/blank-5">https://www.thewishingwellwa.org/blank-5</a></p></article>
-    <article class="resource-entry"><h4>Puyallup Tribe Children&#39;s Services — Tribal Foster and Kinship Care</h4><p><strong>Where:</strong> 1423 E 29th St, Tacoma; service tied to Tribal children and program criteria</p>
+    <article class="resource-entry" data-services="respite" data-search-note="Respite through a Tribal foster and kinship care program. Specific eligibility rules apply."><h4>Puyallup Tribe Children&#39;s Services — Tribal Foster and Kinship Care</h4><p><strong>Where:</strong> 1423 E 29th St, Tacoma; service tied to Tribal children and program criteria</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12536805755">253-680-5755</a> (Foster Care Program)</p>
 <p><strong>Help:</strong> Recruits, certifies or licenses caregivers for Puyallup Tribal children, including relative placements, emergency, respite and ongoing care. Offers caregiver support and training. A separate Tribal temporary-assistance program has specific guardianship, licensing and enrollment requirements; ask the Tribe directly about eligibility.</p>
 <p><strong>Links:</strong> <a href="https://www.puyalluptribe-nsn.gov/member-services/tribal-community-wellness-division/foster-care-program/">https://www.puyalluptribe-nsn.gov/member-services/tribal-community-wellness-division/foster-care-program/</a> · <a href="https://www.puyalluptribe-nsn.gov/member-services/youth-programs-services/temporary-assistance-to-foster-care-and-enrollment/">https://www.puyalluptribe-nsn.gov/member-services/youth-programs-services/temporary-assistance-to-foster-care-and-enrollment/</a></p></article>
@@ -734,7 +740,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18775012233">877-501-2233</a></p>
 <p><strong>Help:</strong> Cash assistance for eligible children living with relatives or qualifying caregivers. A caregiver&#39;s own income may not count toward a child-only grant, although other rules apply. This is different from foster-care maintenance payments.</p>
 <p><strong>Link:</strong> <a href="https://www.dshs.wa.gov/family-food-and-housing-services/cash-assistance/non-needy-tanf-or-sfa-child-only-support">https://www.dshs.wa.gov/family-food-and-housing-services/cash-assistance/non-needy-tanf-or-sfa-child-only-support</a></p></article>
-    <article class="resource-entry"><h4>DSHS — Kinship Caregivers Support Program and Benefits</h4><p><strong>Where:</strong> Washington statewide; local assistance through kinship providers</p>
+    <article class="resource-entry" data-services="childcare-support"><h4>DSHS — Kinship Caregivers Support Program and Benefits</h4><p><strong>Where:</strong> Washington statewide; local assistance through kinship providers</p>
 <p><strong>Help:</strong> Information about possible short-term assistance for eligible relative caregivers outside formal child welfare placements, along with food, childcare, school, clothing and medical-benefit pathways. Availability depends on the benefit and current funding.</p>
 <p><strong>Link:</strong> <a href="https://www.dshs.wa.gov/benefits-and-services-kinship-caregivers">https://www.dshs.wa.gov/benefits-and-services-kinship-caregivers</a></p></article>
     <h3 class="subcategory-heading">Support for caregivers of veterans</h3>
@@ -763,7 +769,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18003222588">1-800-322-2588</a></p>
 <p><strong>Help:</strong> Certified health insurance navigators offer free, confidential help in your preferred language. Ask about applying for or renewing Apple Health (Medicaid), responding to coverage notices, or finding other health insurance options through Washington Healthplanfinder.</p>
 <p><strong>Link:</strong> <a href="https://helpmegrowwa.org/health-insurance">Get help with health insurance</a></p></article>
-    <article class="resource-entry"><h4>Community Health Care — Low-Cost Medical, Dental and Pharmacy Services</h4><p><strong>Where:</strong> Tacoma and other Pierce County clinic locations</p>
+    <article class="resource-entry" data-services="walk-in" data-search-note="Hilltop Prompt Care offers nonemergency walk-in care. Check hours first."><h4>Community Health Care — Low-Cost Medical, Dental and Pharmacy Services</h4><p><strong>Where:</strong> Tacoma and other Pierce County clinic locations</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12537222161">253-722-2161</a> (medical), <a class="contact-link" href="tel:+12537222151">253-722-2151</a> (dental), or <a class="contact-link" href="tel:+12537222154">253-722-2154</a> (insurance enrollment).</p>
 <p><strong>Help:</strong> Family primary care, dental services and pharmacies with Apple Health acceptance and a sliding-fee program for eligible uninsured or underinsured patients. Its Hilltop Prompt Care offers walk-in care for nonemergency conditions; call or check the site to find the appropriate clinic.</p>
 <p><strong>Links:</strong> <a href="https://www.commhealth.org/about-us/contact-us/">Appointment and insurance contacts</a> · <a href="https://www.commhealth.org/about-us/faqs/">Sliding fees and eligibility</a> · <a href="https://www.commhealth.org/location/hilltop-prompt-care/">Hilltop Prompt Care</a></p></article>
@@ -820,11 +826,11 @@
   <section class="resource-section category-accent-mulberry" id="mental-health-crisis-recovery" aria-labelledby="mental-health-crisis-recovery-heading">
     <h2 id="mental-health-crisis-recovery-heading">9. Mental Health, Crisis &amp; Recovery</h2>
     <h3 class="subcategory-heading">Immediate crisis and emotional support</h3>
-    <article class="resource-entry"><h4>988 Suicide &amp; Crisis Lifeline — Call or Text 988</h4><p><strong>Where:</strong> Nationwide; available to Pierce County families 24/7</p>
+    <article class="resource-entry" data-services="suicide-support crisis-line" data-search-note="Call or text 988 any time."><h4>988 Suicide &amp; Crisis Lifeline — Call or Text 988</h4><p><strong>Where:</strong> Nationwide; available to Pierce County families 24/7</p>
 <p><strong>Phone:</strong> Call or text <a class="contact-link" href="tel:988">988</a></p>
 <p><strong>Help:</strong> Free, confidential crisis counseling for people experiencing emotional distress, suicidal thoughts or concern about someone else. Language-specific and culturally responsive options include the Native and Strong Lifeline (press 4). For an immediate threat to life, call 911.</p>
 <p><strong>Link:</strong> <a href="https://wa988.org/">https://wa988.org/</a></p></article>
-    <article class="resource-entry"><h4>Pierce County Crisis Line — Local Behavioral Health Crisis Response</h4><p><strong>Where:</strong> Pierce County</p>
+    <article class="resource-entry" data-services="crisis-line"><h4>Pierce County Crisis Line — Local Behavioral Health Crisis Response</h4><p><strong>Where:</strong> Pierce County</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18005767764">1-800-576-7764</a> (24/7)</p>
 <p><strong>Help:</strong> Mental-health crisis support and connection to local mobile crisis response, youth crisis services and follow-up care as appropriate. Available regardless of insurance status; the response offered depends on the situation.</p>
 <p><strong>Link:</strong> <a href="https://kidsmentalhealthpiercecounty.org/resources/crisis-services/">https://kidsmentalhealthpiercecounty.org/resources/crisis-services/</a></p></article>
@@ -879,31 +885,31 @@
   <section class="resource-section category-accent-peridot" id="domestic-violence-sexual-assault-family-safety" aria-labelledby="domestic-violence-sexual-assault-family-safety-heading">
     <h2 id="domestic-violence-sexual-assault-family-safety-heading">10. Domestic Violence, Sexual Assault &amp; Family Safety</h2>
     <h3 class="subcategory-heading">Domestic violence safety, shelter and advocacy</h3>
-    <article class="resource-entry"><h4>YWCA Pierce County — Domestic Violence Advocacy and Emergency Shelter</h4><p><strong>Where:</strong> Public office at 405 Broadway, Tacoma; emergency shelter location confidential</p>
+    <article class="resource-entry" data-services="domestic-violence dv-hotline shelter" data-search-note="Call first. The public office is separate from the confidential shelter."><h4>YWCA Pierce County — Domestic Violence Advocacy and Emergency Shelter</h4><p><strong>Where:</strong> Public office at 405 Broadway, Tacoma; emergency shelter location confidential</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533832593">253-383-2593</a> (local hotline); <a class="contact-link" href="tel:+12532724181">253-272-4181</a> (business)</p>
 <p><strong>Help:</strong> Survivor advocacy, safety planning, legal-system navigation and confidential emergency shelter for eligible survivors and children. The local hotline is answered by YWCA staff during business hours and routes to the National Domestic Violence Hotline afterward. Call before visiting; the public office is not the shelter address.</p>
 <p><strong>Links:</strong> <a href="https://www.ywcapiercecounty.org/contact-us">https://www.ywcapiercecounty.org/contact-us</a> · <a href="https://www.ywcapiercecounty.org/emergency-shelter">https://www.ywcapiercecounty.org/emergency-shelter</a></p></article>
-    <article class="resource-entry"><h4>Crystal Judson Family Justice Center — Coordinated Domestic Violence Support</h4><p><strong>Where:</strong> 718 Court E, Tacoma</p>
+    <article class="resource-entry" data-services="domestic-violence"><h4>Crystal Judson Family Justice Center — Coordinated Domestic Violence Support</h4><p><strong>Where:</strong> 718 Court E, Tacoma</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12537984166">253-798-4166</a></p>
 <p><strong>Help:</strong> Connects people experiencing domestic violence with advocates, legal-system information, safety planning and coordinated community support. Contact the center for current appointments and walk-in arrangements.</p>
 <p><strong>Link:</strong> <a href="https://familyjusticecenter.us/">https://familyjusticecenter.us/</a></p></article>
-    <article class="resource-entry"><h4>Korean Women&#39;s Association (KWA) — Domestic Violence Survivor Services</h4><p><strong>Where:</strong> Pierce County; shelter location confidential</p>
+    <article class="resource-entry" data-services="domestic-violence dv-hotline shelter" data-search-note="Contact the hotline for a safety assessment and shelter information."><h4>Korean Women&#39;s Association (KWA) — Domestic Violence Survivor Services</h4><p><strong>Where:</strong> Pierce County; shelter location confidential</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533590470">253-359-0470</a> (24-hour hotline)</p>
 <p><strong>Help:</strong> Safety planning, advocacy, interpretation and access to confidential domestic violence shelter or housing supports for eligible survivors. Services and admission depend on an individual assessment; contact the hotline for help.</p>
 <p><strong>Link:</strong> <a href="https://kwacares.org/dv-survival-services/">https://kwacares.org/dv-survival-services/</a></p></article>
-    <article class="resource-entry"><h4>Family Renewal Shelter — Domestic Violence Emergency Shelter</h4><p><strong>Where:</strong> Tacoma; shelter address confidential</p>
+    <article class="resource-entry" data-services="domestic-violence dv-hotline shelter" data-search-note="Call to arrange access. The shelter location is confidential."><h4>Family Renewal Shelter — Domestic Violence Emergency Shelter</h4><p><strong>Where:</strong> Tacoma; shelter address confidential</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12534759010">253-475-9010</a>; <a class="contact-link" href="tel:+18885503915">1-888-550-3915</a> (24-hour hotline)</p>
 <p><strong>Help:</strong> Confidential domestic violence shelter, safety planning and support for survivors and their children. Call to discuss access and available support; do not arrive at a shelter address without an arrangement.</p>
 <p><strong>Link:</strong> <a href="https://www.domesticshelters.org/help/wa/tacoma/98408/family-renewal-shelter">https://www.domesticshelters.org/help/wa/tacoma/98408/family-renewal-shelter</a></p></article>
-    <article class="resource-entry"><h4>Our Sisters&#39; House — Survivor Advocacy and Support</h4><p><strong>Where:</strong> 708 Broadway, Suite 310, Tacoma</p>
+    <article class="resource-entry" data-services="domestic-violence"><h4>Our Sisters&#39; House — Survivor Advocacy and Support</h4><p><strong>Where:</strong> 708 Broadway, Suite 310, Tacoma</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533834275">253-383-4275</a></p>
 <p><strong>Help:</strong> Advocacy and support for people affected by domestic violence, sexual assault, stalking and related harm, with attention to culturally responsive access and practical service navigation. Contact the organization to discuss appropriate support.</p>
 <p><strong>Contact:</strong> <a href="https://www.oursistershouse.com/contact/">Contact details and directions</a></p></article>
-    <article class="resource-entry"><h4>National Domestic Violence Hotline — Confidential 24/7 Support</h4><p><strong>Where:</strong> Nationwide; phone, text and online options</p>
+    <article class="resource-entry" data-services="domestic-violence dv-hotline" data-search-note="National hotline, available 24 hours a day."><h4>National Domestic Violence Hotline — Confidential 24/7 Support</h4><p><strong>Where:</strong> Nationwide; phone, text and online options</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18007997233">1-800-799-7233</a></p>
 <p><strong>Help:</strong> Confidential support, safety planning and referrals for people experiencing domestic or dating violence, including people concerned about another person&#39;s safety. This is a support service, not a guaranteed shelter placement.</p>
 <p><strong>Link:</strong> <a href="https://www.thehotline.org/">https://www.thehotline.org/</a></p></article>
-    <article class="resource-entry"><h4>StrongHearts Native Helpline — Culturally Grounded Survivor Support</h4><p><strong>Where:</strong> Nationwide; serves Native American and Alaska Native survivors</p>
+    <article class="resource-entry" data-services="domestic-violence dv-hotline" data-search-note="For Native American and Alaska Native survivors."><h4>StrongHearts Native Helpline — Culturally Grounded Survivor Support</h4><p><strong>Where:</strong> Nationwide; serves Native American and Alaska Native survivors</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18447628483">1-844-762-8483</a> (24/7)</p>
 <p><strong>Help:</strong> Confidential, culturally grounded support and referrals related to domestic, dating and sexual violence. Connects callers with advocates and safety information.</p>
 <p><strong>Link:</strong> <a href="https://strongheartshelpline.org/get-help/">https://strongheartshelpline.org/get-help/</a></p></article>
@@ -924,7 +930,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+18008221065">1-800-822-1065</a></p>
 <p><strong>Help:</strong> A substitute mailing address program for eligible survivors and other qualifying participants concerned about location privacy. Enrollment has specific requirements and is generally supported by a trained application assistant. It is not an emergency safety service.</p>
 <p><strong>Link:</strong> <a href="https://www.sos.wa.gov/statewide-programs/address-confidentiality-program-acp">https://www.sos.wa.gov/statewide-programs/address-confidentiality-program-acp</a></p></article>
-    <article class="resource-entry"><h4>Washington State Coalition Against Domestic Violence — Safety Planning Resources</h4><p><strong>Where:</strong> Washington statewide; information online</p>
+    <article class="resource-entry" data-services="domestic-violence"><h4>Washington State Coalition Against Domestic Violence — Safety Planning Resources</h4><p><strong>Where:</strong> Washington statewide; information online</p>
 <p><strong>Help:</strong> Practical safety-planning information, including technology and communication considerations for people navigating abusive relationships. Use with an advocate when individualized safety planning is needed.</p>
 <p><strong>Link:</strong> <a href="https://wscadv.org/resources/safety-planning/">https://wscadv.org/resources/safety-planning/</a></p>
 <p>---</p></article>
@@ -1131,7 +1137,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533440052">253-344-0052</a></p>
 <p><strong>Help:</strong> Culturally relevant developmental screening, family resource coordination, early support and referrals for young children enrolled in federally recognized Tribes. Program materials identify services for children from approximately 2 months to age 5; confirm exact age eligibility and enrollment before applying. This is separate from the Pierce County ChildReach screening program.</p>
 <p><strong>Link:</strong> <a href="https://www.puyalluptribe-nsn.gov/member-services/youth-programs-services/birth-to-6-program/">https://www.puyalluptribe-nsn.gov/member-services/youth-programs-services/birth-to-6-program/</a></p></article>
-    <article class="resource-entry"><h4>South Puget Intertribal Planning Agency (SPIPA) — Eligible Tribal family and community resources</h4><p><strong>Where:</strong> Serves qualifying people in participating Tribal communities in southwest Washington, including the Nisqually Tribe; program office in Shelton</p>
+    <article class="resource-entry" data-services="childcare-support"><h4>South Puget Intertribal Planning Agency (SPIPA) — Eligible Tribal family and community resources</h4><p><strong>Where:</strong> Serves qualifying people in participating Tribal communities in southwest Washington, including the Nisqually Tribe; program office in Shelton</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+13604263990">360-426-3990</a></p>
 <p><strong>Help:</strong> Program navigation for eligible Native American households in the agency&#39;s service area. Member-Tribe programs include food and nutrition resources, energy assistance, family safety supports and workforce or child-care pathways, subject to distinct eligibility and funding. Do not assume services are available to every Tacoma or Pierce County household.</p>
 <p><strong>Links:</strong> <a href="https://spipa.org/family-and-community-resources/">https://spipa.org/family-and-community-resources/</a> · <a href="https://spipa.org/workforce-development/">https://spipa.org/workforce-development/</a></p></article>
@@ -1283,10 +1289,10 @@
 <p><strong>Help:</strong> Spay/neuter and other veterinary outreach through scheduled mobile events, with eligibility, service area and appointment requirements depending on the clinic. Check whether a current event serves Pierce County rather than assuming a permanent Tacoma clinic.</p>
 <p><strong>Link:</strong> <a href="https://www.pasadosafehaven.org/">https://www.pasadosafehaven.org/</a></p></article>
     <h3 class="subcategory-heading">Emergency expenses and temporary pet safety</h3>
-    <article class="resource-entry"><h4>RedRover Relief — Urgent veterinary grants and Safe Escape support</h4><p><strong>Where:</strong> United States; application-based assistance</p>
+    <article class="resource-entry" data-services="dv-pet-support" data-search-note="Pet boarding support. A shelter advocate must apply."><h4>RedRover Relief — Urgent veterinary grants and Safe Escape support</h4><p><strong>Where:</strong> United States; application-based assistance</p>
 <p><strong>Help:</strong> Small financial grants for qualifying urgent veterinary care that has not already been completed, subject to available funding and eligibility. Its separate Safe Escape program may help pay pet boarding for domestic violence survivors, but applications must be submitted by a domestic violence shelter advocate. Neither program guarantees immediate funding.</p>
 <p><strong>Link:</strong> <a href="https://redrover.org/get-help/">https://redrover.org/get-help/</a></p></article>
-    <article class="resource-entry"><h4>Animal Welfare Institute — Safe Havens for Pets directory</h4><p><strong>Where:</strong> Nationwide searchable directory, including Washington resources</p>
+    <article class="resource-entry" data-services="dv-pet-support" data-search-note="A directory for temporary pet care and pet-inclusive shelter options."><h4>Animal Welfare Institute — Safe Havens for Pets directory</h4><p><strong>Where:</strong> Nationwide searchable directory, including Washington resources</p>
 <p><strong>Help:</strong> Search by location for programs that help people experiencing domestic violence or homelessness arrange safe temporary care for their pets or locate pet-inclusive shelter options. Listed providers have different intake rules; the directory does not guarantee placement.</p>
 <p><strong>Link:</strong> <a href="https://awionline.org/programs/companion-animals/safe-havens-for-pets/">https://awionline.org/programs/companion-animals/safe-havens-for-pets/</a></p></article>
     <a class="return-to-resources" href="#explore-resources">Back to resources ↑</a>
@@ -1387,7 +1393,7 @@
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12532729033">253-272-9033</a></p>
 <p><strong>Help:</strong> Stadium District arts school with drawing, painting, pottery, music, cooking and other programs for children and adults. Many classes run in multiweek sessions. Check the selected program for ages, tuition, registration and available places.</p>
 <p><strong>Link:</strong> <a href="https://www.openartsstudio.com/">Classes and session schedule</a></p></article>
-    <article class="resource-entry" id="sunrise-play-cafe"><h4>Sunrise Play Caf&eacute; — Indoor play and a neighborhood caf&eacute;</h4><p><strong>Where:</strong> 204 St Helens Ave, Tacoma, WA 98402</p>
+    <article class="resource-entry" data-services="walk-in" data-search-note="Indoor play with a caregiver. Walk-ins depend on capacity." id="sunrise-play-cafe"><h4>Sunrise Play Caf&eacute; — Indoor play and a neighborhood caf&eacute;</h4><p><strong>Where:</strong> 204 St Helens Ave, Tacoma, WA 98402</p>
 <p><strong>Phone:</strong> <a class="contact-link" href="tel:+12533364856">253-336-4856</a></p>
 <p><strong>Help:</strong> Paid indoor play for children ages 0&ndash;6 with an accompanying adult, alongside caf&eacute; food and drinks. Caregivers remain responsible for supervision; this is not childcare. Reservations are encouraged and walk-ins depend on capacity. Check the calendar because private parties can change play hours.</p>
 <p><strong>Link:</strong> <a href="https://sunriseplaycafe.com/lets-play/">Play visits and booking information</a></p></article>
