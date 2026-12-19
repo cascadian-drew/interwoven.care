@@ -330,19 +330,35 @@
     }
 
     /* The homepage house is intentionally larger than the secondary-page crest. */
-    .hero .crest { width: min(63vw, 25vh, 220px); }
+    .hero .crest { width: min(63vw, 19vh, 220px); }
 
-    .hero-wordmark { margin: 0; line-height: 0; }
+    .hero-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.35rem, 1vh, 0.65rem);
+      line-height: 0;
+    }
 
     .wordmark {
-      width: min(88vw, 42vh, 420px);
-      margin-top: clamp(0.35rem, 1vh, 0.65rem);
+      width: min(88vw, 32vh, 420px);
+    }
+
+    /* Keep the service choices in reach on short phones. */
+    @media (max-width: 540px) and (max-height: 720px) {
+      .hero-wordmark { flex-direction: row; }
+      .hero .crest { width: min(25vw, 6rem); }
+      .wordmark { width: min(54vw, 13rem); }
     }
 
     .lede {
       margin: var(--space-intro-content) 0 0;
       text-wrap: balance;
-      max-width: 44rem;
+      max-width: 60rem;
+    }
+
+    @media (max-width: 440px) {
+      .lede { font-size: clamp(1.75rem, 8.5vw, 2.35rem); }
     }
 
     .sub {
@@ -350,6 +366,11 @@
       max-width: 54rem;
       color: var(--ink);
       text-wrap: balance;
+    }
+
+    .hero .sub a {
+      white-space: nowrap;
+      padding-block: 0.2rem;
     }
 
     .hero-situations {
@@ -721,7 +742,7 @@
     }
 
     /* Keep these link destinations still while the surrounding section appears. */
-    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target) {
+    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target) {
       opacity: 1;
       transform: none;
       transition: none;
@@ -733,7 +754,8 @@
       border-radius: 0.35rem;
     }
 
-    .first-visit-link {
+    .first-visit-link,
+    .care-rate-link {
       display: block;
       width: fit-content;
       padding-top: 0.65rem;
@@ -1425,6 +1447,33 @@
 
     .service-description p + p {
       margin-top: 0.82rem;
+    }
+
+    .hero .sub a,
+    .care-prices a {
+      color: var(--deep-teal);
+      text-underline-offset: 0.18em;
+    }
+
+    #childcare:focus-visible {
+      outline: 2px dashed var(--deep-teal);
+      outline-offset: 0.25rem;
+    }
+
+    #childcare summary h3 {
+      text-wrap: balance;
+    }
+
+    .care-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+    }
+
+    .care-prices a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
 
     @media (max-width: 719px) {
@@ -3815,17 +3864,17 @@
     </aside>
 
     <section class="hero" id="top">
-      <img class="crest rise d1" src="assets/house.png" alt="" width="640" height="709">
       <div class="hero-wordmark">
         <span class="sr-only">Interwoven Family Care™</span>
+        <img class="crest rise d1" src="assets/house.png" alt="" width="640" height="709">
         <img class="wordmark rise d2" src="assets/wordmark.png" alt="" width="1120" height="530">
       </div>
       <h1 class="lede rise d3">Support that fits real family life.</h1>
-      <p class="hero-quote rise d4">&ldquo;I highly recommend her to families seeking child care or support, especially families with added layers of needs.&rdquo;</p>
-      <p class="sub rise d3">Adaptive in-home family coaching with practical support for families in Tacoma and nearby Pierce County.</p>
+      <p class="sub rise d3">I offer adaptive in-home <a href="#offerings">family coaching</a>, practical support, <a href="#childcare">childcare and respite</a> in Tacoma and nearby Pierce County.</p>
       <div class="hero-actions rise d4">
         <a class="btn btn-primary" href="/client-inquiry/">Start an Inquiry</a>
       </div>
+      <p class="hero-quote rise d4">&ldquo;I highly recommend her to families seeking child care or support, especially families with added layers of needs.&rdquo;</p>
     </section>
 
     <div class="knot-divider" aria-hidden="true"><img src="assets/heart.png" alt=""></div>
@@ -3881,12 +3930,19 @@
             </details>
           </li>
           <li class="service-accent--plum">
-            <details class="service-details" open>
-              <summary><h3><span>Practical In-Home Care</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
+            <details class="service-details anchor-target" id="childcare" tabindex="-1" open>
+              <summary><h3><span>Practical In-Home Support &amp; Childcare</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
               <div class="service-description">
-                <p>Sometimes you need a partner who can see your home like you do. Someone who gets to know your family, understands how your days work, and can step in without needing you to explain every little thing.</p>
-                <p>Maybe you need me to care for your children while you get something done. Maybe you need help caring for your home and keeping the day moving. Or maybe you just need some time to yourself.</p>
-                <p>Whatever you need that day, I&rsquo;m there to help carry the weight.</p>
+                <p>Some days, you want to talk through why the hour after school feels so hard. Other days, you need someone there at three.</p>
+                <p>We can try a different routine together. I can also lend a hand around the house or care for your child while you work, rest or spend time with another child.</p>
+                <p><strong>Childcare examples and starting rates</strong></p>
+                <div class="care-prices">
+                  <a href="/pricing/#after-school-care">After-school care</a>
+                  <a href="/pricing/#occasional-care">Occasional care</a>
+                  <a href="/pricing/#backup-care">Backup care</a>
+                  <a href="/pricing/#respite">Respite</a>
+                  <a href="/pricing/#seasonal-care">School breaks and holidays</a>
+                </div>
               </div>
             </details>
           </li>
@@ -4086,10 +4142,12 @@
               <p>No. IFC offers practical coaching, Making It Work support, advocacy preparation, resource navigation, and childcare within scope.</p>
             </div>
           </article>
-          <article class="faq-item">
-            <h3><button class="faq-question" type="button" id="faq-childcare-question" aria-expanded="true" aria-controls="faq-childcare-answer">Can IFC provide childcare?<span aria-hidden="true">+</span></button></h3>
+          <article class="faq-item anchor-target" id="childcare-faq">
+            <h3><button class="faq-question" type="button" id="faq-childcare-question" aria-expanded="true" aria-controls="faq-childcare-answer">Can I ask for childcare on its own?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-childcare-answer" role="region" aria-labelledby="faq-childcare-question">
-              <p>Child-related care or caregiver relief may be part of a written support scope. Childcare is one thread, not the whole business.</p>
+              <p>Yes. You can ask about one visit or regular care without signing up for coaching. Tell me when you need care and your general area. I&rsquo;ll check my availability, and we&rsquo;ll agree in writing on what&rsquo;s included and what it will cost before care begins.
+                <a class="care-rate-link" href="/pricing/#care-first-in-home-support">See childcare rates and examples</a>
+              </p>
             </div>
           </article>
           <article class="faq-item">
@@ -4163,7 +4221,7 @@
         const summary = details.querySelector('summary');
 
         if (details.dataset.layoutMode !== mode) {
-          details.open = isMobile ? index === 0 : true;
+          details.open = !isMobile || index === 0 || details.matches(':target');
           details.dataset.layoutMode = mode;
         }
 
@@ -4176,6 +4234,12 @@
 
     syncServiceDisclosureMode();
     serviceMobileQuery.addEventListener('change', syncServiceDisclosureMode);
+
+    // Following the same link again won't fire hashchange after a family closes the panel.
+    document.querySelector('.hero a[href="#childcare"]').addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      document.getElementById('childcare').open = true;
+    });
 
     const nav = document.getElementById('nav');
     const toggle = nav.querySelector('.nav-toggle');
