@@ -1526,23 +1526,30 @@
 
     .pricing-option .standard-price {
       margin: 0;
-      border-bottom: 1px solid color-mix(in srgb, var(--ifc-gold) 52%, transparent);
       color: var(--ifc-copper);
     }
 
-    .pricing-option .pricing-minimum {
-      margin-top: 0.15rem;
+    .rate-summary {
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--ifc-gold) 52%, transparent);
+    }
+
+    .rate-summary .price-example {
+      margin: 0.25rem 0 0;
       color: var(--deep-teal);
+    }
+
+    .pricing-option a {
+      color: var(--deep-teal);
+      font-weight: 700;
+      text-underline-offset: 0.18em;
     }
 
     .back-to-map {
       display: inline-block;
       margin-top: 0.85rem;
-      color: var(--deep-teal);
       font-family: var(--font-brand);
       font-size: 0.9rem;
-      font-weight: 700;
-      text-underline-offset: 0.18em;
     }
 
     .pricing-option-grid.pricing-option-grid-foundation {
@@ -1582,11 +1589,14 @@
     }
 
     .pricing-option .pricing-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
       margin-top: 0.8rem;
     }
 
     .pricing-option .pricing-examples li {
-      margin: 0.65rem 0;
+      margin: 0;
       padding-left: 0.12rem;
     }
 
@@ -1602,13 +1612,41 @@
       color: var(--target-accent);
     }
 
+    .pricing-examples .pricing-target:not(:target) strong::after {
+      content: " — ";
+    }
+
+    /* Keep the chosen example next to the rate, even when it's last in the list. */
     .pricing-examples .pricing-target:target {
-      box-shadow: inset 3px 0 0 var(--target-accent);
-      background: linear-gradient(90deg, color-mix(in srgb, var(--target-accent) 9%, transparent), transparent 74%);
+      order: -1;
+      list-style: none;
+      margin-left: -1.2rem;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid var(--target-accent);
+      border-radius: 0 0.65rem 0.65rem 0;
+      background: color-mix(in srgb, var(--target-accent) 8%, var(--ifc-light-surface));
+    }
+
+    .pricing-examples .pricing-target:target strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-family: var(--font-brand);
+      font-size: 1.08rem;
+    }
+
+    .pricing-examples .pricing-target:focus-visible {
+      outline: 2px solid var(--ifc-focus-ring);
+      outline-offset: 3px;
     }
 
     .pricing-option .pricing-examples strong {
       color: var(--plum);
+    }
+
+    @media (max-width: 480px) {
+      .section-examples { padding-inline: 0.9rem; }
+      .pricing-option { padding: 1rem; }
+      .pricing-option p, .pricing-option li { line-height: 1.5; }
     }
 
     .pricing-option .scope-elements {
@@ -1737,6 +1775,7 @@
 
     <section class="section section-examples" id="support-map" aria-label="Support map: Start with what feels hard">
       <div class="wrap-wide">
+        <p class="section-intro">Choose an example to see what it could cost.</p>
         <div class="thread-map" aria-label="Examples of where family support may begin">
           <svg class="thread-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path class="branch-shadow line-option-b" d="M13 34 C22 26, 32 27, 40 38 C48 49, 55 47, 64 38 C73 29, 82 29, 90 37"></path>
@@ -1817,34 +1856,43 @@
         <div class="pricing-option-grid pricing-option-grid-foundation">
           <article class="pricing-option pricing-target" id="care-first-in-home-support">
             <h3>Care-First In-Home Support</h3>
-            <p class="standard-price"><strong>Starting at $40/hour &middot; 2-hour minimum</strong></p>
-            <p>For support that is primarily care-centered, where deeper planning, research, documentation, or follow-up are limited.</p>
+            <div class="rate-summary" id="care-rate">
+              <p class="standard-price"><strong>Starting at $40/hour &middot; 2-hour minimum</strong></p>
+              <p class="price-example">Two hours start at <strong>$80</strong>. Three hours start at <strong>$120</strong>.</p>
+            </div>
+            <p>This rate is for time spent mainly caring for your child, with limited planning, research, documentation or follow-up.</p>
             <ul class="pricing-examples">
-              <li class="pricing-target" id="respite"><strong>Respite</strong> &mdash; Caregiver breathing room, appointments, work time, rest, or another capable adult helping hold part of the day.</li>
-              <li class="pricing-target" id="after-school-care"><strong>After-School Care</strong> &mdash; Recurring support through the after-school part of the day, including care, decompression, transitions, and the rhythms that help everyone get through the evening.</li>
-              <li class="pricing-target" id="backup-care"><strong>Backup Care</strong> &mdash; Temporary support when the usual care plan falls through or your family needs another care option.</li>
-              <li class="pricing-target" id="occasional-care"><strong>Occasional Care</strong> &mdash; Occasional care when you need support without an ongoing recurring schedule.</li>
-              <li class="pricing-target" id="seasonal-care"><strong>Seasonal Care</strong> &mdash; Care during school breaks, summer, holidays, or other seasons when your family&rsquo;s usual schedule changes.</li>
+              <li class="pricing-target" id="respite" tabindex="-1" aria-describedby="care-rate"><strong>Respite</strong> I can care for your child while you rest, go to an appointment or take some time for yourself.</li>
+              <li class="pricing-target" id="after-school-care" tabindex="-1" aria-describedby="care-rate"><strong>After-School Care</strong> I can be there regularly after school for a snack, some quiet time and the transition into your evening.</li>
+              <li class="pricing-target" id="backup-care" tabindex="-1" aria-describedby="care-rate"><strong>Backup Care</strong> If your usual care falls through, tell me when you need help and your general area. I’ll check whether I’m available.</li>
+              <li class="pricing-target" id="occasional-care" tabindex="-1" aria-describedby="care-rate"><strong>Occasional Care</strong> You can ask about a single afternoon, an appointment or an evening out. You don’t need a regular schedule.</li>
+              <li class="pricing-target" id="seasonal-care" tabindex="-1" aria-describedby="care-rate"><strong>Seasonal Care</strong> If school breaks, summer or holidays change your usual routine, we can look at the days you need care.</li>
             </ul>
             <a class="back-to-map" href="#support-map">Back to support map</a>
           </article>
           <article class="pricing-option pricing-target" id="virtual-family-coaching">
             <h3>Virtual Family Coaching</h3>
-            <p class="standard-price"><strong>$60/hour</strong></p>
-            <p>For conversation-first support that can happen without prior direct observation or an in-home visit, including planning, resource navigation, advocacy preparation, body doubling, follow-through, or talking through one focused area of family life.</p>
+            <div class="rate-summary" id="virtual-rate">
+              <p class="standard-price"><strong>$60/hour</strong> for a virtual conversation</p>
+            </div>
             <ul class="pricing-examples">
-              <li class="pricing-target" id="advocacy-preparation"><strong>Advocacy Preparation</strong> &mdash; Organize questions, notes, priorities, and next steps before school or provider conversations so you feel more prepared for what you want to ask, share, or understand.</li>
+              <li class="pricing-target" id="advocacy-preparation" tabindex="-1" aria-describedby="virtual-rate"><strong>Advocacy Preparation</strong> We can spend an hour sorting out what you want to ask at a school or provider meeting. If you’d like me to review records, attend the meeting or help afterward, we’ll agree on that work and its cost separately.</li>
             </ul>
+            <p>We can also talk through a routine, explore resources, make a plan or work alongside each other virtually (body doubling). This rate fits work we can do without a prior observation or home visit.</p>
+            <p>For more involved preparation and meeting support, see <a href="#focused-family-support">Focused Family Support</a>.</p>
             <a class="back-to-map" href="#support-map">Back to support map</a>
           </article>
           <article class="pricing-option pricing-target" id="focused-family-support">
             <h3>Focused Family Support</h3>
-            <p class="standard-price"><strong>Generally $65&ndash;$80/hour, depending on scope</strong></p>
-            <p>For support requiring more direct context or involvement, including observation, reviewing documentation or materials, seeing a routine or environment firsthand, hands-on implementation, caregiver coaching, research, documentation, follow-up, or more involved advocacy preparation and meeting support. This remains preparation and support, not representation.</p>
-            <p>The price depends on the work involved, including what happens before and after the time spent together.</p>
+            <div class="rate-summary" id="focused-rate">
+              <p class="standard-price"><strong>Generally $65&ndash;$80/hour, depending on scope</strong></p>
+              <p class="price-example">For example, two hours of work would generally cost <strong>$130&ndash;$160</strong>.</p>
+            </div>
             <ul class="pricing-examples">
-              <li class="pricing-target" id="making-it-work"><strong>Making It Work</strong> &mdash; For the recommendation that makes sense on paper, the recurring problem that keeps falling apart, or the thing you have already tried that is not translating into real family life. We can look at what is getting in the way and find something practical to try next.</li>
+              <li class="pricing-target" id="making-it-work" tabindex="-1" aria-describedby="focused-rate"><strong>Making It Work</strong> Maybe the bedtime plan makes sense on paper, but everyone’s worn out by dinner. We can look at what gets in the way and try a change together.</li>
             </ul>
+            <p>This can include observing a routine, coaching, trying something in your home, reviewing records, preparing for a meeting or attending alongside you. I can help you prepare and take notes. You speak for your family.</p>
+            <p>We’ll agree on the work and cost before you decide, including any research, documentation or follow-up outside our time together.</p>
             <a class="back-to-map" href="#support-map">Back to support map</a>
           </article>
         </div>
@@ -1919,25 +1967,40 @@
       }
     });
 
-    function scrollToLinkedSection() {
-      if (!window.location.hash) return;
+    const map = document.getElementById('support-map');
+    const choices = [...map.querySelectorAll('.map-node')];
 
-      const target = document.getElementById(
-        decodeURIComponent(window.location.hash.slice(1))
-      );
-
+    function showLinkedPrice(event) {
+      const target = document.querySelector(':target');
       if (!target) return;
 
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          target.scrollIntoView({ block: 'start' });
-        });
-      });
+      if (target === map && event?.oldURL) {
+        // A tall phone map should return to the option the reader just used.
+        const previous = new URL(event.oldURL).hash;
+        const choice = choices.find(link => link.hash === previous);
+        if (choice) {
+          choice.focus({ preventScroll: true });
+          choice.scrollIntoView({ block: 'center' });
+          return;
+        }
+      }
+
+      // Keep the example's own URL, focus and highlight. Show its rate above it.
+      const group = target.closest('.pricing-option');
+      if (group && group !== target) target.focus({ preventScroll: true });
+      (group || target).scrollIntoView({ block: 'start' });
     }
 
-    window.addEventListener('load', scrollToLinkedSection);
-    window.addEventListener('hashchange', scrollToLinkedSection);
-    scrollToLinkedSection();
+    map.addEventListener('click', event => {
+      const choice = event.target.closest('.map-node');
+      if (!choice || choice.hash !== location.hash || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || event.button !== 0) return;
+      // A repeat click on the same link doesn't fire hashchange.
+      event.preventDefault();
+      showLinkedPrice();
+    });
+    window.addEventListener('load', showLinkedPrice);
+    window.addEventListener('hashchange', showLinkedPrice);
   </script>
 </body>
 </html>
