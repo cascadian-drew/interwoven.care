@@ -742,20 +742,22 @@
     }
 
     /* Keep these link destinations still while the surrounding section appears. */
-    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target) {
+    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target, #share-interwoven:target, #referral-faq:target) {
       opacity: 1;
       transform: none;
       transition: none;
     }
 
-    #first-visit:focus-visible {
+    #first-visit:focus-visible,
+    #share-interwoven:focus-visible {
       outline: 2px dashed var(--deep-teal);
       outline-offset: 0.25rem;
       border-radius: 0.35rem;
     }
 
     .first-visit-link,
-    .care-rate-link {
+    .care-rate-link,
+    .introduction-link {
       display: block;
       width: fit-content;
       padding-top: 0.65rem;
@@ -3573,6 +3575,44 @@
       margin-bottom: 0;
     }
 
+    .introductions p {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+
+    .introduction-note {
+      margin: 1.2rem 0;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border-left: 0.3rem solid var(--teal);
+      border-radius: 0.5rem 1rem 0.7rem 0.5rem;
+      background: var(--fabric-cream);
+    }
+
+    #introduction-text { margin: 0; }
+
+    .introduction-actions {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 1.3rem;
+    }
+
+    .introductions a {
+      color: var(--deep-teal);
+      text-underline-offset: 0.18em;
+    }
+
+    .introduction-actions a {
+      padding-block: 0.75rem;
+      font-weight: 600;
+    }
+
+    #copy-introduction { cursor: pointer; }
+    #copy-introduction[hidden] { display: none; }
+    #copy-status { margin: 0; color: var(--plum); }
+    #copy-status:not(:empty) { margin-top: 0.65rem; }
+
     #faqs .faq-list {
       display: grid;
       gap: 0.68rem;
@@ -3959,6 +3999,7 @@
         </ul>
         <p>You don&rsquo;t have to know exactly what you need. Start with what feels hard, and we&rsquo;ll talk through what&rsquo;s happening.</p>
         <p>From there, we can figure out what kind of support might help. I&rsquo;ll explain what I&rsquo;m recommending, what it would look like, and what it would cost before you decide whether to move forward.</p>
+        <a class="introduction-link" href="#share-interwoven">Find a short introduction to share with a family</a>
       </div>
     </section>
 
@@ -4113,6 +4154,27 @@
 
     <div class="knot-divider" aria-hidden="true"><img src="assets/heart.png" alt=""></div>
 
+    <section class="section introductions" aria-labelledby="introduction-heading">
+      <div class="wrap" data-reveal>
+        <header class="anchor-target" id="share-interwoven" tabindex="-1">
+          <p class="eyebrow">For professionals &amp; friends</p>
+          <h2 id="introduction-heading">Sharing Interwoven with a family</h2>
+        </header>
+        <p>When a parent asks, &ldquo;Who could help us with this?&rdquo; you&rsquo;re welcome to pass along this note.</p>
+        <div class="introduction-note">
+          <p id="introduction-text">Bri at Interwoven Family Care in Tacoma offers family coaching, practical help at home, childcare and respite. That might mean sorting out what to ask at a school meeting or trying a new bedtime routine together.<br><a href="https://interwoven.care/">https://interwoven.care/</a></p>
+          <div class="introduction-actions">
+            <button type="button" class="btn btn-primary" id="copy-introduction" hidden>Copy introduction</button>
+            <a href="/pricing/">See starting rates</a>
+          </div>
+          <p id="copy-status" role="status"></p>
+        </div>
+        <p>Have a general question about what I do? Email me at <a href="mailto:bri@interwoven.care?subject=General%20question%20about%20Interwoven">bri@interwoven.care</a>. Please leave out the family&rsquo;s names, contact information and records.</p>
+      </div>
+    </section>
+
+    <div class="knot-divider" aria-hidden="true"><img src="assets/heart.png" alt=""></div>
+
     <section class="section" id="faqs">
       <div class="wrap" data-reveal>
         <p class="eyebrow">FAQs</p>
@@ -4168,6 +4230,14 @@
             <h3><button class="faq-question" type="button" id="faq-notes-question" aria-expanded="true" aria-controls="faq-notes-answer">Will I receive notes?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-notes-answer" role="region" aria-labelledby="faq-notes-question">
               <p>Only the care note or practical recap defined in the written scope. Recaps support continuity; they are not clinical, legal, custody, diagnostic, or school-evaluation documents.</p>
+            </div>
+          </article>
+          <article class="faq-item anchor-target" id="referral-faq">
+            <h3><button class="faq-question" type="button" id="faq-referral-question" aria-expanded="true" aria-controls="faq-referral-answer">How can I refer a family to Interwoven?<span aria-hidden="true">+</span></button></h3>
+            <div class="faq-answer" id="faq-referral-answer" role="region" aria-labelledby="faq-referral-question">
+              <p>You can pass along my information and let the family decide whether to reach out and what to share. They don&rsquo;t need a formal referral. Please don&rsquo;t send me their records or fill out an inquiry on their behalf.
+                <a class="introduction-link" href="#share-interwoven">Get a short introduction to share</a>
+              </p>
             </div>
           </article>
         </div>
@@ -4637,6 +4707,21 @@
 
       selectQuoteForCurrentSlot();
       scheduleQuoteRefresh();
+    }
+
+    const copyIntroduction = document.getElementById('copy-introduction');
+    if (navigator.clipboard?.writeText) {
+      copyIntroduction.hidden = false;
+      copyIntroduction.addEventListener('click', async () => {
+        const note = document.getElementById('introduction-text');
+        const status = document.getElementById('copy-status');
+        try {
+          await navigator.clipboard.writeText(note.innerText.trim());
+          status.textContent = 'Copied. You can paste the note and website link into a text or email.';
+        } catch {
+          status.textContent = 'Select the note and website link above to copy them manually.';
+        }
+      });
     }
 
     const faqButtons = document.querySelectorAll('.faq-question');
