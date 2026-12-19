@@ -565,7 +565,7 @@
 
     .form-embed {
       width: 100%;
-      max-width: 560px;
+      max-width: 44rem;
       margin: 0 auto;
       min-height: 18rem;
       background: #F6F3EE;
@@ -574,7 +574,9 @@
     .form-embed iframe {
       display: block;
       width: 100%;
-      height: 3200px;
+      /* Keep each Google Forms step in view below the sticky navigation. */
+      height: 80vh;
+      height: clamp(20rem, calc(100svh - var(--nav-h) - 3rem), 60rem);
       border: 0;
       background: #fff;
     }
@@ -668,22 +670,6 @@
       }
     }
 
-    @media (max-width: 600px) {
-      .form-embed iframe { height: 3400px; }
-    }
-
-    @media (max-width: 520px) {
-      .form-embed iframe { height: 3500px; }
-    }
-
-    @media (max-width: 460px) {
-      .form-embed iframe { height: 3550px; }
-    }
-
-    @media (max-width: 420px) {
-      .form-embed iframe { height: 3600px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .btn, .btn:hover, .nav-cta { transition: none; transform: none; }
@@ -752,8 +738,8 @@
     <section class="hero">
       <img class="crest" src="../assets/house.png" alt="" width="640" height="709">
       <h1>Start with what feels hard</h1>
-      <p class="hero-intro">You do not need to know the right service before reaching out. Tell Bri what is happening, what feels hardest to hold, what you have tried, and what you wish felt easier. The form helps determine whether IFC may fit and what the next step should be.</p>
-      <p class="intro-conversation">From there, Bri can recommend IFC support, a referral, or another next step.</p>
+      <p class="hero-intro">You don’t have to know which service fits. What would offer the most relief right now? One sentence is enough.</p>
+      <p class="intro-conversation">I’ll read what you share and get back to you by email, text or phone. You choose what works best for you.</p>
     </section>
 
     <section class="section inquiry-help" aria-labelledby="inquiry-help-heading">
@@ -773,9 +759,9 @@
     <section class="section inquiry-form" id="client-inquiry-form" aria-label="Client Inquiry Form">
       <div class="wrap inquiry-form-wrap">
         <p class="hero-note">This brief inquiry uses Google Forms and is not a full intake. Please do not include detailed medical, medication, legal, custody, crisis, safety-restriction, or home-access information. The form is not monitored for emergencies.</p>
-        <p class="form-responder-link"><a href="https://forms.gle/kNV39pLtgySJDZJ66" target="_blank" rel="noopener">Open Inquiry Form in a new tab</a></p>
-        <div class="form-embed" aria-label="Client Inquiry and Family Fit Google Form">
-          <iframe title="Interwoven Family Care inquiry form" src="https://docs.google.com/forms/d/e/1FAIpQLSfcU3zcw3dUBsKj7rrah9bmvRd1ndJIje8t0K_OyOboTHsFJA/viewform?embedded=true" width="560" height="4700" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+        <p class="form-responder-link"><a href="https://docs.google.com/forms/d/e/1FAIpQLScHa9g8JKVFUvwTDQVafApEdxqd7hmWJ17ywNWpGgEEPNAV2w/viewform" target="_blank" rel="noopener">Open Inquiry Form in a new tab</a></p>
+        <div class="form-embed">
+          <iframe title="Interwoven Family Care inquiry form" src="https://docs.google.com/forms/d/e/1FAIpQLScHa9g8JKVFUvwTDQVafApEdxqd7hmWJ17ywNWpGgEEPNAV2w/viewform?embedded=true" width="704" height="720">Loading…</iframe>
         </div>
       </div>
     </section>
