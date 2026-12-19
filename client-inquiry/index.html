@@ -318,17 +318,47 @@
       text-wrap: balance;
     }
 
-    .intro-conversation {
-      margin: 0.55rem auto 0;
-      max-width: 44rem;
+    .first-contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.9rem auto 0;
+      width: 100%;
+    }
 
+    .first-contact .btn {
+      min-width: min(14rem, 100%);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-note {
+      margin: 0.65rem auto 0;
+      max-width: 46rem;
+      font-size: 0.96rem;
+      line-height: 1.45;
       text-wrap: balance;
     }
 
-    .intro-conversation strong {
-      color: var(--deep-teal);
-      font-family: "Quicksand", "Trebuchet MS", sans-serif;
-      font-weight: 700;
+    @media (max-width: 540px) {
+      .first-contact { max-width: 21rem; }
+      .first-contact .btn { width: 100%; }
+      .hero .crest { width: min(31vw, clamp(3rem, 22vh - 4.5rem, 7.5rem)); }
+    }
+
+    @media (max-width: 380px) {
+      .hero { padding-inline: 1rem; }
+      .hero h1 { font-size: clamp(1.8rem, 9vw, 2.15rem); }
+      .hero-intro { line-height: 1.45; }
+      .first-contact { margin-top: 0.65rem; }
+    }
+
+    /* Keep both choices in view on short screens. The brand stays in the navigation. */
+    @media (max-height: 420px) and (orientation: landscape) {
+      .hero .crest { display: none; }
+      .hero { padding-top: 0.5rem; }
+      .hero h1 { font-size: 1.9rem; }
+      .hero-intro { margin-top: 0.55rem; line-height: 1.45; }
     }
 
     .hero-note {
@@ -342,7 +372,7 @@
       padding: clamp(1.8rem, 4.5vh, 3rem) 1.5rem;
     }
 
-    #client-inquiry-form {
+    #client-inquiry-form, #next-steps {
       scroll-margin-top: calc(var(--nav-h) + 0.75rem);
     }
 
@@ -535,16 +565,7 @@
     .start-panel > p {
       max-width: 46rem;
       margin: var(--space-heading-intro) auto 0;
-    }
-
-    .start-panel .secondary-email {
-      margin-top: var(--space-heading-intro);
-    }
-
-    .secondary-email a {
-      color: var(--deep-teal);
-      font-weight: 700;
-      text-underline-offset: 0.18em;
+      text-wrap: balance;
     }
 
     .form-responder-link {
@@ -739,8 +760,12 @@
     <section class="hero">
       <img class="crest" src="../assets/house.png" alt="" width="640" height="709">
       <h1>Start with what feels hard</h1>
-      <p class="hero-intro">You don’t have to know which service fits. What would offer the most relief right now? One sentence is enough.</p>
-      <p class="intro-conversation">I’ll read what you share and get back to you by email, text or phone. You choose what works best for you.</p>
+      <p class="hero-intro">What would offer the most relief right now? One sentence is enough, even if you’re still figuring out what you need.</p>
+      <div class="first-contact">
+        <a class="btn btn-primary" href="#client-inquiry-form">Go to the inquiry form</a>
+        <a class="btn btn-secondary" href="mailto:bri@interwoven.care?subject=Client%20Inquiry%20question">Email bri@interwoven.care</a>
+      </div>
+      <p class="contact-note">Reaching out doesn’t book a visit or commit you to services.<br>Non-urgent inquiries only. Please leave out children’s names, private details and records.</p>
     </section>
 
     <aside class="resource-links" id="local-resources" aria-labelledby="resource-links-heading">
@@ -756,18 +781,18 @@
     <section class="section inquiry-help" aria-labelledby="inquiry-help-heading">
       <div class="wrap-wide">
         <div class="card">
-          <h2 id="inquiry-help-heading">This inquiry helps IFC:</h2>
+          <h2 id="inquiry-help-heading">What we can figure out together</h2>
           <ul>
-            <li>Understand what feels hard and who is involved.</li>
-            <li>Check location, scheduling, safety, scope, and general affordability fit.</li>
-            <li>Identify whether an introductory conversation makes sense.</li>
-            <li>Recommend IFC support, a referral, or another next step.</li>
+            <li>Who needs support and what would make the day a little easier.</li>
+            <li>Whether I can safely offer that help in your area at the times you need.</li>
+            <li>What the help would cost and whether that works for you.</li>
+            <li>Whether it makes sense to talk more or another resource might be a better fit.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section inquiry-form" id="client-inquiry-form" aria-label="Client Inquiry Form">
+    <section class="section inquiry-form" id="client-inquiry-form" aria-label="Client Inquiry Form" tabindex="-1">
       <div class="wrap inquiry-form-wrap">
         <p class="hero-note">This brief inquiry uses Google Forms and is not a full intake. Please do not include detailed medical, medication, legal, custody, crisis, safety-restriction, or home-access information. The form is not monitored for emergencies.</p>
         <p class="form-responder-link"><a href="https://docs.google.com/forms/d/e/1FAIpQLScHa9g8JKVFUvwTDQVafApEdxqd7hmWJ17ywNWpGgEEPNAV2w/viewform" target="_blank" rel="noopener">Open Inquiry Form in a new tab</a></p>
@@ -777,12 +802,14 @@
       </div>
     </section>
 
-    <section class="section inquiry-details" aria-label="Inquiry details">
+    <section class="section inquiry-details" id="next-steps" aria-label="Inquiry details">
       <div class="wrap-wide">
         <div class="start-panel">
           <h2>What happens next</h2>
-          <p>After you submit the form, I&rsquo;ll read through your inquiry and reach out using the contact method you chose. From there, we can schedule an introductory conversation and figure out what comes next together.</p>
-          <p class="secondary-email">Have a question before filling out the form? Email <a href="mailto:bri@interwoven.care?subject=Client%20Inquiry%20question">bri@interwoven.care</a>.</p>
+          <p>I’ll read what you share and reply by email, text or phone, whichever you prefer.</p>
+          <p>You might tell me, “We get home at four and I’m already out of steam.”</p>
+          <p>I might ask, “Would an extra pair of hands help then, or would you like to talk through what makes that time so hard?”</p>
+          <p>You decide whether to take the next step. Before we start, we’ll agree in writing on what I’ll do and what it will cost.</p>
           <p class="note">This is for non-urgent inquiries only.</p>
         </div>
 

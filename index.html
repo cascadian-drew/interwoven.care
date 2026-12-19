@@ -695,7 +695,7 @@
     }
 
     /* Keep these link destinations still while the surrounding section appears. */
-    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target, #share-interwoven:target, #referral-faq:target) {
+    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target, #inquiry-faq:target, #share-interwoven:target, #referral-faq:target) {
       opacity: 1;
       transform: none;
       transition: none;
@@ -3656,6 +3656,11 @@
       border-top: 1px dashed var(--faq-thread);
     }
 
+    #faqs #faq-next-answer p + p {
+      padding-top: 0;
+      border-top: 0;
+    }
+
     .start-thread {
       background: linear-gradient(166deg, transparent 48%, rgba(122, 46, 79, 0.045) 49% 51%, transparent 52%);
     }
@@ -4169,10 +4174,11 @@
               </p>
             </div>
           </article>
-          <article class="faq-item">
+          <article class="faq-item anchor-target" id="inquiry-faq">
             <h3><button class="faq-question" type="button" id="faq-next-question" aria-expanded="true" aria-controls="faq-next-answer">What happens after I inquire?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-next-answer" role="region" aria-labelledby="faq-next-question">
-              <p>Introductory conversation, support recommendation, written scope and price, agreements and permissions, support, then review and adjust.</p>
+              <p>I’ll read what you share and reply by email, text or phone, whichever you prefer. We can talk about what’s hard, what you’ve already tried and what might help.</p>
+              <p>Reaching out doesn’t book a visit or commit you to services. If you’d like to move forward, we’ll agree in writing on what I’ll do and what it will cost. We’ll take care of any permissions before we start.</p>
             </div>
           </article>
           <article class="faq-item anchor-target" id="first-visit-faq">
@@ -4206,11 +4212,11 @@
     <section class="section final-inquiry" id="contact" aria-label="Start an Inquiry">
       <div class="wrap" data-reveal>
         <h2>Ready to Talk?</h2>
-        <p>Tell me what feels hard, what is happening, and how life feels right now. We can figure out the next step together.</p>
+        <p>You don’t have to know which service fits. One sentence is enough to start.</p>
         <div class="contact-actions">
           <a class="btn btn-call" href="/client-inquiry/">Start an Inquiry</a>
         </div>
-        <p class="secondary-contact">Prefer email? You can also reach Bri at <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>.</p>
+        <p class="secondary-contact">Prefer email? Write to me at <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>.<br>Non-urgent inquiries only. Please leave out children’s names, private details and records.</p>
       </div>
     </section>
 
