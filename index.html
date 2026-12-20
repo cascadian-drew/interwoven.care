@@ -270,7 +270,23 @@
       .nav-links { gap: 1.05rem; }
     }
 
+    /* Keep the inquiry link reachable with larger text and short screens. */
+    .nav-inner { padding-block: min(0.4rem, 8px); }
+
+    @media (min-width: 1021px) {
+      .nav { container-type: inline-size; }
+      .nav-links { flex-wrap: wrap; row-gap: 0; justify-content: flex-end; }
+      @container (max-width: 40rem) {
+        .nav-links a:not(.nav-cta) { line-height: 1.25; padding-block: 0; }
+      }
+    }
+
     @media (max-width: 1020px) {
+      .nav-toggle { flex-shrink: 0; }
+      .nav-inner { padding-inline: min(1.25rem, 5vw); gap: min(1rem, 4vw); }
+      .brand { overflow-wrap: anywhere; }
+      .nav-links a:not(.nav-cta) { white-space: normal; }
+      .nav.open .nav-links { max-height: calc(100dvh - 100%); overflow-y: auto; }
       .nav-toggle { display: block; }
 
       .nav-links {
@@ -313,6 +329,10 @@
         padding: 0.7em 1.2em;
         font-size: 1.05rem;
       }
+    }
+
+    @media (max-width: 460px) {
+      main, footer { overflow-wrap: anywhere; }
     }
 
     /* ---------- Hero ---------- */
@@ -3521,6 +3541,88 @@
       margin-bottom: 0;
     }
 
+    /* Each example is also a direct destination from its rate on the pricing page. */
+    #ways-to-work-together {
+      padding-bottom: var(--space-section-compact);
+      overflow-wrap: anywhere;
+    }
+
+    #ways-to-work-together h2 { color: var(--copper); }
+    .ways-intro, .ways-more { text-align: center; text-wrap: pretty; }
+    .ways-intro p, .ways-more p { margin: 0.55rem auto; }
+    .ways-intro p { max-width: 38rem; text-wrap: balance; }
+
+    .ways-examples {
+      max-width: 50rem;
+      margin: var(--space-intro-content) auto;
+    }
+
+    .ways-examples details {
+      --accent: var(--deep-teal);
+      padding: 0;
+      border: 1px solid color-mix(in srgb, var(--accent) 27%, transparent);
+      border-inline-start: 0.3rem solid var(--accent);
+      border-radius: 0.6rem 1.15rem 1.15rem 0.6rem;
+      background: var(--fabric-cream);
+      scroll-margin-top: calc(var(--nav-h) + 1.25rem);
+    }
+
+    .ways-examples details + details { --accent: var(--plum); margin-top: 1rem; }
+    .ways-examples summary {
+      padding: 1.1rem clamp(0.9rem, 3vw, 1.6rem);
+      border-radius: inherit;
+    }
+
+    .ways-examples summary:is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--accent) 5%, transparent);
+    }
+
+    .ways-examples summary::after { color: var(--accent); font-size: 1.75rem; }
+    .ways-examples h3 {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 0.3rem 1.1rem;
+      margin: 0;
+      font-size: clamp(1.18rem, 1rem + 0.6vw, 1.45rem);
+      color: var(--accent);
+    }
+
+    .ways-examples h3 span { text-wrap: balance; }
+    .ways-examples svg { grid-row: 1 / 3; width: 3.8rem; height: auto; }
+    .ways-rate { font: 1rem/1.5 var(--font-body); color: var(--ink); }
+    .ways-rate strong { font-size: 1.15em; color: var(--accent); }
+    .ways-story {
+      max-width: 40rem;
+      margin: auto;
+      padding: 1.2rem 1.3rem;
+      border-top: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .ways-story p { padding: 0; margin: 0 0 0.9rem; }
+    .ways-story h4, .ways-more h3 {
+      margin: 1.4rem 0 0.55rem;
+      color: var(--plum);
+      font: 700 1.2rem/1.4 var(--font-brand);
+    }
+
+    .ways-story ul { margin: 0 0 1rem; padding-inline-start: 1.25rem; }
+    .ways-story li + li { margin-top: 0.55rem; }
+    .ways-story li::marker { color: var(--accent); }
+    .ways-story .ways-inquiry { text-align: center; margin: 1.25rem auto 0; }
+    .ways-inquiry em { display: block; margin-top: 0.55rem; }
+    .ways-more .btn { margin-block: 0.6rem; }
+    .ways-more a:not(.btn) { color: var(--deep-teal); text-underline-offset: 0.18em; }
+
+    @media (max-width: 42rem) {
+      #ways-to-work-together { padding-inline: 1rem; }
+      .ways-examples summary { align-items: flex-start; gap: 0.5rem; }
+      .ways-examples h3 { gap: 0.75rem; }
+      .ways-examples svg { width: 2.65rem; grid-row: auto; }
+      .ways-rate { grid-column: 1 / -1; }
+      .ways-story { padding: 1rem; }
+    }
+
     .introductions p {
       text-wrap: pretty;
       overflow-wrap: anywhere;
@@ -3955,6 +4057,114 @@
         <p>You don&rsquo;t have to know exactly what you need. Start with what feels hard, and we&rsquo;ll talk through what&rsquo;s happening.</p>
         <p>From there, we can figure out what kind of support might help. I&rsquo;ll explain what I&rsquo;m recommending, what it would look like, and what it would cost before you decide whether to move forward.</p>
         <a class="introduction-link" href="#share-interwoven">Find a short introduction to share with a family</a>
+      </div>
+    </section>
+
+    <div class="knot-divider" aria-hidden="true"><img src="assets/heart.png" alt=""></div>
+
+    <section class="section" id="ways-to-work-together" aria-labelledby="ways-heading">
+      <div class="wrap ways-intro">
+        <h2 id="ways-heading">A few ways we could work together</h2>
+        <p>Sometimes you know exactly what you need help with. Sometimes you just know that something isn’t working for your family right now.</p>
+        <p>Either is a perfectly reasonable place to start.</p>
+        <p>Here are a couple of examples of how we might spend some time together.</p>
+      </div>
+
+      <div class="ways-examples">
+        <details id="first-hour-home">
+          <summary>
+            <h3>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
+                <circle cx="45" cy="18" r="10" fill="var(--ifc-topaz)" stroke="none"/>
+                <path d="M45 3v2m13 3-2 2m3 9h3M33 7l2 2" stroke="var(--copper)"/>
+                <path d="M11 32v23h40V32L31 15Z" fill="var(--fabric-cream)"/>
+                <path d="m5 36 26-23 26 23M6 55h51M19 55V37h12v18m-4-9h.1"/>
+                <path d="M37 36h8v9h-8z" fill="var(--ifc-logo-peach)"/>
+              </svg>
+              <span>Getting through the first hour home</span>
+              <span class="ways-rate"><strong>$150</strong> · In your home · 90 minutes together, plus preparation and follow-up</span>
+            </h3>
+          </summary>
+          <div class="ways-story">
+            <p>It’s four o’clock. Everyone’s home, someone’s hungry, someone’s touched out, there are things in the backpack that need your attention, and you haven’t had a minute to yourself since this morning.</p>
+            <p>And there’s still the rest of the evening.</p>
+            <p>Maybe you’ve tried changing the routine. Maybe the routine works beautifully some days and completely falls apart on others. Maybe you’re tired of being the person responsible for figuring it all out.</p>
+            <p>I can come alongside you during that part of your day.</p>
+            <p>We can see what happens as everyone comes home, talk about what’s working, notice where things get difficult and try something together.</p>
+            <p>That might mean making snacks more accessible, finding somewhere for belongings to land, making room for quiet or movement, changing when something happens, or figuring out which things can wait.</p>
+            <p>It might also mean making a little more room for <strong>your</strong> needs during that transition.</p>
+            <h4>What’s included</h4>
+            <ul>
+              <li><strong>15 minutes of preparation</strong> — I’ll spend some time with what you’ve shared about your family and what you’d like help with.</li>
+              <li><strong>90 minutes together in your home</strong> — We’ll work alongside one another during your family’s actual routine, making adjustments as we go.</li>
+              <li><strong>15 minutes of follow-up</strong> — I’ll put together a short, personalized recap of what we noticed, what we tried and what you might want to try again.</li>
+            </ul>
+            <h4>What do I need to do before you come?</h4>
+            <p>You don’t need to clean up, organize anything or have a plan ready for me.</p>
+            <p>It helps to see what an ordinary afternoon actually looks like for your family.</p>
+            <p>You’ll remain responsible for your child’s supervision while we work together. If what you need most is someone to take over for a while so you can breathe, we can talk about childcare or respite, too.</p>
+            <h4>What might we come away with?</h4>
+            <p>A better understanding of what’s making this part of the day difficult, something practical we’ve already had a chance to try and a manageable place to go from there.</p>
+            <p class="ways-inquiry">
+              <a class="btn btn-primary" href="/client-inquiry/">Let’s talk about afternoons</a>
+              <em>Our introductory conversation is free.</em>
+            </p>
+          </div>
+        </details>
+
+        <details id="school-meeting">
+          <summary>
+            <h3>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
+                <rect x="10" y="8" width="36" height="48" rx="5"/>
+                <path d="M6 17h8m-8 10h8m-8 10h8M6 47h8M21 20h16m-16 8h12m-12 8h8"/>
+                <path d="m32 49 2-10 20-24q2-2 4 0l3 2q2 2 0 4L41 45Z" fill="var(--ifc-logo-peach)"/>
+                <path d="m34 39 7 6m9-25 7 6M32 49l2-10 7 6Z" fill="var(--ifc-topaz)"/>
+              </svg>
+              <span>Getting ready for a school meeting</span>
+              <span class="ways-rate"><strong>$60</strong> · Virtual · 60 minutes together</span>
+            </h3>
+          </summary>
+          <div class="ways-story">
+            <p>Have you ever left a meeting and realized you didn’t ask the question you most wanted answered?</p>
+            <p>Or known there was something you wanted someone to understand about your child, but struggled to find the words once everyone was sitting around the table?</p>
+            <p>Maybe you’ve got a growing collection of emails, observations, questions and concerns, and you’re having a hard time figuring out where to begin.</p>
+            <p>We can sit down together and sort through some of that.</p>
+            <p>You can bring your notes, your questions, half-finished thoughts or the thing that’s been keeping you up at night.</p>
+            <p>We’ll start wherever you are.</p>
+            <h4>What might we do together?</h4>
+            <ul>
+              <li>Talk through what prompted the meeting and what you’re hoping will come from it.</li>
+              <li>Identify what feels most important for the people at that meeting to understand about your child and your family.</li>
+              <li>Organize your thoughts and observations.</li>
+              <li>Work through questions you’d like to ask.</li>
+              <li>Practice saying something you’re finding difficult to put into words.</li>
+              <li>Think about what you’d like to happen next.</li>
+            </ul>
+            <p>We can spend the entire hour working through one particularly difficult question if that’s what would be most helpful.</p>
+            <h4>What’s included</h4>
+            <p>One hour of individualized virtual support, including any questions, talking points or notes we develop together during our conversation.</p>
+            <p>You can use this time to prepare for a parent-teacher conference, an IEP or 504 meeting, a conversation with a childcare provider or another meeting involving your child’s support.</p>
+            <h4>What if I need more help?</h4>
+            <p>If you’d like me to review records beforehand, research something specific, prepare a separate written summary or attend a meeting with you, we can talk about what that would involve and what it would cost before you decide.</p>
+            <p>You remain the person speaking for your family. My role is to support you in preparing for that conversation.</p>
+            <p class="ways-inquiry">
+              <a class="btn btn-primary" href="/client-inquiry/">Let’s get ready together</a>
+              <em>Our introductory conversation is free.</em>
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="wrap ways-more">
+        <h3>Something else going on?</h3>
+        <p>These are just two possibilities.</p>
+        <p>Maybe it’s mornings, bedtime, getting out the door, finding resources, making a recommendation work in your home or figuring out how to get through a particularly demanding season of family life.</p>
+        <p>You can tell me what’s happening, and we can figure out together what kind of support might make sense.</p>
+        <a class="btn btn-primary" href="/client-inquiry/">Start an inquiry</a>
+        <p>Prefer email? Write to <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>.</p>
+        <p>A sentence or two is plenty to get started. Please leave out children’s names, private details and records.</p>
+        <p>There’s no obligation to schedule paid support after our introductory conversation.</p>
       </div>
     </section>
 
