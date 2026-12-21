@@ -3647,7 +3647,18 @@
     .ways-story li::marker { color: var(--accent); }
     .ways-story .ways-inquiry { text-align: center; margin: 1.25rem auto 0; }
     .ways-inquiry em { display: block; margin-top: 0.55rem; }
-    .ways-more .btn { margin-block: 0.6rem; }
+    .ways-more p { text-wrap: balance; margin-block: 0.3rem; }
+    .ways-more .btn {
+      width: min(100%, 15rem);
+      margin-block: 0.9rem 0.4rem;
+    }
+    .ways-more p a { display: inline-block; padding-block: 0.25rem; }
+    .ways-more .ways-note {
+      max-width: 35rem;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-top: 0.6rem;
+    }
     .ways-more a:not(.btn) { color: var(--deep-teal); text-underline-offset: 0.18em; }
 
     @media (max-width: 42rem) {
@@ -4172,13 +4183,12 @@
 
       <div class="wrap ways-more">
         <h3>Something else going on?</h3>
-        <p>These are just two possibilities.</p>
-        <p>Maybe it’s mornings, bedtime, getting out the door, finding resources, making a recommendation work in your home or figuring out how to get through a particularly demanding season of family life.</p>
-        <p>You can tell me what’s happening, and we can figure out together what kind of support might make sense.</p>
-        <a class="btn btn-primary" href="/client-inquiry/">Start an inquiry</a>
+        <p>These are just a couple of possibilities.</p>
+        <p>Tell me what’s happening, and we can figure out together how I might help.</p>
+        <a class="btn btn-primary" href="/client-inquiry/">Start an Inquiry</a>
         <p>Prefer email? Write to <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>.</p>
-        <p>A sentence or two is plenty to get started. Please leave out children’s names, private details and records.</p>
-        <p>There’s no obligation to schedule paid support after our introductory conversation.</p>
+        <p class="ways-note">A sentence or two is plenty to get started. Please leave out children’s names, private details and records.</p>
+        <p class="ways-note">Our introductory conversation is free, and there’s no obligation to schedule paid support.</p>
       </div>
     </section>
 
