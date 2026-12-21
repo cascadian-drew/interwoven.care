@@ -1177,7 +1177,8 @@
     }
 
     #offerings .path-intro,
-    #offerings .services-list + p {
+    #offerings .services-list ~ p,
+    #offerings .services-list ~ .introduction-actions {
       max-width: 54rem;
       margin-left: auto;
       margin-right: auto;
@@ -3271,6 +3272,41 @@
       padding-top: var(--space-section-compact);
     }
 
+    /* Compact homepage resource strip. Keep both links easy to tap. */
+    #local-resources {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.15rem 1rem;
+      padding: 0.375rem 0.75rem;
+    }
+
+    #local-resources .resource-links__title {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    #local-resources .resource-links__choices {
+      margin: 0;
+    }
+
+    #local-resources p:last-child {
+      flex-basis: 100%;
+      max-width: none;
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 42rem) {
+      #local-resources { gap: 0.2rem 0.4rem; padding: 0.25rem 0.5rem; }
+      #local-resources .resource-links__title { flex: 0 1 5rem; font-size: 1rem; overflow-wrap: normal; }
+      #local-resources .resource-links__choices { flex: 1 1 12.5rem; max-width: 27rem; }
+      #local-resources .resource-links__choices a { flex: 1 1 0; padding: 0.2rem 0.3rem; }
+      #local-resources .resource-links__choices a:first-child { flex-grow: 1.36; }
+    }
+
     #offerings {
       padding-top: var(--space-section);
       padding-bottom: var(--space-section-compact);
@@ -3507,7 +3543,7 @@
 
     #pricing .payment-note h2 { margin-top: 0; }
 
-    /* One section-start offset and one eyebrow rhythm across the homepage. */
+    /* Shared section spacing with less space below the first divider. */
     #offerings,
     #pricing,
     #about,
@@ -3517,6 +3553,8 @@
       padding-top: var(--space-section-compact);
       scroll-margin-top: calc(var(--nav-h) + 1rem);
     }
+
+    #offerings { padding-top: clamp(0.625rem, 1.5vh, 1rem); }
 
     .section .eyebrow + h2,
     .section .eyebrow + .bracketed-block {
@@ -3656,10 +3694,19 @@
       font-weight: 600;
     }
 
-    #copy-introduction { cursor: pointer; }
-    #copy-introduction[hidden] { display: none; }
-    #copy-status { margin: 0; color: var(--plum); }
-    #copy-status:not(:empty) { margin-top: 0.65rem; }
+
+    .introduction-actions .share-email { color: white; background-color: var(--deep-teal); }
+    .introduction-actions .share-email:hover { background-color: var(--plum); }
+    .introduction-actions .btn { min-height: 44px; max-width: 100%; padding: 0.72rem 1.15rem; }
+    .copy-note { cursor: pointer; }
+    .copy-note[hidden] { display: none; }
+    .share-feedback { margin: 0; color: var(--plum); }
+    .share-feedback:not(:empty) { margin-top: 0.65rem; }
+    #introduction-text { scroll-margin-block: 6rem; }
+    @media (max-width: 40rem) {
+      .introduction-actions { gap: 0.65rem; justify-content: center; }
+      .introduction-actions .btn { width: 100%; padding-inline: 0.45rem; }
+    }
 
     #faqs .faq-list {
       display: grid;
@@ -3951,12 +3998,12 @@
 
   <main id="main">
     <aside class="resource-links resource-links--banner" id="local-resources" aria-labelledby="resource-links-heading" tabindex="-1">
-      <p class="resource-links__title" id="resource-links-heading">Browse local resources for free</p>
+      <p class="resource-links__title" id="resource-links-heading">Local Resource</p>
       <div class="resource-links__choices">
-        <a href="/piercecountyresources/">Year-round in Pierce County</a>
-        <a href="/WinterHolidayResources/">Winter holiday resources</a>
+        <a href="/piercecountyresources/">In &amp; Around Pierce County</a>
+        <a href="/WinterHolidayResources/">Winter Resources</a>
       </div>
-      <p>Program costs, eligibility and openings vary.</p>
+      <p>Program costs, eligibility, and openings vary by resource.</p>
     </aside>
 
     <section class="hero" id="top">
@@ -3966,6 +4013,8 @@
         <img class="wordmark rise d2" src="assets/wordmark.png" alt="" width="1120" height="530">
       </div>
       <h1 class="lede rise d3">Support that fits real family life.</h1>
+      <p class="sub rise d3">A big part of what I do is help parents and caregivers avoid burnout.</p>
+      <p class="sub rise d3">What’s wearing you out? What would you love to have someone else take care of for a while?</p>
       <p class="sub rise d3">I offer adaptive in-home <a href="#offerings">family coaching</a>, practical support, <a href="#childcare">childcare and respite</a> in Tacoma and nearby Pierce County.</p>
       <div class="hero-actions rise d4">
         <a class="btn btn-primary" href="/client-inquiry/">Start an Inquiry</a>
@@ -3981,15 +4030,15 @@
         <h2>The Advice Makes Sense.</h2>
         <h3 class="pullquote section-subheading">So Why Isn&rsquo;t It Working for Us?</h3>
         <p class="path-intro">On paper, it works. Then you look at your family and your reality and worry, &lsquo;How am <em>I</em> supposed to make that work?&rsquo;</p>
-        <p class="path-intro">Show me what feels hard, what that looks like at home, what you&rsquo;ve tried, and how it&rsquo;s going. Let me help you see the whole picture. Let me notice what needs noticing and work with you to find a clear next step.</p>
+        <p class="path-intro">I want you to show me what feels hard, what that looks like, what you&rsquo;ve tried, and how it&rsquo;s going. Let me help you see the whole picture. Let me notice what needs noticing and work with you to find a clear next step.</p>
         <ul class="services-list">
           <li class="service-accent--moss">
             <details class="service-details" open>
               <summary><h3><span>Routines &amp; Transitions</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
               <div class="service-description">
-                <p>Whether it&rsquo;s getting out the door, bedtime, handoffs, cleaning up, or another part of the day, I can help you build routines that work for your family and adjust the ones that aren&rsquo;t working.</p>
-                <p>Sometimes that means figuring out what&rsquo;s making a transition difficult or finding ways for your child to participate more independently. Sometimes you just need another pair of hands. I can help your child through a difficult moment, care for siblings so you can focus on your child, or step in when you need a minute.</p>
-                <p>You know your family best, and I bring an outside perspective. By working through everyday moments together, we can better understand what helps, what keeps getting in the way, and what might need support. I want our time together to give you more than just one easier morning or single smooth bedtime. I want you and your children to feel more capable and confident, not just while I&rsquo;m there, but as you continue learning and figuring things out together long after my visit.</p>
+                <p>Getting out the door, bedtime, handoffs, cleaning up. Whatever part of the day, I’ll help you build routines that work for your family and adjust what isn’t working.</p>
+                <p>Sometimes you just need another pair of hands. I can help your child through a difficult moment, care for siblings so you can focus on one child, or step in when you need a minute to yourself.</p>
+                <p>You know your family best. I bring an outside perspective.</p>
               </div>
             </details>
           </li>
@@ -3997,11 +4046,9 @@
             <details class="service-details" open>
               <summary><h3><span>Advocacy Preparation</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
               <div class="service-description">
-                <p>When you&rsquo;re preparing for a conversation or meeting about your child, I can help you sort through your thoughts, concerns, and questions so you know what you want to make sure gets discussed.</p>
-                <p>Depending on what you need, we can go through your records, organize your notes, and prepare questions together.</p>
-                <p>If you&rsquo;d like me with you there, I can also attend the meeting with you. You&rsquo;re there to have the conversation, and I&rsquo;m there to document what&rsquo;s discussed and help you keep track of what you wanted to address, including questions that come up during the meeting.</p>
-                <p>Afterward, we can talk through how the conversation went, review what was discussed, and make room for anything you didn&rsquo;t get a chance to address.</p>
-                <p>Together, we can sort through remaining questions, figure out what you might want to follow up on, and figure out your next steps.</p>
+                <p>When you’re preparing for a formal meeting about your child, I can help you go through records, organize your thoughts and prepare questions.</p>
+                <p>If you’d like me there, I can take notes so you can focus on the conversation. I can also help you keep track of what you wanted to address and any questions that come up during the meeting.</p>
+                <p>Afterward, we can talk through how it went, what went unanswered and what you’d like to follow up on.</p>
               </div>
             </details>
           </li>
@@ -4009,8 +4056,8 @@
             <details class="service-details" open>
               <summary><h3><span>Making Recommendations Work</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
               <div class="service-description">
-                <p>When advice makes sense on paper but is hard (or impossible) to apply to your life, let me help.</p>
-                <p>Together, we can figure out what the recommendation could look like for your family. I can help put practical supports in place, and we can give it a try. We&rsquo;ll see how it works in your everyday life and tweak what needs it. Or we can try something different.</p>
+                <p>When advice makes sense on paper but is hard (or feels impossible) to apply to your life, let me help.</p>
+                <p>I can help put practical supports in place, and we can try them together. We’ll see how they work in your everyday life and tweak what needs it. Or we can try something different.</p>
               </div>
             </details>
           </li>
@@ -4019,9 +4066,8 @@
               <summary><h3><span>Home Environment Support</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
               <div class="service-description">
                 <p>Is your home working for you or against you?</p>
-                <p>If something about your home is making everyday life harder, we can figure out what needs to change and work on it together.</p>
-                <p>Can your child reach what they need, put things away, and genuinely participate in caring for the home?</p>
-                <p>Sometimes a change in where things belong or how a space is used can make a real difference in how your family moves through the day.</p>
+                <p>Can your child reach what they need and put things away independently? Is the noise, lighting or activity in a particular space overwhelming for someone in your family? What are you finding yourself doing over and over again that you wish were easier?</p>
+                <p>If something about your home is making everyday life harder, let’s talk about it. We can get creative and try some changes together.</p>
               </div>
             </details>
           </li>
@@ -4029,8 +4075,8 @@
             <details class="service-details anchor-target" id="childcare" tabindex="-1" open>
               <summary><h3><span>Practical In-Home Support &amp; Childcare</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
               <div class="service-description">
-                <p>Some days, you want to talk through why the hour after school feels so hard. Other days, you need someone there at three.</p>
-                <p>We can try a different routine together. I can also lend a hand around the house or care for your child while you work, rest or spend time with another child.</p>
+                <p>Some days, you want to talk through why the hour after school feels so hard or process a difficult moment out loud. Other days, you just need someone there at three so you can take a breath.</p>
+                <p>I can help get dinner started, fold laundry or tackle a project around the house with you. We can talk while I chop vegetables, or I can care for your child while you work, rest or spend time with another child.</p>
                 <p><strong>Childcare examples and starting rates</strong></p>
                 <div class="care-prices">
                   <a href="/pricing/#after-school-care">After-school care</a>
@@ -4046,17 +4092,21 @@
             <details class="service-details" open>
               <summary><h3><span>Resource Navigation</span><span class="service-toggle" aria-hidden="true"></span></h3></summary>
               <div class="service-description">
-                <p>Finding resources is one thing. Figuring out which ones might actually help your family, and how to access them, is another.</p>
-                <p>We can look at what&rsquo;s available and talk through which options make sense for your family.</p>
+                <p>Maybe someone’s already given you a list of resources and you have no idea where to start.</p>
+                <p>We can go through it together or do some looking of our own. Let’s see what’s available, what might actually help your family and how to access it.</p>
                 <p>Paperwork, a phone call, holding your hand through the steps. Whatever helps.</p>
-                <p>You can also <a class="resource-jump" href="#local-resources">browse the directories for free</a> on your own.</p>
+                <p>You can also <a class="resource-jump" href="#local-resources">browse these directories on your own!</a></p>
               </div>
             </details>
           </li>
         </ul>
-        <p>You don&rsquo;t have to know exactly what you need. Start with what feels hard, and we&rsquo;ll talk through what&rsquo;s happening.</p>
-        <p>From there, we can figure out what kind of support might help. I&rsquo;ll explain what I&rsquo;m recommending, what it would look like, and what it would cost before you decide whether to move forward.</p>
-        <a class="introduction-link" href="#share-interwoven">Find a short introduction to share with a family</a>
+        <p>You don’t have to know exactly what you need. Start by telling me what feels hard, and we’ll talk through it.</p>
+        <p>From there, we’ll figure out what kind of support would help. I’ll explain what I’m recommending, what it would look like and what it would cost before you decide whether to move forward.</p>
+        <div class="introduction-actions">
+          <a class="btn btn-primary share-email" href="mailto:?subject=Interwoven%20Family%20Care&amp;body=Hi!%0D%0A%0D%0AI%20wanted%20to%20share%20Interwoven%20Family%20Care%20with%20you.%0D%0A%0D%0ABri%20offers%20adaptive%20in-home%20family%20coaching%2C%20practical%20support%2C%20childcare%20and%20respite%20in%20Tacoma%20and%20nearby%20Pierce%20County.%20A%20big%20part%20of%20her%20work%20is%20supporting%20parents%20and%20caregivers%20in%20avoiding%20burnout.%0D%0A%0D%0AYou%20can%20learn%20more%20about%20Bri%20and%20what%20she%20offers%20at%20https%3A%2F%2Finterwoven.care%2F">Share Interwoven by email</a>
+          <button type="button" class="btn btn-ghost copy-note" hidden>Copy introduction</button>
+        </div>
+        <p class="share-feedback" role="status"></p>
       </div>
     </section>
 
@@ -4327,12 +4377,13 @@
         </header>
         <p>When a parent asks, &ldquo;Who could help us with this?&rdquo; you&rsquo;re welcome to pass along this note.</p>
         <div class="introduction-note">
-          <p id="introduction-text">Bri at Interwoven Family Care in Tacoma offers family coaching, practical help at home, childcare and respite. That might mean sorting out what to ask at a school meeting or trying a new bedtime routine together.<br><a href="https://interwoven.care/">https://interwoven.care/</a></p>
+          <p id="introduction-text" tabindex="-1">Bri offers adaptive in-home family coaching, practical support, childcare and respite in Tacoma and nearby Pierce County. A big part of her work is supporting parents and caregivers in avoiding burnout.<br><br>You can learn more about Bri and what she offers at <a href="https://interwoven.care/">https://interwoven.care/</a></p>
           <div class="introduction-actions">
-            <button type="button" class="btn btn-primary" id="copy-introduction" hidden>Copy introduction</button>
+            <a class="btn btn-primary share-email" href="mailto:?subject=Interwoven%20Family%20Care&amp;body=Hi!%0D%0A%0D%0AI%20wanted%20to%20share%20Interwoven%20Family%20Care%20with%20you.%0D%0A%0D%0ABri%20offers%20adaptive%20in-home%20family%20coaching%2C%20practical%20support%2C%20childcare%20and%20respite%20in%20Tacoma%20and%20nearby%20Pierce%20County.%20A%20big%20part%20of%20her%20work%20is%20supporting%20parents%20and%20caregivers%20in%20avoiding%20burnout.%0D%0A%0D%0AYou%20can%20learn%20more%20about%20Bri%20and%20what%20she%20offers%20at%20https%3A%2F%2Finterwoven.care%2F">Share Interwoven by email</a>
+            <button id="copy-introduction" type="button" class="btn btn-ghost copy-note" hidden>Copy introduction</button>
             <a href="/pricing/">See starting rates</a>
           </div>
-          <p id="copy-status" role="status"></p>
+          <p id="copy-status" class="share-feedback" role="status"></p>
         </div>
         <p>Have a general question about what I do? Email me at <a href="mailto:bri@interwoven.care?subject=General%20question%20about%20Interwoven">bri@interwoven.care</a>. Please leave out the family&rsquo;s names, contact information and records.</p>
       </div>
@@ -4884,20 +4935,25 @@
       scheduleQuoteRefresh();
     }
 
-    const copyIntroduction = document.getElementById('copy-introduction');
-    if (navigator.clipboard?.writeText) {
-      copyIntroduction.hidden = false;
-      copyIntroduction.addEventListener('click', async () => {
+
+    document.querySelectorAll('.copy-note').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
         const note = document.getElementById('introduction-text');
-        const status = document.getElementById('copy-status');
+        const status = button.closest('.introduction-actions').nextElementSibling;
+        document.querySelectorAll('.share-feedback').forEach(item => { item.textContent = ''; });
         try {
           await navigator.clipboard.writeText(note.innerText.trim());
-          status.textContent = 'Copied. You can paste the note and website link into a text or email.';
+          status.textContent = 'Introduction copied. You can paste it into a message.';
         } catch {
-          status.textContent = 'Select the note and website link above to copy them manually.';
+          note.focus({ preventScroll: true });
+          note.scrollIntoView({ block: 'center' });
+          const selection = window.getSelection();
+          selection.selectAllChildren(note);
+          document.getElementById('copy-status').textContent = 'Use Copy on your device to copy the selected introduction.';
         }
       });
-    }
+    });
 
     const faqButtons = document.querySelectorAll('.faq-question');
 
