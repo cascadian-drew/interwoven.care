@@ -384,7 +384,7 @@
 
     .sub {
       margin: 0.55rem 0 0;
-      max-width: 54rem;
+      max-width: 28rem;
       color: var(--ink);
       text-wrap: balance;
     }
@@ -1459,7 +1459,7 @@
         position: relative;
         display: flex;
         align-items: center;
-        padding: 0.9rem 2.8rem 0.9rem 0;
+        padding: 0.9rem 0;
         pointer-events: auto;
         cursor: pointer;
       }
@@ -1472,6 +1472,7 @@
 
       .service-details summary h3 {
         width: 100%;
+        padding-right: 2.8rem;
       }
 
       .service-toggle {
@@ -3272,39 +3273,23 @@
       padding-top: var(--space-section-compact);
     }
 
-    /* Compact homepage resource strip. Keep both links easy to tap. */
+    /* Homepage only. Keep the directory buttons under their heading. */
     #local-resources {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.15rem 1rem;
-      padding: 0.375rem 0.75rem;
+      padding: 0.35rem 0.65rem 0.45rem;
     }
 
     #local-resources .resource-links__title {
-      margin: 0;
       font-size: 1.15rem;
     }
 
     #local-resources .resource-links__choices {
-      margin: 0;
+      margin: 0.25rem auto 0;
+      max-width: 31rem;
     }
 
-    #local-resources p:last-child {
-      flex-basis: 100%;
-      max-width: none;
-      margin: 0;
-      font-size: 0.875rem;
-      line-height: 1.3;
-    }
-
-    @media (max-width: 42rem) {
-      #local-resources { gap: 0.2rem 0.4rem; padding: 0.25rem 0.5rem; }
-      #local-resources .resource-links__title { flex: 0 1 5rem; font-size: 1rem; overflow-wrap: normal; }
-      #local-resources .resource-links__choices { flex: 1 1 12.5rem; max-width: 27rem; }
-      #local-resources .resource-links__choices a { flex: 1 1 0; padding: 0.2rem 0.3rem; }
-      #local-resources .resource-links__choices a:first-child { flex-grow: 1.36; }
+    #local-resources .resource-links__choices a {
+      flex: 1 1 0;
+      padding-inline: 0.45rem;
     }
 
     #offerings {
@@ -3579,93 +3564,20 @@
       margin-bottom: 0;
     }
 
-    /* Each example is also a direct destination from its rate on the pricing page. */
-    #ways-to-work-together {
-      padding-bottom: var(--space-section-compact);
-      overflow-wrap: anywhere;
+    #offerings .introduction-actions { justify-content: center; }
+    #offerings .share-email {
+      width: min(100%, 17rem);
+      color: var(--deep-teal);
+      background: transparent;
+      border: 1px solid;
+      box-shadow: none;
     }
-
-    #ways-to-work-together h2 { color: var(--copper); }
-    .ways-intro, .ways-more { text-align: center; text-wrap: pretty; }
-    .ways-intro p, .ways-more p { margin: 0.55rem auto; }
-    .ways-intro p { max-width: 38rem; text-wrap: balance; }
-
-    .ways-examples {
-      max-width: 50rem;
-      margin: var(--space-intro-content) auto;
-    }
-
-    .ways-examples details {
-      --accent: var(--deep-teal);
-      padding: 0;
-      border: 1px solid color-mix(in srgb, var(--accent) 27%, transparent);
-      border-inline-start: 0.3rem solid var(--accent);
-      border-radius: 0.6rem 1.15rem 1.15rem 0.6rem;
-      background: var(--fabric-cream);
-      scroll-margin-top: calc(var(--nav-h) + 1.25rem);
-    }
-
-    .ways-examples details + details { --accent: var(--plum); margin-top: 1rem; }
-    .ways-examples summary {
-      padding: 1.1rem clamp(0.9rem, 3vw, 1.6rem);
-      border-radius: inherit;
-    }
-
-    .ways-examples summary:is(:hover, :focus-visible) {
-      background: color-mix(in srgb, var(--accent) 5%, transparent);
-    }
-
-    .ways-examples summary::after { color: var(--accent); font-size: 1.75rem; }
-    .ways-examples h3 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.35rem;
-      margin: 0;
-      font-size: clamp(1.18rem, 1rem + 0.6vw, 1.45rem);
-      color: var(--accent);
-    }
-
-    .ways-examples h3 span { text-wrap: balance; }
-    .ways-rate { font: 1rem/1.5 var(--font-body); color: var(--ink); }
-    .ways-rate strong { font-size: 1.15em; color: var(--accent); }
-    .ways-story {
-      max-width: 40rem;
-      margin: auto;
-      padding: 1.2rem 1.3rem;
-      border-top: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
-    }
-
-    .ways-story p { padding: 0; margin: 0 0 0.9rem; }
-    .ways-story h4, .ways-more h3 {
-      margin: 1.4rem 0 0.55rem;
-      color: var(--plum);
-      font: 700 1.2rem/1.4 var(--font-brand);
-    }
-
-    .ways-story ul { margin: 0 0 1rem; padding-inline-start: 1.25rem; }
-    .ways-story li + li { margin-top: 0.55rem; }
-    .ways-story li::marker { color: var(--accent); }
-    .ways-story .ways-inquiry { text-align: center; margin: 1.25rem auto 0; }
-    .ways-inquiry em { display: block; margin-top: 0.55rem; }
-    .ways-more p { text-wrap: balance; margin-block: 0.3rem; }
-    .ways-more .btn {
-      width: min(100%, 15rem);
-      margin-block: 0.9rem 0.4rem;
-    }
-    .ways-more p a { display: inline-block; padding-block: 0.25rem; }
-    .ways-more .ways-note {
-      max-width: 35rem;
-      font-size: 0.96rem;
-      line-height: 1.5;
-      margin-top: 0.6rem;
-    }
-    .ways-more a:not(.btn) { color: var(--deep-teal); text-underline-offset: 0.18em; }
-
-    @media (max-width: 42rem) {
-      #ways-to-work-together { padding-inline: 1rem; }
-      .ways-examples summary { align-items: flex-start; gap: 0.5rem; }
-      .ways-story { padding: 1rem; }
-    }
+    #offerings .share-email:hover { background: var(--fabric-cream); }
+    .service-contact { text-align: center; text-wrap: balance; margin-top: 0.85rem; }
+    .service-contact .btn { width: min(100%, 17rem); }
+    .service-contact p { margin: 0.6rem auto 0; }
+    .service-contact p a { color: var(--deep-teal); text-underline-offset: 0.18em; display: inline-block; }
+    .service-contact .contact-note { font-size: 0.96rem; line-height: 1.5; max-width: 35rem; }
 
     .introductions p {
       text-wrap: pretty;
@@ -4004,12 +3916,11 @@
 
   <main id="main">
     <aside class="resource-links resource-links--banner" id="local-resources" aria-labelledby="resource-links-heading" tabindex="-1">
-      <p class="resource-links__title" id="resource-links-heading">Local Resource</p>
+      <p class="resource-links__title" id="resource-links-heading">Local Resources</p>
       <div class="resource-links__choices">
-        <a href="/piercecountyresources/">In &amp; Around Pierce County</a>
+        <a href="/piercecountyresources/">Pierce County Resources</a>
         <a href="/WinterHolidayResources/">Winter Resources</a>
       </div>
-      <p>Program costs, eligibility, and openings vary by resource.</p>
     </aside>
 
     <section class="hero" id="top">
@@ -4020,8 +3931,8 @@
       </div>
       <h1 class="lede rise d3">Support that fits real family life.</h1>
       <p class="sub rise d3">A big part of what I do is help parents and caregivers avoid burnout.</p>
-      <p class="sub rise d3">What’s wearing you out? What would you love to have someone else take care of for a while?</p>
-      <p class="sub rise d3">I offer adaptive in-home <a href="#offerings">family coaching</a>, practical support, <a href="#childcare">childcare and respite</a> in Tacoma and nearby Pierce County.</p>
+      <p class="sub rise d3">What’s wearing you out? What&nbsp;would you love to have someone else take care of for a while?</p>
+      <p class="sub rise d3">I offer adaptive in-home <a href="#offerings">family coaching</a>, practical support, <a href="#childcare">childcare and respite</a> in&nbsp;Tacoma and nearby Pierce County.</p>
       <div class="hero-actions rise d4">
         <a class="btn btn-primary" href="/client-inquiry/">Start an Inquiry</a>
       </div>
@@ -4035,8 +3946,7 @@
         <p class="eyebrow">Services</p>
         <h2>The Advice Makes Sense.</h2>
         <h3 class="pullquote section-subheading">So Why Isn&rsquo;t It Working for Us?</h3>
-        <p class="path-intro">On paper, it works. Then you look at your family and your reality and worry, &lsquo;How am <em>I</em> supposed to make that work?&rsquo;</p>
-        <p class="path-intro">I want you to show me what feels hard, what that looks like, what you&rsquo;ve tried, and how it&rsquo;s going. Let me help you see the whole picture. Let me notice what needs noticing and work with you to find a clear next step.</p>
+        <p class="path-intro">I want you to show me what feels hard and what you’ve already tried. Let me help you see the whole picture.</p>
         <ul class="services-list">
           <li class="service-accent--moss">
             <details class="service-details" open>
@@ -4106,88 +4016,16 @@
             </details>
           </li>
         </ul>
-        <p>You don’t have to know exactly what you need. Start by telling me what feels hard, and we’ll talk through it.</p>
+        <p>You don’t have to know exactly what you need. Start by telling me what feels hard.</p>
         <p>From there, we’ll figure out what kind of support would help. I’ll explain what I’m recommending, what it would look like and what it would cost before you decide whether to move forward.</p>
         <div class="introduction-actions">
           <a class="btn btn-primary share-email" href="mailto:?subject=Interwoven%20Family%20Care&amp;body=Hi!%0D%0A%0D%0AI%20wanted%20to%20share%20Interwoven%20Family%20Care%20with%20you.%0D%0A%0D%0ABri%20offers%20adaptive%20in-home%20family%20coaching%2C%20practical%20support%2C%20childcare%20and%20respite%20in%20Tacoma%20and%20nearby%20Pierce%20County.%20A%20big%20part%20of%20her%20work%20is%20supporting%20parents%20and%20caregivers%20in%20avoiding%20burnout.%0D%0A%0D%0AYou%20can%20learn%20more%20about%20Bri%20and%20what%20she%20offers%20at%20https%3A%2F%2Finterwoven.care%2F">Share Interwoven by email</a>
-          <button type="button" class="btn btn-ghost copy-note" hidden>Copy introduction</button>
         </div>
-        <p class="share-feedback" role="status"></p>
-      </div>
-    </section>
-
-    <div class="knot-divider" aria-hidden="true"><img src="assets/heart.png" alt=""></div>
-
-    <section class="section" id="ways-to-work-together" aria-labelledby="ways-heading">
-      <div class="wrap ways-intro">
-        <h2 id="ways-heading">A few ways we could work together</h2>
-        <p>Here are a couple of examples of how we might spend some time together.</p>
-      </div>
-
-      <div class="ways-examples">
-        <details id="first-hour-home">
-          <summary>
-            <h3>
-              <span>Getting through the first hour home</span>
-              <span class="ways-rate"><strong>$150</strong> · In your home · 90 minutes together, plus preparation and follow-up</span>
-            </h3>
-          </summary>
-          <div class="ways-story">
-            <p>It’s four o’clock. Everyone’s home, someone’s hungry, someone’s touched out, there are things in the backpack that need your attention, and you haven’t had a minute to yourself since this morning.</p>
-            <p>And there’s still the rest of the evening.</p>
-            <p>Let me come over at four.</p>
-            <p>We can work through that first hour together. Maybe we rearrange things so the kids can get their own snacks, find somewhere for backpacks and shoes to go, or figure out who needs a little time to themselves when they get home.</p>
-            <p>That includes you.</p>
-            <h4>What’s included</h4>
-            <ul>
-              <li><strong>15 minutes of preparation</strong> to review what you’ve shared with me.</li>
-              <li><strong>90 minutes together in your home</strong> to work through your afternoon routine and try some changes.</li>
-              <li><strong>15 minutes of follow-up</strong> to put together a short written recap of our visit and ideas to try moving forward.</li>
-            </ul>
-            <h4>What do I need to do before you come?</h4>
-            <p>Please don’t clean up for me. It helps to see what an ordinary afternoon looks like for your family.</p>
-            <p>You’ll remain responsible for supervising your children during our visit. If you’d rather have someone take over for a while, we can talk about childcare or respite.</p>
-            <p class="ways-inquiry">
-              <a class="btn btn-primary" href="/client-inquiry/">Let’s talk about afternoons</a>
-              <em>Our introductory conversation is free.</em>
-            </p>
-          </div>
-        </details>
-
-        <details id="school-meeting">
-          <summary>
-            <h3>
-              <span>Getting ready for a school meeting</span>
-              <span class="ways-rate"><strong>$60</strong> · Virtual · 60 minutes together</span>
-            </h3>
-          </summary>
-          <div class="ways-story">
-            <p>Have you ever left a meeting and realized you didn’t ask the question you most wanted answered?</p>
-            <p>Bring your notes, emails, questions, half-finished thoughts or the thing that’s been keeping you up at night.</p>
-            <p>We can sort through them together.</p>
-            <h4>How we spend the hour is up to you.</h4>
-            <p>We can organize your thoughts, prepare questions or practice saying something you’re having a hard time putting into words.</p>
-            <p>We can also spend the entire hour working through one particularly difficult question.</p>
-            <p>You’ll keep any notes, questions or talking points we develop together.</p>
-            <p>This time can be used to prepare for a parent-teacher conference, an IEP or 504 meeting, a conversation with a childcare provider or another meeting about your child.</p>
-            <h4>What if I need more help?</h4>
-            <p>Reviewing records beforehand, researching something specific, preparing a separate written summary or attending a meeting with you would be additional work. We’ll discuss the cost before you decide.</p>
-            <p>You remain the person speaking for your family.</p>
-            <p class="ways-inquiry">
-              <a class="btn btn-primary" href="/client-inquiry/">Let’s get ready together</a>
-              <em>Our introductory conversation is free.</em>
-            </p>
-          </div>
-        </details>
-      </div>
-
-      <div class="wrap ways-more">
-        <h3>Something else going on?</h3>
-        <p>These are just a couple of possibilities.</p>
-        <p>Tell me what’s happening, and we can figure out together how I might help.</p>
-        <a class="btn btn-primary" href="/client-inquiry/">Start an Inquiry</a>
-        <p>Prefer email? Write to <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>.</p>
-        <p class="ways-note">A sentence or two is plenty to get started. Our introductory conversation is free, and there’s no obligation to schedule paid support.</p>
+        <div class="service-contact" id="services-inquiry">
+          <a class="btn btn-primary" href="/client-inquiry/">Start an Inquiry</a>
+          <p>Prefer email? Write to <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>.</p>
+          <p class="contact-note">A sentence or two is plenty to get started. Our introductory conversation is free, and there’s no obligation to schedule paid support.</p>
+        </div>
       </div>
     </section>
 
