@@ -739,120 +739,19 @@
       text-underline-offset: 0.18em;
     }
 
-    .how-i-work-intro {
-      margin: var(--space-heading-intro) auto 0;
-      max-width: 48rem;
-      text-align: left;
-    }
-
-    .how-i-work-intro strong {
-      color: var(--plum);
-    }
-
-    .how-i-work-principles {
-      margin: var(--space-intro-content) auto 0;
-      padding: 0;
-      max-width: 58rem;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.25rem, 3vw, 2.25rem);
-      list-style: none;
-    }
-
-    .how-i-work-principles li {
-      min-width: 0;
-      padding-top: 0.85rem;
-      border-top: 2px solid rgba(63, 122, 115, 0.28);
-    }
-
-    .how-i-work-principles h3 {
-      margin: 0 0 0.35rem;
-    }
-
-    .how-i-work-principles p {
-      margin: 0;
-    }
-
-    .how-i-work-start {
-      margin: clamp(2rem, 5vw, 3rem) auto 0;
-      padding-top: clamp(1.35rem, 3vw, 1.8rem);
-      max-width: 58rem;
-      border-top: 1px solid rgba(122, 46, 79, 0.24);
-      text-align: center;
-    }
-
-    .how-i-work-start h3 {
-      margin: 0;
-      color: var(--plum);
-      font-family: var(--font-brand);
-      font-size: clamp(1.15rem, 2.5vw, 1.35rem);
-    }
-
-    .how-i-work-start p {
-      margin: 0.65rem auto 0;
-      max-width: 48rem;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .how-i-work-steps {
+    .philosophy-copy {
+      max-width: 42rem;
       margin: 1.25rem auto 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      list-style: none;
+      text-align: left;
+      text-wrap: pretty;
     }
-
-    .how-i-work-steps li {
-      position: relative;
-      min-width: 0;
-      padding: 0.15rem 0.8rem;
-
-      text-align: center;
+    .philosophy-copy h3 {
+      margin: 1.6rem 0 .55rem;
+      font-size: clamp(1.22rem, 2.6vw, 1.45rem);
+      text-wrap: balance;
     }
-
-    .how-i-work-steps li:not(:last-child)::after {
-      content: "→";
-      position: absolute;
-      z-index: 1;
-      top: 50%;
-      right: -0.25rem;
-      color: rgba(122, 46, 79, 0.58);
-      transform: translateY(-50%);
-    }
-
-    @media (max-width: 719px) {
-      .how-i-work-principles {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-    }
-
-    /* Give all seven steps and the arrows room before switching to a row. */
-    @media (max-width: 61rem) {
-      .how-i-work-start {
-        margin-top: 1.8rem;
-      }
-
-      .how-i-work-steps {
-        max-width: 18rem;
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
-      }
-
-      .how-i-work-steps li {
-        padding: 0 0 1rem;
-      }
-
-      .how-i-work-steps li:not(:last-child)::after {
-        top: auto;
-        right: auto;
-        bottom: -0.35rem;
-        left: 50%;
-        content: "↓";
-        transform: translateX(-50%);
-      }
-    }
+    .philosophy-copy p { margin: .6rem 0; }
+    .philosophy-copy .read-more { margin-top: 1.6rem; text-align: center; }
 
     /* ---------- Offerings ---------- */
 
@@ -4018,7 +3917,7 @@
         </ul>
         <p>You don’t have to know exactly what you need. Start by telling me what feels hard.</p>
         <p>From there, we’ll figure out what kind of support would help. I’ll explain what I’m recommending, what it would look like and what it would cost before you decide whether to move forward.</p>
-        <div class="introduction-actions">
+        <div class="introduction-actions anchor-target" id="share-interwoven">
           <a class="btn btn-primary share-email" href="mailto:?subject=Interwoven%20Family%20Care&amp;body=Hi!%0D%0A%0D%0AI%20wanted%20to%20share%20Interwoven%20Family%20Care%20with%20you.%0D%0A%0D%0ABri%20offers%20adaptive%20in-home%20family%20coaching%2C%20practical%20support%2C%20childcare%20and%20respite%20in%20Tacoma%20and%20nearby%20Pierce%20County.%20A%20big%20part%20of%20her%20work%20is%20supporting%20parents%20and%20caregivers%20in%20avoiding%20burnout.%0D%0A%0D%0AYou%20can%20learn%20more%20about%20Bri%20and%20what%20she%20offers%20at%20https%3A%2F%2Finterwoven.care%2F">Share Interwoven by email</a>
         </div>
         <div class="service-contact" id="services-inquiry">
@@ -4079,33 +3978,24 @@
       <div class="wrap-wide" data-reveal>
         <p class="eyebrow">Philosophy</p>
         <h2>How I Work</h2>
-        <p class="how-i-work-intro"><strong>Childcare is one thread in the larger weave of family support.</strong> I look at what is happening around the hard part so the support can fit the actual people, relationships, routines, environment, and capacity involved.</p>
-
-        <ul class="how-i-work-principles">
-          <li>
-            <h3>Whole-Family Lens</h3>
-            <p>The child is never the only person in the picture. Support considers the people, relationships, routines, and realities around them.</p>
-          </li>
-          <li>
-            <h3>Adaptive Support</h3>
-            <p>Family life changes. Support can change with it, without treating a shifted schedule, capacity, or need like a failure.</p>
-          </li>
-          <li>
-            <h3>Rooted in Relationship</h3>
-            <p>Trust matters when support happens inside your home and family life. I work with curiosity, consistency, respect, and honest communication.</p>
-          </li>
-        </ul>
-
-        <div class="how-i-work-start">
-          <ol class="how-i-work-steps" aria-label="How support begins">
-            <li>Start an Inquiry</li>
-            <li>Have a Conversation</li>
-            <li>Explore What Might Help</li>
-            <li>Review Price &amp; Scope</li>
-            <li>Agree &amp; Complete Permissions</li>
-            <li>Begin Feeling Supported</li>
-            <li>Review &amp; Adjust as Needed</li>
-          </ol>
+        <div class="philosophy-copy">
+          <p>I’m not coming into your home to judge you. I know how hard life is without children. I want to do what I’m good at to help you.</p>
+          <p>You know your child and your family better than I ever will. I have the benefit of having worked with a LOT of children and families and being able to see things from the outside.</p>
+          <h3>Behavior is communication.</h3>
+          <p>Sometimes, children, adults and everyone in between communicate through their behavior before communicating through words.</p>
+          <p>I think we ask a lot of children that we wouldn’t ask of another adult. Including emotionally regulating when they haven’t been taught or had the experience to figure it out.</p>
+          <p>As adults, we have a responsibility to model what we’re asking children to practice.</p>
+          <p>The child’s responsibility is to practice.</p>
+          <h3>What are we asking of children and why?</h3>
+          <p>If a child doesn’t want to wear a coat and I think it’s cold, we can bring the coat. They can put it on if they get cold.</p>
+          <p>I think we should ask ourselves why we’re saying no a whole lot more often than we do.</p>
+          <p>Granted, if saying no helps you stay sane, say no. Explain that, too.</p>
+          <p>Kids love compromise.</p>
+          <h3>Sometimes it’s just nice to have someone do something for you.</h3>
+          <p>If a child who knows perfectly well how to put their shoes on asks me to put their shoes on for them, I’ll probably put their shoes on.</p>
+          <p>Just because you know how to do something doesn’t mean you don’t want or need help sometimes.</p>
+          <p>That goes for adults, too.</p>
+          <div class="read-more"><a class="btn btn-primary" href="/philosophy/">Read Our Full Philosophy</a></div>
         </div>
 
         <section class="first-visit" aria-labelledby="first-visit">
@@ -4175,28 +4065,6 @@
           <svg aria-hidden="true"><use href="#icon-instagram"></use></svg>
           Instagram
         </a>
-      </div>
-    </section>
-
-    <div class="knot-divider" aria-hidden="true"><img src="assets/heart.png" alt=""></div>
-
-    <section class="section introductions" aria-labelledby="introduction-heading">
-      <div class="wrap" data-reveal>
-        <header class="anchor-target" id="share-interwoven" tabindex="-1">
-          <p class="eyebrow">For professionals &amp; friends</p>
-          <h2 id="introduction-heading">Sharing Interwoven with a family</h2>
-        </header>
-        <p>When a parent asks, &ldquo;Who could help us with this?&rdquo; you&rsquo;re welcome to pass along this note.</p>
-        <div class="introduction-note">
-          <p id="introduction-text" tabindex="-1">Bri offers adaptive in-home family coaching, practical support, childcare and respite in Tacoma and nearby Pierce County. A big part of her work is supporting parents and caregivers in avoiding burnout.<br><br>You can learn more about Bri and what she offers at <a href="https://interwoven.care/">https://interwoven.care/</a></p>
-          <div class="introduction-actions">
-            <a class="btn btn-primary share-email" href="mailto:?subject=Interwoven%20Family%20Care&amp;body=Hi!%0D%0A%0D%0AI%20wanted%20to%20share%20Interwoven%20Family%20Care%20with%20you.%0D%0A%0D%0ABri%20offers%20adaptive%20in-home%20family%20coaching%2C%20practical%20support%2C%20childcare%20and%20respite%20in%20Tacoma%20and%20nearby%20Pierce%20County.%20A%20big%20part%20of%20her%20work%20is%20supporting%20parents%20and%20caregivers%20in%20avoiding%20burnout.%0D%0A%0D%0AYou%20can%20learn%20more%20about%20Bri%20and%20what%20she%20offers%20at%20https%3A%2F%2Finterwoven.care%2F">Share Interwoven by email</a>
-            <button id="copy-introduction" type="button" class="btn btn-ghost copy-note" hidden>Copy introduction</button>
-            <a href="/pricing/">See starting rates</a>
-          </div>
-          <p id="copy-status" class="share-feedback" role="status"></p>
-        </div>
-        <p>Have a general question about what I do? Email me at <a href="mailto:bri@interwoven.care?subject=General%20question%20about%20Interwoven">bri@interwoven.care</a>. Please leave out the family&rsquo;s names, contact information and records.</p>
       </div>
     </section>
 
@@ -4273,7 +4141,6 @@
             <h3><button class="faq-question" type="button" id="faq-referral-question" aria-expanded="true" aria-controls="faq-referral-answer">How can I refer a family to Interwoven?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-referral-answer" role="region" aria-labelledby="faq-referral-question">
               <p>You can pass along my information and let the family decide whether to reach out and what to share. They don&rsquo;t need a formal referral. Please don&rsquo;t send me their records or fill out an inquiry on their behalf.
-                <a class="introduction-link" href="#share-interwoven">Get a short introduction to share</a>
               </p>
             </div>
           </article>

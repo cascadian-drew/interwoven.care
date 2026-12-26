@@ -1,7 +1,7 @@
 // Static-host fallback: recover capitalization variants of known public pages.
 (() => {
   const publicPages = ['/', '/WinterHolidayResources/', '/piercecountyresources/',
-    '/pricing/', '/pricing-examples/', '/client-inquiry/'];
+    '/philosophy/', '/pricing/', '/pricing-examples/', '/client-inquiry/'];
   let requested;
   try {
     requested = decodeURIComponent(window.location.pathname);
