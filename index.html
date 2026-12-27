@@ -715,7 +715,7 @@
     }
 
     /* Keep these link destinations still while the surrounding section appears. */
-    .js [data-reveal]:has(#first-visit:target, #first-visit-faq:target, #childcare:target, #childcare-faq:target, #inquiry-faq:target, #introductory-conversation-faq:target, #share-interwoven:target, #referral-faq:target) {
+    .js [data-reveal]:has(#first-visit:target, .faq-item:target, #introductory-conversation-faq:target, #childcare:target, #share-interwoven:target) {
       opacity: 1;
       transform: none;
       transition: none;
@@ -3623,6 +3623,12 @@
       display: none;
     }
 
+    #faqs .faq-answer a {
+      color: var(--deep-teal);
+      font-weight: 600;
+      text-underline-offset: .18em;
+    }
+
     #faqs .faq-answer p {
       margin: 0 1rem 1rem;
       padding: 0.9rem 0.1rem 0;
@@ -4113,76 +4119,84 @@
 
     <section class="section" id="faqs">
       <div class="wrap" data-reveal>
-        <p class="eyebrow">FAQs</p>
-        <h2>Common Questions</h2>
+        <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
-          <article class="faq-item">
-            <h3><button class="faq-question" type="button" id="faq-ages-question" aria-expanded="true" aria-controls="faq-ages-answer">What ages does IFC serve?<span aria-hidden="true">+</span></button></h3>
+          <article class="faq-item anchor-target" id="ages-faq">
+            <h3><button class="faq-question" type="button" id="faq-ages-question" aria-expanded="true" aria-controls="faq-ages-answer">What ages do you work with?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-ages-answer" role="region" aria-labelledby="faq-ages-question">
-              <p>Children and youth from birth through 18 are the specialty; support may involve caregivers, siblings, and trusted adults around the child or youth.</p>
+              <p>Birth to 99. Seriously.</p>
+              <p>My education and much of my professional experience are in early childhood education and development.</p>
+              <p>I support caregivers. I want to help you avoid burnout.</p>
+              <p>Whether you’re caring for an infant, a toddler, a child, a teenager, an adult or an elderly loved one, I’m here for you.</p>
             </div>
           </article>
-          <article class="faq-item">
-            <h3><button class="faq-question" type="button" id="faq-areas-question" aria-expanded="true" aria-controls="faq-areas-answer">Where does IFC work?<span aria-hidden="true">+</span></button></h3>
+          <article class="faq-item anchor-target" id="areas-faq">
+            <h3><button class="faq-question" type="button" id="faq-areas-question" aria-expanded="true" aria-controls="faq-areas-answer">Where do you work?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-areas-answer" role="region" aria-labelledby="faq-areas-question">
-              <p>Tacoma and nearby Pierce County. Virtual coaching is offered separately. Location and travel fit are confirmed before service.</p>
+              <p>I’m based in Tacoma, Washington, and work with families in Tacoma and nearby Pierce County.</p>
+              <p>Wondering if I’d come to you? Ask me!</p>
+              <p>I also offer <a href="/pricing/#virtual-family-coaching">virtual support</a>.</p>
             </div>
           </article>
-          <article class="faq-item">
-            <h3><button class="faq-question" type="button" id="faq-diagnosis-question" aria-expanded="true" aria-controls="faq-diagnosis-answer">Do I need a diagnosis?<span aria-hidden="true">+</span></button></h3>
+          <article class="faq-item anchor-target" id="diagnosis-faq">
+            <h3><button class="faq-question" type="button" id="faq-diagnosis-question" aria-expanded="true" aria-controls="faq-diagnosis-answer">Do I need a diagnosis to work with you?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-diagnosis-answer" role="region" aria-labelledby="faq-diagnosis-question">
-              <p>No. Families can start with what feels hard. IFC does not diagnose.</p>
-            </div>
-          </article>
-          <article class="faq-item">
-            <h3><button class="faq-question" type="button" id="faq-scope-question" aria-expanded="true" aria-controls="faq-scope-answer">Is IFC therapy or advocacy representation?<span aria-hidden="true">+</span></button></h3>
-            <div class="faq-answer" id="faq-scope-answer" role="region" aria-labelledby="faq-scope-question">
-              <p>No. IFC offers practical coaching, Making It Work support, advocacy preparation, resource navigation, and childcare within scope.</p>
+              <p>Nope. You don’t need a diagnosis, a referral or a particularly good explanation of what’s going on.</p>
+              <p>I’m not a therapist and I don’t diagnose.</p>
+              <p>Have you left an appointment with a list of recommendations and absolutely no idea how you’re going to incorporate them into your day?</p>
+              <p>I can help with that.</p>
             </div>
           </article>
           <article class="faq-item anchor-target" id="childcare-faq">
-            <h3><button class="faq-question" type="button" id="faq-childcare-question" aria-expanded="true" aria-controls="faq-childcare-answer">Can I ask for childcare on its own?<span aria-hidden="true">+</span></button></h3>
+            <h3><button class="faq-question" type="button" id="faq-childcare-question" aria-expanded="true" aria-controls="faq-childcare-answer">Can I hire you for childcare?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-childcare-answer" role="region" aria-labelledby="faq-childcare-question">
-              <p>Yes. You can ask about one visit or regular care without signing up for coaching. Tell me when you need care and your general area. I&rsquo;ll check my availability, and we&rsquo;ll agree in writing on what&rsquo;s included and what it will cost before care begins.
-                <a class="care-rate-link" href="/pricing/#care-first-in-home-support">See childcare rates and examples</a>
-              </p>
+              <p>Absolutely. You don’t have to be interested in coaching to hire me for childcare.</p>
+              <p>Let me know when you need care, how often and your general location. I’ll check my availability.
+                <a class="care-rate-link" href="/pricing/#care-first-in-home-support">Childcare examples and starting rates</a></p>
             </div>
           </article>
-          <article class="faq-item anchor-target" id="inquiry-faq">
-            <h3><button class="faq-question" type="button" id="faq-next-question" aria-expanded="true" aria-controls="faq-next-answer">What happens after I inquire?<span aria-hidden="true">+</span></button></h3>
-            <div class="faq-answer" id="faq-next-answer" role="region" aria-labelledby="faq-next-question">
-              <p>I’ll read what you share and reply by email, text or phone, whichever you prefer. We can talk about what’s hard, what you’ve already tried and what might help.</p>
-              <p>Reaching out doesn’t book a visit or commit you to services. If you’d like to move forward, we’ll agree in writing on what I’ll do and what it will cost. We’ll take care of any permissions before we start.</p>
+          <article class="faq-item anchor-target" id="meeting-faq">
+            <h3><button class="faq-question" type="button" id="faq-meeting-question" aria-expanded="true" aria-controls="faq-meeting-answer">Can you come to an appointment or meeting with me?<span aria-hidden="true">+</span></button></h3>
+            <div class="faq-answer" id="faq-meeting-answer" role="region" aria-labelledby="faq-meeting-question">
+              <p>Yes! A doctor’s appointment, a parent-teacher conference, an IEP meeting... What have you got coming up?</p>
+              <p>We can spend some time beforehand going through your records, organizing your thoughts and figuring out what you want to make sure gets discussed.</p>
+              <p>I can take notes so you can focus on the conversation. I can also help you keep track of questions that come up or things we haven’t gotten to yet.</p>
+              <p>You speak for yourself and your family. I don’t provide legal representation or attend meetings as your representative.</p>
             </div>
           </article>
-          <article class="faq-item anchor-target" id="introductory-conversation-faq">
-            <h3><button class="faq-question" type="button" id="faq-cost-question" aria-expanded="true" aria-controls="faq-cost-answer">Is there a charge for talking with you?<span aria-hidden="true">+</span></button></h3>
-            <div class="faq-answer" id="faq-cost-answer" role="region" aria-labelledby="faq-cost-question">
-              <p>Your introductory conversation is free. You can tell me what’s been hard, ask questions and see whether I can help.</p>
-              <p>Sometimes talking something through together is the support you need. In a paid coaching session, we can look at what you’ve tried and make a plan for what to try next. We’ll agree in writing on the work and cost before we start.
-                <a class="care-rate-link" href="/pricing/#virtual-family-coaching">See virtual coaching rates and examples</a>
-              </p>
+          <article class="faq-item anchor-target" id="combined-faq">
+            <h3><button class="faq-question" type="button" id="faq-combined-question" aria-expanded="true" aria-controls="faq-combined-answer">Can you help with more than one thing?<span aria-hidden="true">+</span></button></h3>
+            <div class="faq-answer" id="faq-combined-answer" role="region" aria-labelledby="faq-combined-question">
+              <p>I’d be considerably more surprised if everything going on in your home fit neatly into one of my service descriptions.</p>
+              <p>Yes. We can talk about what you’d like help with, what I can take on and what that would cost.</p>
             </div>
           </article>
           <article class="faq-item anchor-target" id="first-visit-faq">
-            <h3><button class="faq-question" type="button" id="faq-visit-question" aria-expanded="true" aria-controls="faq-visit-answer">What if my child isn&rsquo;t ready to meet you?<span aria-hidden="true">+</span></button></h3>
+            <h3><button class="faq-question" type="button" id="faq-visit-question" aria-expanded="true" aria-controls="faq-visit-answer">Can we meet just the two of us?<span aria-hidden="true">+</span></button></h3>
             <div class="faq-answer" id="faq-visit-answer" role="region" aria-labelledby="faq-visit-question">
-              <p>That&rsquo;s okay. You can stay together the whole time. Your child doesn&rsquo;t have to say hello, make eye contact or join in. You can tell me how they let you know when they&rsquo;d like company and when they need a little space.
-                <a class="first-visit-link" href="#first-visit">See what a first visit might look like</a>
-              </p>
+              <p>Absolutely. Sometimes it’s considerably easier to have a conversation about someone without having that conversation in front of them.</p>
+              <p>This applies whether you’re caring for a child or an adult.</p>
+              <p>We can meet virtually or in person.</p>
+              <p>And if I come over and the person you’re caring for wants absolutely nothing to do with me? That’s fine, too. There’s no expectation that they say hello, make eye contact or participate.
+                <a class="first-visit-link" href="#first-visit">See what a first visit might look like</a></p>
             </div>
           </article>
-          <article class="faq-item">
-            <h3><button class="faq-question" type="button" id="faq-notes-question" aria-expanded="true" aria-controls="faq-notes-answer">Will I receive notes?<span aria-hidden="true">+</span></button></h3>
-            <div class="faq-answer" id="faq-notes-answer" role="region" aria-labelledby="faq-notes-question">
-              <p>Only the care note or practical recap defined in the written scope. Recaps support continuity; they are not clinical, legal, custody, diagnostic, or school-evaluation documents.</p>
+          <article class="faq-item anchor-target" id="cleaning-faq">
+            <h3><button class="faq-question" type="button" id="faq-cleaning-question" aria-expanded="true" aria-controls="faq-cleaning-answer">Do I need to clean my house before you come?<span aria-hidden="true">+</span></button></h3>
+            <div class="faq-answer" id="faq-cleaning-answer" role="region" aria-labelledby="faq-cleaning-question">
+              <p>No. Please don’t.</p>
+              <p>I want to see what piles up, where it piles up and what’s getting in your way. That helps me figure out where I can jump in.</p>
+              <p>Besides, I’m trying to take something off your plate.</p>
             </div>
           </article>
-          <article class="faq-item anchor-target" id="referral-faq">
-            <h3><button class="faq-question" type="button" id="faq-referral-question" aria-expanded="true" aria-controls="faq-referral-answer">How can I refer a family to Interwoven?<span aria-hidden="true">+</span></button></h3>
-            <div class="faq-answer" id="faq-referral-answer" role="region" aria-labelledby="faq-referral-question">
-              <p>You can pass along my information and let the family decide whether to reach out and what to share. They don&rsquo;t need a formal referral. Please don&rsquo;t send me their records or fill out an inquiry on their behalf.
-              </p>
+          <article class="faq-item anchor-target" id="inquiry-faq">
+            <h3 class="anchor-target" id="introductory-conversation-faq"><button class="faq-question" type="button" id="faq-next-question" aria-expanded="true" aria-controls="faq-next-answer">What happens when I reach out? Is there a charge?<span aria-hidden="true">+</span></button></h3>
+            <div class="faq-answer" id="faq-next-answer" role="region" aria-labelledby="faq-next-question">
+              <p>I’ll read what you’ve shared and get back to you by email, text or phone, whichever you prefer. I’ll probably have some questions. I imagine you will, too.</p>
+              <p>Our introductory conversation is free. There’s no obligation to schedule paid support.</p>
+              <p>Sometimes sitting down and talking something through is exactly what you’d like to hire me to do.</p>
+              <p>We’ll agree on the work and cost in writing before any paid work begins.
+                <a class="care-rate-link" href="/pricing/#virtual-family-coaching">Virtual coaching and starting rates</a></p>
             </div>
           </article>
         </div>
@@ -4697,10 +4711,27 @@
 
     const openLinkedDetails = () => {
       if (!location.hash) return;
+      // Older bookmarks for merged answers and the former referral FAQ.
+      const priorLinks = {
+        '#referral-faq': '#share-interwoven',
+        '#faq-cost-question': '#inquiry-faq',
+        '#faq-scope-question': '#diagnosis-faq',
+        '#faq-cost-answer': '#inquiry-faq',
+        '#faq-scope-answer': '#diagnosis-faq',
+        '#faq-notes-answer': '#faqs',
+        '#faq-referral-answer': '#share-interwoven',
+        '#faq-referral-question': '#share-interwoven',
+        '#faq-notes-question': '#faqs'
+      };
+      if (priorLinks[location.hash]) {
+        location.replace(priorLinks[location.hash]);
+        return;
+      }
       const target = document.getElementById(location.hash.slice(1));
       if (target && target.tagName.toLowerCase() === 'details') target.open = true;
-      if (target && target.classList.contains('faq-item')) {
-        const button = target.querySelector('.faq-question');
+      const item = target?.closest('.faq-item');
+      if (item) {
+        const button = item.querySelector('.faq-question');
         if (button) setFaqState(button, true);
       }
     };
