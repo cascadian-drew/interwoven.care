@@ -1716,6 +1716,105 @@
       .map-node, .story-panel { transition: none; }
       .btn, .btn:hover, .nav-cta { transition: none; transform: none; }
     }
+    /* Pricing questions use the homepage's stitched tabs and native disclosure controls. */
+    #pricing-questions { padding-block: var(--space-section-compact); }
+    #scope-pricing-heading { scroll-margin-top: calc(var(--nav-h) + 1rem); color: var(--ifc-copper); }
+    .pricing-promise p { margin: .5rem 0; text-wrap: pretty; }
+    .pricing-promise p:first-child { color: var(--deep-teal); text-align: center; font-size: 1.14rem; }
+    #pricing-questions summary::-webkit-details-marker { display: none; }
+    #pricing-questions .faq-question > span::after { content: "+"; }
+    #pricing-questions details[open] .faq-question > span::after { content: "−"; }
+    #pricing-questions .faq-list {
+      display: grid;
+      gap: 0.68rem;
+      margin-top: var(--space-intro-content);
+    }
+
+    #pricing-questions .faq-item {
+      --faq-thread: rgba(63, 122, 115, 0.48);
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgba(43, 43, 43, 0.09);
+      border-left: 0.42rem solid var(--faq-tab, var(--deep-teal));
+      border-radius: var(--faq-shape, 9px 16px 11px 14px);
+      background: var(--ifc-light-surface);
+      box-shadow: 0 5px 15px rgba(43, 43, 43, 0.045);
+    }
+
+    #pricing-questions .faq-item:nth-child(3n + 1) {
+      --faq-tab: var(--deep-teal);
+      --faq-thread: rgba(63, 122, 115, 0.42);
+      --faq-shape: 9px 17px 10px 14px;
+    }
+
+    #pricing-questions .faq-item:nth-child(3n + 2) {
+      --faq-tab: var(--plum);
+      --faq-thread: rgba(122, 46, 79, 0.38);
+      --faq-shape: 16px 8px 15px 10px;
+    }
+
+    #pricing-questions .faq-item:nth-child(3n) {
+      --faq-tab: #4A362A;
+      --faq-thread: rgba(82, 101, 28, 0.4);
+      --faq-shape: 11px 15px 7px 18px;
+    }
+
+    #pricing-questions .faq-question {
+      width: 100%;
+      min-height: 3.3rem;
+      padding: 0.9rem 3.2rem 0.9rem 1rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 0;
+      background: transparent;
+
+      cursor: pointer;
+      text-align: left;
+      font: 700 1.08rem/1.35 var(--font-brand);
+      color: var(--plum);
+      list-style: none;
+      scroll-margin-top: calc(var(--nav-h) + 1rem);
+    }
+
+    #pricing-questions .faq-question::before {
+      content: "";
+      position: absolute;
+      right: 2.8rem;
+      bottom: 0.36rem;
+      width: 1.65rem;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--faq-thread) 0 0.28rem, transparent 0.28rem 0.5rem);
+    }
+
+    #pricing-questions .faq-question > span {
+      position: absolute;
+      right: 1rem;
+      color: var(--faq-tab);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    #pricing-questions .faq-question:focus-visible {
+      outline: 3px solid var(--plum);
+      outline-offset: -3px;
+      border-radius: inherit;
+    }
+
+    #pricing-questions .faq-answer p {
+      margin: 0 1rem 1rem;
+      padding: 0.9rem 0.1rem 0;
+      border-top: 1px dashed var(--faq-thread);
+    }
+
+    #pricing-questions .faq-answer p + p {
+      padding-top: 0;
+      border-top: 0;
+    }
+
     /* Shared public-page spacing rhythm */
     .section {
       padding-block: var(--space-section);
@@ -2003,27 +2102,45 @@
       </div>
     </section>
 
-    <section class="section pricing-group section-examples" aria-labelledby="scope-pricing-heading">
-      <div class="wrap-wide">
-        <h2 id="scope-pricing-heading">How Scope and Pricing Stay Clear</h2>
-        <div class="pricing-option-grid pricing-option-grid-single">
-          <article class="pricing-option pricing-option-wide">
-            <p>Some support will have more than one need. Recurring family support, research-heavy work, advocacy preparation with additional follow-up, or blended projects may need a custom written scope based on the actual work involved.</p>
-            <p>Before support begins, we agree on what the work includes and what it will cost. Depending on the support, that may include:</p>
-            <ul class="scope-elements">
-              <li>focus of support</li>
-              <li>dates or hours</li>
-              <li>location and travel</li>
-              <li>child-related care</li>
-              <li>caregiver participation</li>
-              <li>communication</li>
-              <li>documentation</li>
-              <li>materials</li>
-              <li>a review or end point</li>
-            </ul>
-            <p>Pricing is part of that conversation. We may sometimes use an intentionally reduced or individually arranged price when it is sustainable to do so. Those arrangements are private and do not change the value or standard pricing of the work.</p>
-            <p>IFC is not therapy, clinical treatment, legal representation, special-education representation, formal case management, medical care, custody evaluation, school evaluation, or crisis support.</p>
-          </article>
+    <section id="pricing-questions" class="section pricing-group section-examples" aria-labelledby="scope-pricing-heading">
+      <div class="wrap">
+        <h2 id="scope-pricing-heading">How will I know what I’m paying for?</h2>
+        <div class="pricing-promise">
+          <p><strong>I’ll put it in writing.</strong></p>
+          <p>We’ll agree on what I’m doing, when I’m doing it and what it’s going to cost before we get started.</p>
+          <p>That includes any travel, preparation, research, materials or follow-up you’ll be paying for.</p>
+          <p>If something changes, we’ll talk about it before I do any additional paid work.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">What if I need a little of everything?<span aria-hidden="true"></span></summary>
+            <div class="faq-answer">
+              <p>You probably do.</p>
+              <p>Maybe you’d like me to come over regularly to help with the kids and whatever’s piling up around the house. You also have an IEP meeting coming up and you’d like my help preparing for it.</p>
+              <p>We can do both.</p>
+              <p>We’ll talk through what that looks like and what I’ll charge for each.</p>
+              <p>And no, I’m not going to charge you more for having a conversation with me while I fold your laundry.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Can we work within a budget?<span aria-hidden="true"></span></summary>
+            <div class="faq-answer">
+              <p>Let’s see what we can do.</p>
+              <p>If you have $100 a month to spend on support, tell me that.</p>
+              <p>What’s exhausting you? What could I take off your plate?</p>
+              <p>Let’s figure out how I can be most helpful within your budget.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">Are there things you don’t do?<span aria-hidden="true"></span></summary>
+            <div class="faq-answer">
+              <p>Absolutely. Quite a few, actually.</p>
+              <p>A big part of what I do is help caregivers avoid burnout. Just because I can’t take over a particular responsibility doesn’t mean I can’t take something else off your plate.</p>
+              <p>If you’ve spent the better part of your week taking your dad to doctor’s appointments and you’re about to lose your mind over the fact that everyone still needs to eat dinner, I can come over and get dinner started.</p>
+              <p>I don’t provide medical care, therapy, clinical treatment, legal or special education representation, formal case management, custody or school evaluations, or crisis support.</p>
+              <p>Tell me what’s exhausting you. Let’s see where I can jump in.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
