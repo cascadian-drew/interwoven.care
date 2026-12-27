@@ -138,7 +138,7 @@ function buildResourceIndex() {
       const body = Array.from(element.querySelectorAll('p'), p => p.textContent)
         .join(' ').replace(/https?:\/\/\S+/gi, '');
       const titleWords = indexWords(title);
-      const bodyWords = indexWords(body);
+      const bodyWords = indexWords([body, element.dataset.searchAliases].filter(Boolean).join(' '));
       for (const word of [...titleWords, ...bodyWords]) vocabulary.add(word);
       const services = new Set((element.dataset.services || '').split(' '));
       return { element, category, titleWords, bodyWords, services };
