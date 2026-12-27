@@ -1873,25 +1873,6 @@
 
     #book .btn-primary { margin-top: 1.6rem; font-size: 1.1rem; }
 
-    /* ---------- Footer ---------- */
-
-    footer {
-      padding: 2rem 1rem 1.6rem;
-      border-top: 0;
-      background:
-        linear-gradient(180deg, rgba(63, 122, 115, 0.08), rgba(201, 162, 39, 0.1) 58%, rgba(255, 253, 249, 0.68));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 0.85rem;
-      color: rgba(43, 43, 43, 0.6);
-      text-align: center;
-    }
-
-    footer img { width: 22px; opacity: 0.85; }
-
-    footer a { color: rgba(43, 43, 43, 0.75); }
 
     /* ---------- Motion ---------- */
 
@@ -3800,6 +3781,7 @@
     "areaServed": "Tacoma and nearby Pierce County, Washington"
   }
   </script>
+  <link rel="stylesheet" href="assets/footer.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -4236,10 +4218,22 @@
 
   </main>
 
-  <footer>
-    <img src="assets/heart.png" alt="">
-    <div>&copy; 2026 Interwoven Family Care LLC &middot; Tacoma, WA &middot; <a href="mailto:bri@interwoven.care">bri@interwoven.care</a></div>
+  <footer class="site-footer" id="site-footer">
+    <img src="assets/heart.png" alt="" width="24" height="22">
+    <nav aria-label="Footer">
+      <a href="/philosophy/">Our Philosophy</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/#local-resources">Local Resources</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/client-inquiry/">Start an Inquiry</a>
+    </nav>
+    <div class="footer-contact">
+      Tacoma, WA <span aria-hidden="true">&middot;</span>
+      <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>
+    </div>
+    <small>&copy; <span data-year>2026</span> Interwoven Family Care, LLC</small>
   </footer>
+  <script src="assets/footer.js" defer></script>
 
   <script>
     document.documentElement.classList.add('js');

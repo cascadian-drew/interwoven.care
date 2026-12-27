@@ -32,6 +32,7 @@
     .search-controls input { background: var(--ifc-light-surface); }
     .directory-search :focus-visible { outline-color: var(--ifc-focus-ring); }
   </style>
+  <link rel="stylesheet" href="../assets/footer.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1416,10 +1417,22 @@
   </section>
   <p class="availability-note">Programs, costs, operating hours, eligibility, and availability can change. Some providers have limited capacity or require an appointment, referral, or application. Contact the organization to confirm current details before traveling or relying on a listing.</p>
 </main>
-<footer>
-    <img src="../assets/heart.png" alt="">
-    <div>&copy; 2026 Interwoven Family Care LLC &middot; Tacoma, WA &middot; <a href="mailto:bri@interwoven.care">bri@interwoven.care</a></div>
+  <footer class="site-footer" id="site-footer">
+    <img src="../assets/heart.png" alt="" width="24" height="22">
+    <nav aria-label="Footer">
+      <a href="/philosophy/">Our Philosophy</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/#local-resources">Local Resources</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/client-inquiry/">Start an Inquiry</a>
+    </nav>
+    <div class="footer-contact">
+      Tacoma, WA <span aria-hidden="true">&middot;</span>
+      <a href="mailto:bri@interwoven.care">bri@interwoven.care</a>
+    </div>
+    <small>&copy; <span data-year>2026</span> Interwoven Family Care, LLC</small>
   </footer>
+  <script src="../assets/footer.js" defer></script>
 <script src="../assets/resource-directory.js" defer></script>
 </body>
 </html>
