@@ -526,3 +526,57 @@ footer a { color: var(--resource-primary); }
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+/* Directory tools share the palette of the current season or county page. */
+.needs {
+  border-block: 1px solid var(--resource-tile-border, #d4dcd2);
+}
+.needs p { margin: .65rem 0 1rem; line-height: 1.5; }
+.needs a, .intro-copy a { color: var(--resource-primary); }
+.needs .quick-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.resource-entry:target {
+  background: var(--resource-panel-surface, #eaf0ec);
+  box-shadow: -4px 0 var(--resource-primary);
+  padding-inline: .85rem;
+}
+.access-labels, .listing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .55rem;
+  font: 600 .875rem/1.45 var(--font-body);
+}
+.access-labels { margin: .5rem 0 .65rem; }
+.access-labels span {
+  padding: .14rem .6rem;
+  background: var(--resource-panel-surface, #eaf0ec);
+  border: 1px solid var(--resource-tile-border, #d4dcd2);
+  color: var(--resource-primary);
+  border-radius: .4rem;
+}
+.listing-actions { margin-top: .5rem; column-gap: 1rem; }
+.listing-actions button, .listing-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: inherit;
+  color: var(--resource-primary);
+}
+.listing-actions button {
+  background: var(--ifc-light-surface);
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  padding-inline: .8rem;
+  cursor: pointer;
+}
+.listing-actions button:hover { background: var(--nav-surface); }
+.listing-actions time { margin-left: auto; font-weight: 400; }
+.manual-link { width: 100%; min-width: 0; padding: .6rem; font-size: 1rem; }
+@media (max-width: 36rem) {
+  .needs .quick-topics { grid-template-columns: 1fr; }
+  .listing-actions time { flex-basis: 100%; margin-left: 0; }
+}
+@media print {
+  .listing-actions button, .listing-actions a, .listing-actions [role="status"],
+  .manual-link, .needs { display: none; }
+}

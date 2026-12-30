@@ -31,6 +31,80 @@ const browseSearch = document.getElementById('browse-search');
 const topicBrowser = document.getElementById('topic-browser');
 const searchRecovery = document.getElementById('search-recovery');
 const recoveryResources = document.getElementById('recovery-resources');
+const resourceSections = Array.from(document.querySelectorAll('.resource-section'));
+
+// IDs belong to the HTML, so edits to a heading never invalidate shared links.
+// Keep controls outside paragraphs: search indexes the heading and paragraphs only.
+const directoryURL = document.querySelector('link[rel="canonical"]').href;
+const reviewFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+function prepareListing(article) {
+  if (!article.id) return;
+  article.tabIndex = -1;
+  const heading = article.querySelector('h3, h4');
+  const title = heading.textContent.trim();
+  const url = directoryURL + '#' + article.id;
+  if (article.dataset.access) {
+    const labels = document.createElement('div');
+    labels.className = 'access-labels';
+    for (const text of article.dataset.access.split('|')) {
+      const label = document.createElement('span');
+      label.textContent = text;
+      labels.append(label);
+    }
+    heading.after(labels);
+  }
+  const row = document.createElement('div');
+  row.className = 'listing-actions';
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.textContent = 'Copy link';
+  copy.setAttribute('aria-label', 'Copy link to ' + title);
+  copy.dataset.link = url;
+  const report = document.createElement('a');
+  report.textContent = 'Report a change';
+  report.setAttribute('aria-label', 'Report a change to ' + title);
+  const body = title + '\n' + url + '\n\nWhat changed? Please leave out personal or family details.\n';
+  report.href = 'mailto:bri@interwoven.care?subject=' + encodeURIComponent('Resource update: ' + title)
+    + '&body=' + encodeURIComponent(body);
+  row.append(copy, report);
+  if (article.dataset.reviewed) {
+    const reviewed = document.createElement('time');
+    reviewed.dateTime = article.dataset.reviewed;
+    reviewed.textContent = 'Reviewed ' + reviewFormat.format(new Date(reviewed.dateTime));
+    row.append(reviewed);
+  }
+  article.append(row);
+}
+for (const section of resourceSections) {
+  section.querySelectorAll('.resource-entry').forEach(prepareListing);
+}
+
+// One listener also covers search-result copies. Offer a selectable link if
+// clipboard permissions are unavailable, including in some in-app browsers.
+document.getElementById('main').addEventListener('click', async event => {
+  const button = event.target.closest('.listing-actions button');
+  if (!button) return;
+  const row = button.parentElement;
+  row.querySelector('.manual-link')?.remove();
+  const message = row.querySelector('[role="status"]') || document.createElement('span');
+  message.setAttribute('role', 'status');
+  row.append(message);
+  try {
+    await navigator.clipboard.writeText(button.dataset.link);
+    message.textContent = 'Link copied';
+  } catch {
+    message.textContent = 'Select and copy the link below.';
+    const input = document.createElement('input');
+    input.className = 'manual-link';
+    input.readOnly = true;
+    input.value = button.dataset.link;
+    input.setAttribute('aria-label', 'Link to this resource');
+    row.append(input);
+    input.focus();
+    input.select();
+  }
+});
+
 const recoveryLinks = Array.from(recoveryResources.querySelectorAll('[data-search-terms]'), item => ({
   item,
   terms: item.dataset.searchTerms.split(' ')
@@ -38,7 +112,6 @@ const recoveryLinks = Array.from(recoveryResources.querySelectorAll('[data-searc
 const broaderSearch = document.getElementById('broader-search');
 const searchResults = document.getElementById('directory-results');
 const searchMatches = document.getElementById('directory-matches');
-const resourceSections = Array.from(document.querySelectorAll('.resource-section'));
 
 // For these requests only a reviewed data-services tag can make a direct
 // match. Keep tags and access notes with each listing when updating it.
@@ -257,6 +330,7 @@ function renderMatches(matches, related) {
   const fragment = document.createDocumentFragment();
   function appendResult({ element, category }) {
     const result = element.cloneNode(true);
+    result.querySelectorAll('.manual-link, .listing-actions [role="status"]').forEach(node => node.remove());
     result.removeAttribute('id');
     result.removeAttribute('tabindex');
 
@@ -393,7 +467,7 @@ browseSearch.addEventListener('click', () => {
 });
 
 // Restore the directory before following a shortcut from a search.
-for (const panel of [topicBrowser, searchRecovery]) {
+for (const panel of [topicBrowser, searchRecovery, searchResults]) {
   panel.addEventListener('click', event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (!event.target.closest('a[href^="#"]') || !searchInput.value) return;
@@ -422,11 +496,36 @@ function retireEndedDates(sections, now) {
   return { changed, next };
 }
 
-if (document.querySelector('.resource-section [data-end]')) {
+// At the season boundary, keep old links working and put ongoing help first.
+// Future seasons can reuse this timestamp and the page's data-next-title.
+const seasonShift = Date.parse(topicBrowser.dataset.seasonShift);
+function updateSeason(now) {
+  if (!Number.isFinite(seasonShift)) return Infinity;
+  if (now < seasonShift) return seasonShift;
+  const title = document.getElementById('page-title');
+  if (title.dataset.nextTitle) {
+    document.title = document.title.replace(title.textContent, title.dataset.nextTitle);
+    title.textContent = title.dataset.nextTitle;
+    delete title.dataset.nextTitle;
+    for (const item of topicBrowser.querySelectorAll('[data-off-season]')) {
+      const section = document.getElementById(item.querySelector('a').hash.slice(1));
+      if (section && !section.querySelector('.resource-entry')) {
+        item.hidden = true;
+        const last = document.querySelector('.resource-section:last-of-type');
+        if (last) last.after(section);
+      }
+    }
+  }
+  return Infinity;
+}
+
+if (Number.isFinite(seasonShift) || document.querySelector('.resource-section [data-end]')) {
   let expiryTimer;
   function refreshDates() {
     clearTimeout(expiryTimer);
-    const { changed, next } = retireEndedDates(resourceSections, Date.now());
+    const now = Date.now();
+    const { changed, next: expiry } = retireEndedDates(resourceSections, now);
+    const next = Math.min(expiry, updateSeason(now));
     if (changed) {
       resourceIndex = buildResourceIndex();
       filterResources();
@@ -441,5 +540,17 @@ if (document.querySelector('.resource-section [data-end]')) {
   document.addEventListener('visibilitychange', refreshDates);
 }
 
-window.addEventListener('pageshow', filterResources);
+// A texted link or a Back/Forward navigation can arrive during a search.
+function revealDirectoryTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.closest('.resource-section') || !searchInput.value) return;
+  searchInput.value = '';
+  filterResources();
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', revealDirectoryTarget);
+window.addEventListener('pageshow', () => {
+  filterResources();
+  revealDirectoryTarget();
+});
 searchForm.hidden = false;
