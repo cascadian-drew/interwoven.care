@@ -157,7 +157,8 @@ const searchTopics = [
   { term: 'crisis-line', query: /\b(?:mental health )?crisis (?:hot ?line|help ?line|line|number)\b/g },
   { term: 'hotline', query: /\b(?:hot ?lines?|help ?lines?)(?: number)?\b/g },
   { term: 'respite', query: /\b(?:respite(?: care)?|(?:a )?break from caregiving|caregiver (?:relief|break))\b/g },
-  { term: 'holiday-meal', query: /\b(?:christmas|holiday) (?:meals?|dinners?|supper)\b/g },
+  // Keep Christmas as a qualifier so a different holiday meal cannot match.
+  { term: 'holiday-meal', query: /(?:(?<=\bchristmas )|\bholiday )(?:meals?|dinners?|supper)\b/g },
   { term: 'holiday-groceries', query: /\b(?:christmas|holiday) (?:groceries|food)\b/g },
   {
     term: 'utility-bills',
