@@ -156,7 +156,7 @@ const searchTopics = [
   { term: 'suicide-support', query: /\b(?:9 8 8|988|suicide|suicidal(?: thoughts)?)(?: (?:and )?(?:prevention|crisis|lifeline|hot ?line|help ?line|line|support|number))*\b/g },
   { term: 'crisis-line', query: /\b(?:mental health )?crisis (?:hot ?line|help ?line|line|number)\b/g },
   { term: 'hotline', query: /\b(?:hot ?lines?|help ?lines?)(?: number)?\b/g },
-  { term: 'respite', query: /\brespite(?: care)?\b/g },
+  { term: 'respite', query: /\b(?:respite(?: care)?|(?:a )?break from caregiving|caregiver (?:relief|break))\b/g },
   { term: 'holiday-meal', query: /\b(?:christmas|holiday) (?:meals?|dinners?|supper)\b/g },
   { term: 'holiday-groceries', query: /\b(?:christmas|holiday) (?:groceries|food)\b/g },
   {
