@@ -496,30 +496,42 @@ function retireEndedDates(sections, now) {
   return { changed, next };
 }
 
-// At the season boundary, keep old links working and put ongoing help first.
-// Future seasons can reuse this timestamp and the page's data-next-title.
-const seasonShift = Date.parse(topicBrowser.dataset.seasonShift);
+// Keep the seasonal URL and section anchors valid throughout the year.
+const seasonal = topicBrowser.hasAttribute('data-seasonal');
+const pageTitle = document.getElementById('page-title');
+const regularTitle = pageTitle.textContent;
+const pacificMonth = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Los_Angeles', month: 'numeric', year: 'numeric'
+});
 function updateSeason(now) {
-  if (!Number.isFinite(seasonShift)) return Infinity;
-  if (now < seasonShift) return seasonShift;
-  const title = document.getElementById('page-title');
-  if (title.dataset.nextTitle) {
-    document.title = document.title.replace(title.textContent, title.dataset.nextTitle);
-    title.textContent = title.dataset.nextTitle;
-    delete title.dataset.nextTitle;
-    for (const item of topicBrowser.querySelectorAll('[data-off-season]')) {
-      const section = document.getElementById(item.querySelector('a').hash.slice(1));
-      if (section && !section.querySelector('.resource-entry')) {
-        item.hidden = true;
-        const last = document.querySelector('.resource-section:last-of-type');
-        if (last) last.after(section);
-      }
+  if (!seasonal) return Infinity;
+  const parts = pacificMonth.formatToParts(now);
+  const month = Number(parts.find(part => part.type === 'month').value);
+  const year = Number(parts.find(part => part.type === 'year').value);
+  const holidays = month >= 11;
+  const title = holidays ? pageTitle.dataset.holidayTitle :
+    month <= 2 ? pageTitle.dataset.winterTitle : regularTitle;
+  if (pageTitle.textContent !== title) {
+    document.title = document.title.replace(pageTitle.textContent, title);
+    pageTitle.textContent = title;
+  }
+  for (const item of topicBrowser.querySelectorAll('[data-off-season]')) {
+    const section = document.getElementById(item.querySelector('a').hash.slice(1));
+    if (!section) continue;
+    const inactive = !holidays && !section.querySelector('.resource-entry');
+    if (item.hidden !== inactive) {
+      item.hidden = inactive;
+      if (inactive) resourceSections.at(-1).after(section);
+      else document.getElementById('family-activities').before(section);
     }
   }
-  return Infinity;
+  // Pacific midnight on Jan 1 and Mar 1 uses standard time. Nov 1 midnight
+  // is before the autumn clock change, even when it falls on a Sunday.
+  if (holidays) return Date.UTC(year + 1, 0, 1, 8);
+  return month <= 2 ? Date.UTC(year, 2, 1, 8) : Date.UTC(year, 10, 1, 7);
 }
 
-if (Number.isFinite(seasonShift) || document.querySelector('.resource-section [data-end]')) {
+if (seasonal || document.querySelector('.resource-section [data-end]')) {
   let expiryTimer;
   function refreshDates() {
     clearTimeout(expiryTimer);
