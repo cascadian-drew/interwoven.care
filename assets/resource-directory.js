@@ -117,6 +117,10 @@ const searchMatches = document.getElementById('directory-matches');
 // match. Keep tags and access notes with each listing when updating it.
 // The alternatives below are shown separately, never counted as matches.
 const serviceSearches = new Map([
+  ['resource-information', []],
+  ['peer-support', []],
+  ['clothing-for-guests', []],
+  ['wildlife-visit', []],
   ['shelter', ['shelter-finder', 'shelter-weather']],
   ['walk-in', []],
   ['walk-in-shelter', ['shelter-finder']],
